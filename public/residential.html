@@ -642,6 +642,35 @@ footer :focus-visible { outline-color: #fff; }
   .fin-facts li { padding: 16px 14px; border-radius: 14px; }
   .fin-facts span { font-size: 12.5px; }
 }
+
+.nav .logo-sub { display: none; }   /* the switch shows "Home" instead */
+/* Business / Home switch in the header: a pill with a sliding thumb */
+.aud-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; margin: 0 auto 0 22px; padding: 3px; border-radius: 999px; background: #F1F1F2; border: 1px solid var(--line); isolation: isolate; }
+.aud-switch::before { content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); box-shadow: 0 2px 8px rgba(17,17,19,.18); transition: transform .28s var(--ease); }
+.aud-switch.is-home::before { transform: translateX(100%); }
+.aud-switch a { padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink); opacity: .72; transition: color .2s, opacity .2s; }
+.aud-switch a:hover { opacity: 1; }
+.aud-switch a.on { color: #fff; opacity: 1; }
+.aud-switch a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 1000px) { .aud-switch { margin-left: 14px; } }
+@media (max-width: 560px) {
+  .aud-switch { margin-left: 10px; padding: 2px; }
+  .aud-switch::before { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); }
+  .aud-switch a { padding: 6px 10px; font-size: 12.5px; }
+  .nav-small { gap: 4px; }
+  .nav-call, .nav-burger { width: 38px; height: 38px; }
+}
+@media (max-width: 480px) { .nav-call { display: none !important; } }   /* phones: the switch takes its place; Call now stays in the menu */
+@media (max-width: 420px) { .logo-mark { width: 112px; height: 18px; } }
+@media (max-width: 370px) {
+  .logo-mark { width: 100px; height: 16px; }
+  .aud-switch { margin-left: 8px; }
+  .aud-switch a { padding: 6px 8px; font-size: 12px; }
+}
+.nav-inner { gap: 0; }   /* spacing comes from the switch and the auto margin, as on the business page */
+.nav-links, .nav-small { margin-left: 12px; }
+@media (max-width: 340px) { .nav-inner { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
 </style>
 </head>
 <body>
@@ -691,12 +720,15 @@ footer :focus-visible { outline-color: #fff; }
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="#top" class="logo" aria-label="Aura Home Energy, back to top"><svg class="logo-mark" viewBox="0 0 662 103" aria-hidden="true"><use href="#aura-logo"/></svg><span class="logo-sub" aria-hidden="true">Home Energy</span></a>
+    <nav class="aud-switch is-home" aria-label="Solar for business or for your home">
+      <a href="./">Business</a>
+      <a href="residential.html" class="on" aria-current="page">Home</a>
+    </nav>
     <nav class="nav-links" aria-label="Main">
       <a href="#inside">How solar works</a>
       <a href="#why-solar">Why go solar</a>
       <a href="#how">How it works</a>
       <a href="#faq">FAQ</a>
-      <a href="./">For business</a>
       <a href="tel:+353833945937" class="nav-phone" title="+353 83 394 5937"><svg class="ic"><use href="#i-phone"/></svg>Call now</a>
       <a href="#estimate" class="btn btn-primary">Get your estimate</a>
     </nav>
@@ -713,7 +745,6 @@ footer :focus-visible { outline-color: #fff; }
   <a href="#why-solar">Why go solar</a>
   <a href="#how">How it works</a>
   <a href="#faq">FAQ</a>
-  <a href="./">For business</a>
   <a href="tel:+353833945937">Call now</a>
   <a href="#estimate" class="btn btn-primary">Get your estimate</a>
 </div>
@@ -1773,6 +1804,28 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
   document.addEventListener('click', e => { if (e.target.closest('[data-cookie-settings]')) open(true); });
   const c = get();
   if (c === 'yes') load(); else if (c !== 'no') open(false);
+})();
+</script>
+<script>
+/* Business / Home switch: slide the thumb across, then open the other page */
+(function () {
+  var sw = document.querySelector('.aud-switch'); if (!sw) return;
+  var home = sw.classList.contains('is-home');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sw.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('on')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+      if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      sw.classList.toggle('is-home', !home);
+      sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b === a); });
+      setTimeout(function () { location.href = a.href; }, 280);
+    });
+  });
+  window.addEventListener('pageshow', function () {   // coming back with the Back button: put the thumb where it belongs
+    sw.classList.toggle('is-home', home);
+    sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b.hasAttribute('aria-current')); });
+  });
 })();
 </script>
 </body>

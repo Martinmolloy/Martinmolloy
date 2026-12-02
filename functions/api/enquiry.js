@@ -1,4 +1,4 @@
-// POST /api/enquiry: the quote, roof estimate, investor and home estimate forms (Cloudflare Pages Function).
+// POST /api/enquiry: the quote, roof estimate, investor, home estimate and site visit forms (Cloudflare Pages Function).
 //
 // The forms post here rather than straight to an email service, so the address enquiries go
 // to never appears in the page or in this repository: it comes from the ENQUIRY_TO setting.
@@ -62,6 +62,17 @@ const FORMS = {
       estimate: 'Estimate', grade: 'Lead grade', source: 'Came from',
     },
   },
+  // The "Book a site visit" page. Only a known site type goes in the subject line.
+  visit: {
+    subject: (v) => `New site visit request${VISIT_SITES.has(v.site) ? ` (${v.site})` : ''} | auraenergy.ie`,
+    back: '/book-a-visit',
+    required: ['name', 'email', 'phone', 'eircode', 'days'],
+    fields: {
+      site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm',
+      eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill per month',
+      message: 'Notes', source: 'Came from',
+    },
+  },
   investor: {
     subject: 'New investor enquiry | auraenergy.ie',
     back: '/investors',
@@ -73,6 +84,7 @@ const FORMS = {
   },
 };
 const LONG_FIELDS = new Set(['message', 'estimate']);
+const VISIT_SITES = new Set(['Farm', 'Factory or warehouse', 'Retail', 'Office', 'Hotel or hospitality', 'School or community', 'Other']);
 
 // Uses a Cloudflare rate limiting binding called ENQUIRY_LIMITER when one is configured.
 const withinRateLimit = rateLimiter({ windowMs: RATE_WINDOW_MS, max: RATE_MAX });

@@ -96,6 +96,30 @@ test('the home estimate form carries its lead grade in the subject', async () =>
   assert.equal(calls.length, 0);
 });
 
+test('a site visit request names the site type in the subject and needs a day', async () => {
+  fakeFormSubmit();
+  const visit = {
+    form: 'visit', site: 'Farm', name: 'Seán Walsh', email: 'sean@example.ie', phone: '087 555 0100',
+    eircode: 'R95 X2Y3', days: 'Tue 8 Dec, Thu 10 Dec', time: 'Morning', message: 'Dairy, 120 cows',
+  };
+  let res = await onRequestPost({ request: post(visit), env: ENV });
+  assert.deepEqual(await res.json(), { ok: true, form: 'visit' });
+  assert.equal(sent()._subject, 'New site visit request (Farm) | auraenergy.ie');
+  assert.equal(sent()['Preferred days'], 'Tue 8 Dec, Thu 10 Dec');
+  assert.equal(sent()['Time of day'], 'Morning');
+  assert.equal(sent()._replyto, 'sean@example.ie');
+
+  calls = [];
+  res = await onRequestPost({ request: post({ ...visit, site: 'Farm\nBcc: x@example.com' }), env: ENV });
+  assert.equal(sent()._subject, 'New site visit request | auraenergy.ie');
+
+  calls = [];
+  res = await onRequestPost({ request: post({ ...visit, days: '', phone: '' }), env: ENV });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: 'invalid', fields: ['phone', 'days'], form: 'visit' });
+  assert.equal(calls.length, 0);
+});
+
 test('the destination address only comes from the ENQUIRY_TO setting', async () => {
   fakeFormSubmit();
   for (const env of [{}, { ENQUIRY_TO: 'not an address' }]) {

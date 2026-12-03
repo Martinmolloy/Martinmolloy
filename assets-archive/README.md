@@ -18,8 +18,7 @@ The originals of the AI-made pictures on the site. The Terms of use say that som
 made with AI. Never use these on the "Our work" cards:
 those are for real photos only.
 
-- `installer-kneeling.jpg`: step 3 of "How it works" on the home page, and the background of the
-  investors page.
+- `installer-kneeling.jpg`: step 3 of "How it works" on the home page.
 - `vest-back.jpg`: not used on the site right now.
 - `surveyor-yard.jpg`: step 1 of "How it works" on the home page.
 - `design-desk.jpg`: step 2 of "How it works" on the home page.

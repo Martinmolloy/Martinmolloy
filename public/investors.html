@@ -47,30 +47,18 @@ p { color: var(--muted); }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
 
-/* investors: the photo behind the heading, then the reasons and the form on white */
-.inv-hero { position: relative; isolation: isolate; overflow: hidden; background: #0E0E10; color: #fff; min-height: min(72svh, 620px); display: flex; align-items: center; padding: 150px 0 96px; }
-.inv-bg { position: absolute; inset: 0; z-index: -1; }
-.inv-bg picture, .inv-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.inv-bg img { object-fit: cover; object-position: 70% 40%; filter: saturate(.75) brightness(.9); }
-.inv-scrim { position: absolute; inset: 0; background:
-  linear-gradient(90deg, rgba(10,10,12,.92) 0%, rgba(10,10,12,.80) 38%, rgba(10,10,12,.48) 70%, rgba(10,10,12,.36) 100%),
-  linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 30%, rgba(10,10,12,0) 70%, rgba(10,10,12,.45) 100%); }
-.inv-hero .container { width: 100%; }
-.inv-copy { max-width: 600px; }
-.inv-hero .kicker { color: #FFA477; }
-.inv-hero h1 { color: #fff; margin-bottom: 18px; text-wrap: balance; }
-.inv-hero .lead { color: rgba(255,255,255,.84); margin-bottom: 32px; }
-.inv-hero :focus-visible { outline-color: #fff; }
-.inv-sec { background: #fff; padding: 96px 0 104px; }
-.inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-.inv-sec .kicker { color: var(--orange-text); }
-.inv-why-h { font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 8px; }
-.inv-points { list-style: none; display: grid; gap: 0; margin-top: 28px; border-top: 1px solid var(--line); }
-.inv-points li { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
-.inv-points .icon-tile { width: 48px; height: 48px; flex: none; }
-.inv-points h2 { color: var(--ink); font-size: 1.06rem; margin-bottom: 4px; }
-.inv-points p { color: var(--muted); font-size: 14.5px; }
-.inv-form { background: #fff; color: var(--ink); border-radius: 26px; padding: 36px; border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+/* investors */
+.inv-sec { background: var(--ink); color: #fff; position: relative; overflow: hidden; padding: 172px 0 104px; }
+.inv-sec::after { content: ""; position: absolute; top: -280px; right: -220px; width: 600px; height: 600px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.20) 0%, rgba(254,80,0,0) 68%); pointer-events: none; }
+.inv-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: start; position: relative; z-index: 1; }
+.inv-sec .kicker { color: #FFA477; }
+.inv-sec h1 { color: #fff; margin-bottom: 16px; }
+.inv-sec .lead { color: rgba(255,255,255,.76); }
+.inv-points { list-style: none; display: grid; gap: 22px; margin-top: 36px; }
+.inv-points li { display: flex; gap: 16px; }
+.inv-points h2 { color: #fff; font-size: 1.04rem; margin-bottom: 4px; }
+.inv-points p { color: rgba(255,255,255,.7); font-size: 14.5px; }
+.inv-form { background: #fff; color: var(--ink); border-radius: 26px; padding: 36px; box-shadow: 0 24px 70px rgba(0,0,0,.35); }
 .inv-form h2 { font-size: 1.3rem; margin-bottom: 6px; }
 .inv-form-intro { font-size: 14.5px; margin-bottom: 22px; }
 .inv-form .btn { width: 100%; margin-top: 4px; }
@@ -98,10 +86,7 @@ p { color: var(--muted); }
 
 @media (max-width: 1024px) { .inv-grid { grid-template-columns: 1fr; gap: 40px; } }
 @media (max-width: 720px) {
-  .inv-hero { min-height: 0; padding: 116px 0 64px; }
-  .inv-scrim { background: linear-gradient(180deg, rgba(10,10,12,.72) 0%, rgba(10,10,12,.80) 60%, rgba(10,10,12,.88) 100%); }
-  .inv-sec { padding: 64px 0 72px; }
-  .inv-hero .btn { width: 100%; }
+  .inv-sec { padding: 124px 0 72px; }
   .inv-form { padding: 28px 20px; }
   .frow { grid-template-columns: 1fr; }
 }
@@ -215,6 +200,8 @@ footer :focus-visible { outline-color: #fff; }
 /* text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .foot-cta h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+/* the black section runs straight into the black footer: no second glow, so no seam between them */
+footer::before { display: none; }
 </style>
 </head>
 <body>
@@ -303,29 +290,12 @@ footer :focus-visible { outline-color: #fff; }
 </div>
 
 <main id="top">
-<section class="inv-hero">
-  <div class="inv-bg" aria-hidden="true">
-    <picture>
-      <source type="image/webp" srcset="assets/inv-bg-900.webp 900w, assets/inv-bg-1800.webp 1800w" sizes="100vw">
-      <img src="assets/inv-bg-1800.jpg" width="1800" height="1208" fetchpriority="high" decoding="async" alt="">
-    </picture>
-    <div class="inv-scrim"></div>
-  </div>
-  <div class="container">
+<section class="inv-sec" id="register">
+  <div class="container inv-grid">
     <div class="inv-copy">
       <div class="kicker">For investors</div>
       <h1>Invest in contracted Irish solar</h1>
       <p class="lead">Aura funds, builds and runs solar on Irish business roofs, then sells the power to each business under a long-term PPA at a fixed price per kWh. Every site we switch on becomes a contracted income stream backed by a real, working asset.</p>
-      <a class="btn btn-primary" href="#register">Register your interest <svg class="ic"><use href="#i-arrow"/></svg></a>
-    </div>
-  </div>
-</section>
-
-<section class="inv-sec" id="register">
-  <div class="container inv-grid">
-    <div class="inv-why">
-      <div class="kicker">Why it works</div>
-      <h2 class="inv-why-h">Long-term income from real, working assets</h2>
       <ul class="inv-points">
         <li><div class="icon-tile"><svg class="ic"><use href="#i-handshake"/></svg></div><div><h2>Contracted income</h2><p>Long-term PPAs at a fixed rate, paid by the business that uses the power.</p></div></li>
         <li><div class="icon-tile"><svg class="ic"><use href="#i-panel-sun"/></svg></div><div><h2>Real, monitored assets</h2><p>Tier-1 panels and inverters, insured and monitored, with maintenance carried by Aura for the full term.</p></div></li>

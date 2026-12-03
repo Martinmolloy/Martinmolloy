@@ -330,6 +330,35 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 1024px) { .do-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .do-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .do-card { transition: none; } .do-card:hover { transform: none; } }
+
+/* about hero: the Aura van on Pembroke Street behind the heading, darkened */
+.about-hero { isolation: isolate; color: #fff; min-height: min(86svh, 720px); display: flex; align-items: center; padding: 150px 0 88px; background: #0E0E10; }
+.about-hero > .container { width: 100%; }
+.ab-bg { position: absolute; inset: 0; z-index: -1; }
+.ab-bg picture, .ab-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ab-bg img { object-fit: cover; object-position: 62% 55%; filter: saturate(.8) brightness(.92); }
+.ab-scrim { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.76) 36%, rgba(10,10,12,.40) 66%, rgba(10,10,12,.22) 100%),
+  linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 26%, rgba(10,10,12,0) 66%, rgba(10,10,12,.50) 100%); }
+.about-copy { max-width: 580px; }
+.about-hero .kicker { color: #FFA477; }
+.about-hero h1 { color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,.3); }
+.about-hero h1 span { color: var(--orange); }
+.about-hero .lead { color: rgba(255,255,255,.85); }
+.about-hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.42); }
+.about-hero .btn-ghost:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.about-hero :focus-visible { outline-color: #fff; }
+.about-hero .about-trust { border-top-color: rgba(255,255,255,.18); }
+.about-hero .about-trust li { color: #fff; }
+.about-hero .about-trust .ic { background: rgba(254,80,0,.22); color: #FFA477; }
+.about-hero .irish-card { position: static; display: inline-flex; margin-top: 26px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); box-shadow: none; backdrop-filter: blur(10px); }
+.about-hero .irish-card b { color: #fff; }
+.about-hero .irish-card small { color: rgba(255,255,255,.65); }
+@media (max-width: 720px) {
+  .about-hero { min-height: 0; padding: 112px 0 60px; background: #0E0E10; }
+  .ab-bg img { object-position: 72% 50%; }
+  .ab-scrim { background: linear-gradient(180deg, rgba(10,10,12,.66) 0%, rgba(10,10,12,.78) 55%, rgba(10,10,12,.88) 100%); }
+}
 </style>
 </head>
 <body>
@@ -421,7 +450,14 @@ footer :focus-visible { outline-color: #fff; }
 <main>
 
 <section class="about-hero" id="top">
-  <div class="container about-grid">
+  <div class="ab-bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/about-van-900.webp 900w, assets/about-van-1800.webp 1800w" sizes="100vw">
+      <img src="assets/about-van-1800.jpg" width="1800" height="1200" fetchpriority="high" decoding="async" alt="">
+    </picture>
+    <div class="ab-scrim"></div>
+  </div>
+  <div class="container">
     <div class="about-copy">
       <div class="kicker">About Aura Energy</div>
       <h1>Solar for business. <span>Done properly.</span></h1>
@@ -435,13 +471,6 @@ footer :focus-visible { outline-color: #fff; }
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>ESB Networks notified</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tier-1 equipment</li>
       </ul>
-    </div>
-    <div class="about-media">
-      <svg class="about-stripes" viewBox="0 0 139 100" aria-hidden="true" focusable="false"><path d="M0 100 L44.44 0 L61.11 0 L16.67 100 Z"/><path d="M38.89 100 L83.33 0 L100 0 L55.56 100 Z"/><path d="M77.78 100 L122.22 0 L138.89 0 L94.45 100 Z"/></svg>
-      <picture>
-        <source type="image/webp" srcset="assets/about-van-800.webp 800w, assets/about-van-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 540px">
-        <img src="assets/about-van-1200.jpg" width="1200" height="800" fetchpriority="high" decoding="async" alt="A white Aura van parked on a Georgian street in Dublin, with Solar as a service for Irish business on its back doors">
-      </picture>
       <div class="irish-card">
         <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
         <span><b>100% Irish owned</b><small>Dublin-based, working nationwide</small></span>

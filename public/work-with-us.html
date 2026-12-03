@@ -123,8 +123,9 @@ footer :focus-visible { outline-color: #fff; }
 .foot-col a:hover { color: #FFA477; transform: translateX(3px); }
 .foot-contact a { gap: 12px; }
 .foot-contact a:hover { transform: none; color: #fff; }
-.foot-contact .f-ic { width: 38px; height: 38px; border-radius: 11px; flex: none; background: rgba(254,80,0,.15); border: 1px solid rgba(254,80,0,.3); display: flex; align-items: center; justify-content: center; }
-.foot-contact .f-ic svg { width: 16px; height: 16px; color: #FFA477; }
+.foot-contact .f-ic { width: 38px; height: 38px; border-radius: 11px; flex: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); transition: background .2s, border-color .2s; display: flex; align-items: center; justify-content: center; }
+.foot-contact .f-ic svg { width: 16px; height: 16px; color: #fff; }
+.foot-contact a:hover .f-ic { background: var(--orange); border-color: var(--orange); }
 .social-row { display: flex; align-items: center; gap: 12px; }
 .social-row + .social-row { margin-top: 10px; }
 .social { display: inline-flex; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); align-items: center; justify-content: center; transition: all .2s var(--ease); }

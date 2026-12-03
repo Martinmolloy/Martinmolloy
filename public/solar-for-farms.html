@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
 <title>Solar Panels for Farms in Ireland | Aura Energy</title>
 <meta name="description" content="Solar for Irish farms: systems sized to your farm, TAMS and SEAI grants handled for you, and a choice of buying outright or a Solar PPA." />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -324,6 +323,73 @@ footer :focus-visible { outline-color: #fff; }
 .ex-row span { font-size: 14.5px; color: var(--muted); }
 .ex-row b { font-size: 1.15rem; color: var(--ink); text-align: right; }
 .ex-note { margin-top: 16px; font-size: 12.5px; }
+/* ---------------- from survey to switch-on: a dark timeline whose line fills in as it scrolls into view */
+.tl-sec { background: var(--ink); color: #fff; position: relative; overflow: hidden; }
+.tl-sec::before { content: ""; position: absolute; left: -200px; top: -240px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.18), rgba(254,80,0,0) 70%); pointer-events: none; }
+.tl-sec .container { position: relative; }
+.tl-sec .kicker { color: #FFA477; }
+.tl-sec h2 { color: #fff; }
+.tl-sec .lead { color: rgba(255,255,255,.72); }
+.tl-sec :focus-visible { outline-color: #fff; }
+.tl-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 56px; align-items: end; margin-bottom: 56px; }
+.tl-head h2 { margin-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.tl { list-style: none; position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 20px; }
+.tl-line { position: absolute; left: 10%; right: 10%; top: 31px; height: 2px; background: rgba(255,255,255,.14); border-radius: 2px; }
+.tl-fill { position: absolute; inset: 0; background: linear-gradient(90deg, var(--orange), #FF8A4D); border-radius: 2px; transform-origin: left center; transform: scaleX(1); }
+.tl-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.tl-node {
+  position: relative; z-index: 1; width: 64px; height: 64px; border-radius: 50%; flex: none;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+  background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff;
+  box-shadow: 0 0 0 8px var(--ink), 0 10px 26px rgba(254,80,0,.35);
+  transition: background .5s var(--ease), box-shadow .5s var(--ease), transform .5s var(--ease);
+}
+.tl-node svg { width: 26px; height: 26px; }
+.tl-body { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.10); border-radius: 18px; padding: 22px 18px 18px; flex: 1; width: 100%; display: flex; flex-direction: column; transition: border-color .3s, background .3s; }
+.tl-step:hover .tl-body { border-color: rgba(254,80,0,.5); background: rgba(255,255,255,.07); }
+.tl-when { align-self: center; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #FFA477; background: rgba(254,80,0,.14); border: 1px solid rgba(254,80,0,.3); border-radius: 999px; padding: 4px 10px; margin-bottom: 12px; }
+.tl-body h3 { color: #fff; font-size: 1.05rem; margin-bottom: 8px; }
+.tl-body p { color: rgba(255,255,255,.68); font-size: 14px; line-height: 1.6; }
+.tl-body p a { color: #FFA477; font-weight: 700; }
+.tl-you { margin-top: auto; padding-top: 14px; border-top: 1px dashed rgba(255,255,255,.16); font-size: 13px !important; }
+.tl-body p.tl-you { margin-top: 16px; }
+.tl-you b { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 3px; }
+.tl-foot { margin-top: 40px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: space-between; gap: 18px 28px; flex-wrap: wrap; }
+.tl-foot p { display: flex; align-items: center; gap: 12px; color: rgba(255,255,255,.8); font-weight: 600; font-size: 15px; }
+.tl-foot p svg { width: 22px; height: 22px; color: #FFA477; flex: none; }
+/* before it is seen: the line is empty and the steps wait; they light up one by one */
+.tl.armed .tl-fill { transform: scaleX(0); }
+.tl.armed .tl-node { background: #232327; box-shadow: 0 0 0 8px var(--ink), inset 0 0 0 1.5px rgba(255,255,255,.18); transform: scale(.9); }
+.tl.armed .tl-body { opacity: .35; transform: translateY(10px); }
+.tl .tl-fill { transition: transform 1.6s cubic-bezier(.45,.05,.25,1); }
+.tl .tl-body { transition: opacity .6s var(--ease), transform .6s var(--ease), border-color .3s, background .3s; }
+.tl .tl-step:nth-child(2) > * { transition-delay: .05s; }
+.tl .tl-step:nth-child(3) > * { transition-delay: .4s; }
+.tl .tl-step:nth-child(4) > * { transition-delay: .75s; }
+.tl .tl-step:nth-child(5) > * { transition-delay: 1.1s; }
+.tl .tl-step:nth-child(6) > * { transition-delay: 1.45s; }
+@media (max-width: 1100px) {
+  .tl-head { grid-template-columns: 1fr; margin-bottom: 40px; }
+  .tl { grid-template-columns: 1fr; gap: 18px; }
+  .tl-line { left: 31px; right: auto; top: 32px; bottom: 32px; width: 2px; height: auto; }
+  .tl-fill { transform-origin: center top; background: linear-gradient(180deg, var(--orange), #FF8A4D); }
+  .tl.armed .tl-fill { transform: scaleY(0); }
+  .tl-step { flex-direction: row; align-items: stretch; text-align: left; gap: 18px; }
+  .tl-node { margin-bottom: 0; }
+  .tl-when { align-self: flex-start; }
+}
+@media (max-width: 560px) {
+  .tl-node { width: 52px; height: 52px; }
+  .tl-node svg { width: 22px; height: 22px; }
+  .tl-line { left: 25px; top: 26px; bottom: 26px; }
+  .tl-step { gap: 14px; }
+  .tl-body { padding: 18px 16px 16px; }
+  .tl-foot .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl .tl-fill, .tl .tl-node, .tl .tl-body { transition: none !important; }
+}
 @media (max-width: 1024px) {
   .grant-cards { grid-template-columns: 1fr; }
   .f-stats { grid-template-columns: 1fr 1fr; }
@@ -604,17 +670,66 @@ footer :focus-visible { outline-color: #fff; }
   </div>
 </section>
 
-<section class="section tint" id="how">
+<section class="section tl-sec" id="how" aria-labelledby="tlTitle">
   <div class="container">
-    <div class="section-head">
-      <div class="kicker">How it works</div>
-      <h2>From survey to switch-on</h2>
+    <div class="tl-head">
+      <div>
+        <div class="kicker">How it works</div>
+        <h2 id="tlTitle">From survey to <span class="nowrap">switch-on</span></h2>
+      </div>
+      <p class="lead">Five steps, and we do the heavy lifting on every one. Most sites go from survey to switch-on in 6 to 10 weeks, plus the time your grant takes to approve.</p>
     </div>
-    <div class="steps">
-      <div class="step"><span class="step-n">1</span><h3>Free farm survey</h3><p>We walk the roofs, check the structure and your connection, and go through your bills and routine.</p></div>
-      <div class="step"><span class="step-n">2</span><h3>Design and grant</h3><p>A system sized to your use, with prices to buy or on a PPA, and we handle the TAMS or SEAI application.</p></div>
-      <div class="step"><span class="step-n">3</span><h3>Fitted around the farm</h3><p>Our crews work around milking, feeding and livestock movements, with the yard kept safe throughout.</p></div>
-      <div class="step"><span class="step-n">4</span><h3>Watched for 25 years</h3><p>Live monitoring and regular checks keep it earning. See <a href="maintenance.html">aftercare and maintenance</a>.</p></div>
+    <ol class="tl" id="farmTimeline">
+      <li class="tl-line" aria-hidden="true"><i class="tl-fill"></i></li>
+      <li class="tl-step">
+        <div class="tl-node"><svg class="ic"><use href="#i-survey"/></svg></div>
+        <div class="tl-body">
+          <span class="tl-when">Week 1</span>
+          <h3>Free farm survey</h3>
+          <p>We walk the sheds and roofs, check the structure and your grid connection, and go through your bills and your routine.</p>
+          <p class="tl-you"><b>Your part</b>Show us round, with a recent bill to hand.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-node"><svg class="ic"><use href="#i-panel-sun"/></svg></div>
+        <div class="tl-body">
+          <span class="tl-when">Weeks 1 to 4</span>
+          <h3>Design and prices</h3>
+          <p>A system sized to what the farm uses, priced to buy outright and on a Solar PPA, side by side.</p>
+          <p class="tl-you"><b>Your part</b>Pick the option that suits you.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-node"><svg class="ic"><use href="#i-file"/></svg></div>
+        <div class="tl-body">
+          <span class="tl-when">Before work starts</span>
+          <h3>Grant approval</h3>
+          <p>We prepare the TAMS or SEAI paperwork with you. Nothing is bought or fitted until the grant is approved.</p>
+          <p class="tl-you"><b>Your part</b>Sign the forms we fill in.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-node"><svg class="ic"><use href="#i-install"/></svg></div>
+        <div class="tl-body">
+          <span class="tl-when">1 to 3 days on site</span>
+          <h3>Fitted around the farm</h3>
+          <p>Our crews work around milking, feeding and stock movements, with the work area fenced off and the yard kept safe.</p>
+          <p class="tl-you"><b>Your part</b>Agree access times with us.</p>
+        </div>
+      </li>
+      <li class="tl-step">
+        <div class="tl-node"><svg class="ic"><use href="#i-bolt"/></svg></div>
+        <div class="tl-body">
+          <span class="tl-when">From switch-on</span>
+          <h3>Switched on and watched</h3>
+          <p>We test it, notify ESB Networks and switch it on, then watch it live for the next 25 years. <a href="maintenance.html">See aftercare</a>.</p>
+          <p class="tl-you"><b>Your part</b>Watch the savings in the app.</p>
+        </div>
+      </li>
+    </ol>
+    <div class="tl-foot">
+      <p><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Your time, start to finish: the survey, one decision and a few signatures.</p>
+      <a class="btn btn-primary" href="book-a-visit.html?site=farm&amp;from=farms">Book a free farm survey <svg class="ic"><use href="#i-arrow"/></svg></a>
     </div>
   </div>
 </section>
@@ -695,7 +810,9 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#models">Solar PPA</a>
         <a href="./#models">Capex installs</a>
         <a href="residential.html">Residential</a>
+        <a href="solar-for-farms.html">Solar for farms</a>
         <a href="./#how">How it works</a>
+        <a href="maintenance.html">Aftercare and maintenance</a>
         <a href="./#projects">Projects</a>
         <a href="about.html">About us</a>
         <a href="work-with-us.html">Work with us</a>
@@ -706,6 +823,7 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#why">Why solar</a>
         <a href="./#faq">FAQ</a>
         <a href="./#quote">Get a quote</a>
+        <a href="book-a-visit.html">Book a site visit</a>
         <a href="assets/aura-energy-brochure.pdf" download="Aura-Energy-Solar-as-a-Service-Brochure.pdf">Brochure (PDF)</a>
         <a href="investors.html">Investors</a>
       </div>
@@ -919,6 +1037,18 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
     sw.classList.toggle('is-home', home);
     sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b.hasAttribute('aria-current')); });
   });
+})();
+</script>
+<script>
+// the timeline lights up step by step the first time it scrolls into view
+(() => {
+  const tl = document.getElementById('farmTimeline');
+  if (!tl || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  tl.classList.add('armed');
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { tl.classList.remove('armed'); io.disconnect(); }
+  }), { threshold: 0.25 });
+  io.observe(tl);
 })();
 </script>
 </body>

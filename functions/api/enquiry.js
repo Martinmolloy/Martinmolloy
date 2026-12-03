@@ -69,9 +69,10 @@ const FORMS = {
     required: ['name', 'email', 'phone', 'eircode', 'days'],
     fields: {
       site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm',
-      eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill per month',
-      message: 'Notes', source: 'Came from',
+      eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill or usage',
+      mprn: 'MPRN', message: 'Notes', source: 'Came from',
     },
+    files: true,   // up to three bills (PDF or photos), emailed on in a second message
   },
   investor: {
     subject: 'New investor enquiry | auraenergy.ie',
@@ -84,6 +85,12 @@ const FORMS = {
   },
 };
 const LONG_FIELDS = new Set(['message', 'estimate']);
+// Bills uploaded with a site visit request
+const MAX_FILES = 3;
+const MAX_FILE_BYTES = 5 * 1024 * 1024;
+const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+const FILE_TYPES = /^(application\/pdf|image\/(jpeg|png|webp|heic|heif))$/;
+const FILE_EXT = /\.(pdf|jpe?g|png|webp|heic|heif)$/i;
 const VISIT_SITES = new Set(['Farm', 'Factory or warehouse', 'Retail', 'Office', 'Hotel or hospitality', 'School or community', 'Other']);
 
 // Uses a Cloudflare rate limiting binding called ENQUIRY_LIMITER when one is configured.
@@ -101,7 +108,7 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: 'busy' }, 429);
   }
 
-  const data = await readBody(request);
+  const { data, files } = await readBody(request);
   const name = data && Object.hasOwn(FORMS, data.form) ? data.form : null;
   if (!name) return reply({ error: 'invalid', fields: [] }, 400);
   const form = FORMS[name];
@@ -114,6 +121,10 @@ export async function onRequestPost({ request, env }) {
   }
   const bad = form.required.filter((key) => !values[key]);
   if (values.email && !EMAIL.test(values.email)) bad.push('email');
+  const uploads = form.files ? files : [];
+  if (uploads.length > MAX_FILES
+    || uploads.some((f) => f.size > MAX_FILE_BYTES || !(FILE_TYPES.test(f.type) || FILE_EXT.test(f.name || '')))
+    || uploads.reduce((n, f) => n + f.size, 0) > MAX_TOTAL_BYTES) bad.push('bills');
   if (bad.length) return reply({ error: 'invalid', fields: [...new Set(bad)], form: name }, 400);
 
   const to = (env.ENQUIRY_TO || '').trim();
@@ -128,6 +139,11 @@ export async function onRequestPost({ request, env }) {
     if (values[key]) message[label] = values[key];
   }
   const site = env.SITE_URL || DEFAULT_SITE;
+  if (uploads.length) {
+    const sent = await sendFiles(to, site, subject, values, uploads);
+    const n = `${uploads.length} file${uploads.length > 1 ? 's' : ''}`;
+    message['Bills uploaded'] = sent ? `${n}, sent in a separate email` : `${n}, but they did not come through. Ask for the bills at the visit.`;
+  }
   try {
     const res = await fetch(FORMSUBMIT + encodeURIComponent(to).replace('%40', '@'), {
       method: 'POST',
@@ -153,20 +169,59 @@ export async function onRequestPost({ request, env }) {
   return reply({ ok: true, form: name }, 200);
 }
 
-// Form posts (with or without JavaScript) and JSON both work. Only text values are kept.
+// FormSubmit's JSON endpoint carries text only, so bills go to its standard endpoint as a
+// multipart post, which attaches them to an email of their own. True when FormSubmit took them.
+async function sendFiles(to, site, subject, values, uploads) {
+  const body = new FormData();
+  body.append('_subject', `Bills for: ${subject}`);
+  body.append('_captcha', 'false');
+  body.append('_template', 'table');
+  if (values.email) body.append('_replyto', values.email);
+  for (const [key, label] of [['name', 'Name'], ['email', 'Email'], ['company', 'Business or farm'], ['eircode', 'Eircode']]) {
+    if (values[key]) body.append(label, values[key]);
+  }
+  uploads.forEach((file, i) => body.append(i ? `attachment${i + 1}` : 'attachment', file, safeName(file.name, i)));
+  try {
+    const res = await fetch('https://formsubmit.co/' + encodeURIComponent(to).replace('%40', '@'), {
+      method: 'POST',
+      headers: { Referer: site, Origin: new URL(site).origin },
+      body,
+      redirect: 'manual',   // success is a redirect to FormSubmit's thank-you page
+      signal: AbortSignal.timeout(30_000),
+    });
+    if (res.status >= 400) console.error('enquiry: FormSubmit did not take the bills', res.status);
+    return res.status < 400;
+  } catch (err) {
+    console.error('enquiry: could not send the bills', err && err.message);
+    return false;
+  }
+}
+
+function safeName(name, i) {
+  const clean = String(name || '').replace(/[^\w.\- ]+/g, '').trim().slice(-80);
+  return clean || `bill-${i + 1}`;
+}
+
+// Form posts (with or without JavaScript) and JSON both work. Text values are kept, and files
+// sent as "bills" are passed back separately; anything else is dropped.
 async function readBody(request) {
   try {
     if ((request.headers.get('Content-Type') || '').includes('application/json')) {
       const body = await request.json();
-      return body && typeof body === 'object' && !Array.isArray(body) ? body : null;
+      return { data: body && typeof body === 'object' && !Array.isArray(body) ? body : null, files: [] };
     }
     const out = {};
+    const files = [];
     for (const [key, value] of await request.formData()) {
-      if (typeof value === 'string' && !(key in out)) out[key] = value;
+      if (typeof value === 'string') {
+        if (!(key in out)) out[key] = value;
+      } else if (key === 'bills' && value && value.size > 0) {
+        files.push(value);
+      }
     }
-    return out;
+    return { data: out, files };
   } catch {
-    return null;
+    return { data: null, files: [] };
   }
 }
 

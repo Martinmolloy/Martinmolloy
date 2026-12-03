@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
 <title>Solar Aftercare and Maintenance | Aura Energy</title>
 <meta name="description" content="How Aura Energy looks after solar systems: live monitoring, site inspections, cleaning, repairs and warranty claims, included on a Solar PPA." />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -300,20 +299,72 @@ footer :focus-visible { outline-color: #fff; }
 .care-hero-card { background: var(--ink); color: #fff; border-radius: 26px; padding: 34px 34px 30px; position: relative; overflow: hidden; box-shadow: var(--shadow-lg); }
 .care-hero-card::after { content: ""; position: absolute; right: -90px; top: -120px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.30), rgba(254,80,0,0) 70%); pointer-events: none; }
 .care-hero-card > * { position: relative; z-index: 1; }
-.mon-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
-.mon-top b { font-size: 14px; letter-spacing: .02em; }
-.mon-live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7BE39A; }
-.mon-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2FCB63; box-shadow: 0 0 0 4px rgba(47,203,99,.2); }
-.mon-bars { display: flex; align-items: flex-end; gap: 6px; height: 120px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.14); }
-.mon-bars i { flex: 1; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, #FF8A4D, var(--orange)); opacity: .9; }
-.mon-bars i.low { background: rgba(255,255,255,.22); }
-.mon-axis { display: flex; justify-content: space-between; font-size: 11px; color: rgba(255,255,255,.5); margin-top: 8px; }
-.mon-rows { display: grid; gap: 0; margin-top: 18px; }
-.mon-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 14px; color: rgba(255,255,255,.72); }
+.mon-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.mon-top b { display: block; font-size: 15px; }
+.mon-top small { display: block; font-size: 12.5px; color: rgba(255,255,255,.55); margin-top: 2px; }
+.mon-live { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #7BE39A; padding: 5px 10px; border-radius: 999px; background: rgba(47,203,99,.1); }
+.mon-live::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #2FCB63; animation: livepulse 2s infinite; }
+@keyframes livepulse { 0% { box-shadow: 0 0 0 0 rgba(47,203,99,.55); } 70% { box-shadow: 0 0 0 9px rgba(47,203,99,0); } 100% { box-shadow: 0 0 0 0 rgba(47,203,99,0); } }
+.mon-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.1); margin-bottom: 18px; }
+.mon-tabs button { border: 0; background: transparent; color: rgba(255,255,255,.7); font: inherit; font-size: 13px; font-weight: 700; padding: 8px 6px; border-radius: 999px; cursor: pointer; transition: background .25s, color .25s; }
+.mon-tabs button:hover { color: #fff; }
+.mon-tabs button[aria-selected="true"] { background: #fff; color: var(--ink); }
+.mon-tabs button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.mon-stats { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 12px; margin-bottom: 18px; }
+.mon-stats small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.mon-stats b { display: block; margin-top: 3px; font-size: 1.35rem; font-weight: 900; letter-spacing: -0.01em; color: #fff; font-variant-numeric: tabular-nums; }
+.mon-stats b i { font-style: normal; font-size: .8rem; font-weight: 700; color: rgba(255,255,255,.6); }
+.mon-stats b.ok { color: #7BE39A; font-size: 1.05rem; margin-top: 7px; }
+.mon-chart { position: relative; height: 150px; }
+.mon-grid { position: absolute; inset: 0 0 0 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+.mon-grid i { display: block; border-top: 1px dashed rgba(255,255,255,.1); }
+.mon-bars { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 5px; border-bottom: 1px solid rgba(255,255,255,.18); }
+.mon-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; cursor: pointer; border-radius: 5px 5px 0 0; outline: none; }
+.mon-bar i { display: block; width: 100%; height: var(--h); border-radius: 5px 5px 0 0; background: linear-gradient(180deg, #FF9A62, var(--orange)); transform-origin: bottom; transform: scaleY(1); transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .2s, opacity .3s; transition-delay: var(--d, 0s); }
+.mon-bar.later i { background: transparent; border: 1.5px dashed rgba(255,255,255,.25); border-bottom: 0; }
+.mon-bar:hover i, .mon-bar:focus-visible i, .mon-bar.on i { filter: brightness(1.25); }
+.mon-bar:focus-visible i { box-shadow: 0 0 0 2px #fff; }
+.mon.wait .mon-bar i { transform: scaleY(0); }
+.mon-tip { position: absolute; bottom: calc(100% + 8px); transform: translateX(-50%); background: #fff; color: var(--ink); border-radius: 10px; padding: 7px 10px; font-size: 12.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 10px 24px rgba(0,0,0,.35); pointer-events: none; }
+.mon-tip small { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+.mon-axis { display: flex; justify-content: space-between; gap: 5px; font-size: 11px; color: rgba(255,255,255,.5); margin-top: 8px; }
+.mon-axis span { flex: 1; text-align: center; }
+.mon-rows { display: grid; gap: 0; margin-top: 16px; }
+.mon-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,.1); font-size: 13.5px; color: rgba(255,255,255,.72); }
 .mon-row:last-child { border-bottom: 0; }
 .mon-row b { color: #fff; }
 .mon-row .ok { color: #7BE39A; }
-.mon-caption { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,.5); }
+.mon-caption { margin-top: 12px; font-size: 12px; color: rgba(255,255,255,.5); }
+@media (prefers-reduced-motion: reduce) { .mon-live::before { animation: none; } .mon-bar i { transition: none; } }
+@media (max-width: 420px) { .mon-stats { grid-template-columns: 1fr 1fr; } .mon-stats > div:last-child { display: none; } .mon-bars { gap: 3px; } }
+
+/* ---------------- warranties: a photo of the work beside the guarantees */
+.g-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: center; }
+.g-photo { position: relative; }
+.g-photo img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 50%; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.g-badge { position: absolute; right: -22px; bottom: 34px; display: flex; align-items: center; gap: 12px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px 12px 12px; box-shadow: 0 18px 44px rgba(15,15,16,.16); }
+.g-badge .icon-tile { width: 40px; height: 40px; border-radius: 12px; }
+.g-badge .icon-tile svg { width: 20px; height: 20px; }
+.g-badge b { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.25; }
+.g-badge small { display: block; font-size: 12.5px; color: var(--muted); }
+.g-copy h2 { margin-bottom: 14px; }
+.g-copy .lead { margin-bottom: 30px; }
+.g-list { list-style: none; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.g-list li { display: grid; grid-template-columns: 104px 1fr; gap: 22px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.g-fig { display: flex; flex-direction: column; justify-content: center; height: 84px; border-radius: 18px; background: var(--orange-soft); border: 1px solid var(--orange-line); text-align: center; }
+.g-fig b { font-size: 2rem; font-weight: 900; letter-spacing: -0.03em; color: var(--ink); line-height: 1; }
+.g-fig b sup { font-size: .55em; color: var(--orange-text); vertical-align: top; margin-left: 1px; position: relative; top: .15em; }
+.g-fig small { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-text); margin-top: 5px; }
+.g-fig svg { width: 30px; height: 30px; margin: 0 auto; color: var(--orange-text); }
+.g-list h3 { font-size: 1.1rem; margin-bottom: 5px; }
+.g-list p { font-size: 14.5px; line-height: 1.6; }
+@media (max-width: 1024px) {
+  .g-grid { grid-template-columns: 1fr; gap: 44px; }
+  .g-photo { max-width: 560px; }
+  .g-photo img { aspect-ratio: 4 / 3; }
+  .g-badge { right: 16px; bottom: -22px; }
+}
+@media (max-width: 560px) { .g-list li { grid-template-columns: 78px 1fr; gap: 16px; } .g-fig { height: 72px; } .g-fig b { font-size: 1.6rem; } }
 .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .plan { border-radius: 24px; padding: 36px 34px; border: 1.5px solid var(--line); background: #fff; display: flex; flex-direction: column; }
 .plan.dark { background: var(--ink); border-color: var(--ink); }
@@ -327,18 +378,8 @@ footer :focus-visible { outline-color: #fff; }
 .plan li { display: flex; gap: 10px; font-size: 14.5px; color: var(--ink); }
 .plan li svg { width: 18px; height: 18px; color: var(--orange); flex: none; margin-top: 3px; }
 .plan .btn { margin-top: auto; align-self: flex-start; }
-.warr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; background: #fff; }
-.warr > div { padding: 30px 28px; border-left: 1px solid var(--line); }
-.warr > div:first-child { border-left: 0; }
-.warr b { display: block; font-size: 1.9rem; font-weight: 900; color: var(--ink); letter-spacing: -0.02em; line-height: 1.1; }
-.warr b span { font-size: 1rem; font-weight: 800; color: var(--orange-text); margin-left: 4px; }
-.warr h3 { font-size: 1rem; margin: 10px 0 6px; }
-.warr p { font-size: 14px; }
 @media (max-width: 1024px) { .plans { grid-template-columns: 1fr; } }
 @media (max-width: 720px) {
-  .warr { grid-template-columns: 1fr; }
-  .warr > div { border-left: 0; border-top: 1px solid var(--line); }
-  .warr > div:first-child { border-top: 0; }
   .plan, .care-hero-card { padding: 28px 24px; }
 }
 </style>
@@ -454,17 +495,35 @@ footer :focus-visible { outline-color: #fff; }
       </ul>
     </div>
     <div class="p-media">
-      <div class="care-hero-card" role="img" aria-label="An example of the monitoring view: a week of solar generation, with the system status shown as healthy">
-        <div class="mon-top"><b>Your system this week</b><span class="mon-live">Live</span></div>
-        <div class="mon-bars" aria-hidden="true"><i style="height:62%"></i><i style="height:78%"></i><i class="low" style="height:40%"></i><i style="height:88%"></i><i style="height:94%"></i><i style="height:71%"></i><i style="height:85%"></i></div>
-        <div class="mon-axis" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        <div class="mon-rows" aria-hidden="true">
+      <div class="care-hero-card mon" id="mon">
+        <div class="mon-top">
+          <div><b>Example system</b><small>50 kWp on a farm shed roof</small></div>
+          <span class="mon-live">Live</span>
+        </div>
+        <div class="mon-tabs" role="tablist" aria-label="Choose a period">
+          <button type="button" role="tab" aria-selected="false" data-p="day">Today</button>
+          <button type="button" role="tab" aria-selected="true" data-p="week">This week</button>
+          <button type="button" role="tab" aria-selected="false" data-p="year">This year</button>
+        </div>
+        <div class="mon-stats">
+          <div><small id="monK1">Made this week</small><b><span id="monV1">1,707</span> <i>kWh</i></b></div>
+          <div><small id="monK2">Best day</small><b id="monV2">Fri</b></div>
+          <div><small>Status</small><b class="ok">All good</b></div>
+        </div>
+        <div class="mon-chart" id="monChart" aria-label="Solar generation for the chosen period">
+          <div class="mon-grid" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="mon-bars" id="monBars"></div>
+          <div class="mon-tip" id="monTip" hidden></div>
+        </div>
+        <div class="mon-axis" id="monAxis" aria-hidden="true"></div>
+        <div class="mon-rows">
           <div class="mon-row"><span>Inverter</span><b class="ok">Working normally</b></div>
           <div class="mon-row"><span>Panels</span><b class="ok">All strings producing</b></div>
           <div class="mon-row"><span>Next site check</span><b>Booked</b></div>
         </div>
-        <p class="mon-caption">An example of the monitoring view, not a real site's figures.</p>
+        <p class="mon-caption">An example of the monitoring view, not a real site's figures. Tap or hover a bar.</p>
       </div>
+    </div>
     </div>
   </div>
 </section>
@@ -547,16 +606,27 @@ footer :focus-visible { outline-color: #fff; }
 </section>
 
 <section class="section tint" id="warranties">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">Warranties</div>
-      <h2>Built on long guarantees</h2>
-      <p class="lead">We fit Tier-1 equipment with long manufacturer warranties. Your proposal lists the exact terms for the equipment on your roof.</p>
+  <div class="container g-grid">
+    <div class="g-photo">
+      <picture>
+        <source type="image/webp" srcset="assets/about-installer-800.webp 800w, assets/about-installer-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 520px">
+        <img src="assets/about-installer-1200.jpg" width="1200" height="805" loading="lazy" decoding="async" alt="An installer in an orange hi-vis vest and a white hard hat kneels on a roof, tightening a clamp on a solar panel">
+      </picture>
+      <div class="g-badge">
+        <div class="icon-tile"><svg class="ic"><use href="#i-shield"/></svg></div>
+        <span><b>Tier-1 equipment</b><small>Fitted by Irish crews</small></span>
+      </div>
     </div>
-    <div class="warr">
-      <div><b>25<span>years+</span></b><h3>Panel performance</h3><p>Tier-1 panels typically guarantee most of their original output after 25 years or more.</p></div>
-      <div><b>10<span>years+</span></b><h3>Inverter</h3><p>Inverters typically carry a 10-year warranty, and some can be extended.</p></div>
-      <div><b>Ours<span>too</span></b><h3>Workmanship</h3><p>Our own guarantee on the installation, set out in writing in your contract.</p></div>
+    <div class="g-copy">
+      <div class="kicker">Warranties</div>
+      <h2>Guarantees that outlast the payback</h2>
+      <p class="lead">We fit Tier-1 panels and inverters with long manufacturer warranties, and we put our own guarantee on the work. Your proposal sets out the exact terms for the equipment on your roof.</p>
+      <ul class="g-list">
+        <li><div class="g-fig"><b>25<sup>+</sup></b><small>years</small></div><div><h3>Panel performance</h3><p>Tier-1 panels typically guarantee most of their original output for 25 years or more.</p></div></li>
+        <li><div class="g-fig"><b>10<sup>+</sup></b><small>years</small></div><div><h3>Inverter</h3><p>Inverters typically come with a 10-year warranty, and many can be extended.</p></div></li>
+        <li><div class="g-fig"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><small>In writing</small></div><div><h3>Our workmanship</h3><p>Our own guarantee on the installation, set out in your contract.</p></div></li>
+        <li><div class="g-fig"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg><small>Handled</small></div><div><h3>Warranty claims</h3><p>If a part fails, we deal with the manufacturer and fit the replacement. You don't chase anyone.</p></div></li>
+      </ul>
     </div>
   </div>
 </section>
@@ -627,7 +697,9 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#models">Solar PPA</a>
         <a href="./#models">Capex installs</a>
         <a href="residential.html">Residential</a>
+        <a href="solar-for-farms.html">Solar for farms</a>
         <a href="./#how">How it works</a>
+        <a href="maintenance.html">Aftercare and maintenance</a>
         <a href="./#projects">Projects</a>
         <a href="about.html">About us</a>
         <a href="work-with-us.html">Work with us</a>
@@ -638,6 +710,7 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#why">Why solar</a>
         <a href="./#faq">FAQ</a>
         <a href="./#quote">Get a quote</a>
+        <a href="book-a-visit.html">Book a site visit</a>
         <a href="assets/aura-energy-brochure.pdf" download="Aura-Energy-Solar-as-a-Service-Brochure.pdf">Brochure (PDF)</a>
         <a href="investors.html">Investors</a>
       </div>
@@ -851,6 +924,95 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
     sw.classList.toggle('is-home', home);
     sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b.hasAttribute('aria-current')); });
   });
+})();
+</script>
+<script>
+// ---- the monitoring card: an example system's output by day, week or year ----
+(() => {
+  const card = document.getElementById('mon'); if (!card) return;
+  const bars = document.getElementById('monBars'), axis = document.getElementById('monAxis'), tip = document.getElementById('monTip');
+  const k1 = document.getElementById('monK1'), v1 = document.getElementById('monV1'), k2 = document.getElementById('monK2'), v2 = document.getElementById('monV2');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const num = new Intl.NumberFormat('en-IE');
+  // made-up but realistic numbers for a 50 kWp system in Ireland (about 47,500 kWh a year)
+  const share = [2.4, 4.4, 7.8, 11, 14.4, 14.2, 13.8, 11.7, 9, 6.2, 3.1, 2];
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const DATA = {
+    day: { k1: 'Made today', k2: 'Best hour', labels: Array.from({ length: 16 }, (_, i) => (i + 6) + ':00'), axis: ['6am', '', '', '9am', '', '', '12pm', '', '', '3pm', '', '', '6pm', '', '', '9pm'],
+      vals: [1, 3, 7, 12, 18, 24, 28, 31, 32, 30, 27, 22, 16, 10, 5, 2] },
+    week: { k1: 'Made this week', k2: 'Best day', labels: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], axis: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      vals: [242, 265, 151, 281, 298, 214, 256] },
+    year: { k1: 'Made this year', k2: 'Best month', labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], axis: MONTHS.map(m => m[0]),
+      vals: share.map(p => Math.round(47500 * p / 100)) },
+  };
+  DATA.year.vals[11] += 47500 - DATA.year.vals.reduce((a, b) => a + b, 0);   // the year adds up to exactly 47,500 kWh
+  let period = 'week', ticker = 0;
+  const count = (to, from) => {
+    if (still) { v1.textContent = num.format(to); return; }
+    const t0 = performance.now(), d = 900;
+    const step = t => { const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3); v1.textContent = num.format(Math.round(from + (to - from) * e)); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const show = (p, animate) => {
+    period = p; clearInterval(ticker); hideTip();
+    const D = DATA[p], max = Math.max(...D.vals);
+    // on the "today" view, hours still to come are drawn as an outline
+    const hour = new Date().getHours(), done = p === 'day' ? Math.max(0, Math.min(16, hour - 5)) : D.vals.length;
+    const madeSoFar = D.vals.slice(0, p === 'day' && hour >= 6 && hour < 22 ? done : D.vals.length).reduce((a, b) => a + b, 0);
+    card.querySelectorAll('.mon-tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.p === p)));
+    bars.replaceChildren(...D.vals.map((v, i) => {
+      const b = document.createElement('span');
+      b.className = 'mon-bar' + (p === 'day' && hour >= 6 && hour < 22 && i >= done ? ' later' : '');
+      b.tabIndex = 0; b.setAttribute('role', 'img');
+      b.setAttribute('aria-label', D.labels[i] + ': ' + num.format(v) + ' kWh');
+      b.dataset.v = v; b.dataset.l = D.labels[i];
+      b.style.setProperty('--h', Math.max(3, Math.round(100 * v / max)) + '%');
+      b.style.setProperty('--d', (i * 0.04).toFixed(2) + 's');
+      b.appendChild(document.createElement('i'));
+      return b;
+    }));
+    axis.replaceChildren(...D.axis.map(a => { const s = document.createElement('span'); s.textContent = a; return s; }));
+    k1.textContent = p === 'day' && hour >= 6 && hour < 22 ? 'Made today so far' : D.k1;
+    k2.textContent = D.k2;
+    const best = D.vals.indexOf(max);
+    v2.textContent = p === 'day' ? D.labels[best] : p === 'week' ? D.axis[best] : MONTHS[best];
+    if (animate && !still) { card.classList.add('wait'); void bars.offsetWidth; requestAnimationFrame(() => card.classList.remove('wait')); }
+    count(madeSoFar, animate ? 0 : madeSoFar);
+    // a live feel: today's total creeps up while the sun is up
+    if (p === 'day' && hour >= 6 && hour < 22 && !still) {
+      let made = madeSoFar * 10;
+      ticker = setInterval(() => { made += 1; v1.textContent = num.format(Math.floor(made / 10)) + '.' + (made % 10); }, 2600);
+    }
+  };
+  const hideTip = () => { tip.hidden = true; bars.querySelectorAll('.mon-bar.on').forEach(b => b.classList.remove('on')); };
+  const showTip = b => {
+    hideTip(); b.classList.add('on');
+    tip.innerHTML = ''; const v = document.createElement('span'); v.textContent = num.format(+b.dataset.v) + ' kWh';
+    const l = document.createElement('small'); l.textContent = b.dataset.l; tip.append(v, l);
+    const r = b.getBoundingClientRect(), c = bars.getBoundingClientRect();
+    const x = Math.min(Math.max(r.left - c.left + r.width / 2, 40), c.width - 40);
+    tip.style.left = x + 'px'; tip.style.bottom = (r.height * parseFloat(b.style.getPropertyValue('--h')) / 100 + 8) + 'px';
+    tip.hidden = false;
+  };
+  bars.addEventListener('mouseover', e => { const b = e.target.closest('.mon-bar'); if (b) showTip(b); });
+  bars.addEventListener('mouseleave', hideTip);
+  bars.addEventListener('focusin', e => { const b = e.target.closest('.mon-bar'); if (b) showTip(b); });
+  bars.addEventListener('focusout', hideTip);
+  bars.addEventListener('click', e => { const b = e.target.closest('.mon-bar'); if (b) showTip(b); });
+  card.querySelectorAll('.mon-tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.p, true)));
+  // arrow keys move between the tabs
+  card.querySelector('.mon-tabs').addEventListener('keydown', e => {
+    const tabs = [...card.querySelectorAll('.mon-tabs button')], i = tabs.indexOf(document.activeElement);
+    if (i < 0 || !/Arrow(Left|Right)/.test(e.key)) return;
+    const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; n.focus(); n.click();
+  });
+  show('week', false);
+  // the bars grow in the first time the card is seen
+  if (!still && 'IntersectionObserver' in window) {
+    card.classList.add('wait');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.disconnect(); show(period, true); } }), { threshold: 0.35 });
+    io.observe(card);
+  }
 })();
 </script>
 </body>

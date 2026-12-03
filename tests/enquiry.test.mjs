@@ -120,6 +120,37 @@ test('a site visit request names the site type in the subject and needs a day', 
   assert.equal(calls.length, 0);
 });
 
+test('bills uploaded with a site visit go in a separate email, and bad files are refused', async () => {
+  fakeFormSubmit();
+  const fd = new FormData();
+  for (const [k, v] of Object.entries({ form: 'visit', site: 'Farm', name: 'Seán Walsh', email: 'sean@example.ie', phone: '087 555 0100', eircode: 'R95 X2Y3', days: 'Tue 8 Dec', mprn: '10012345678' })) fd.append(k, v);
+  fd.append('bills', new File(['%PDF-1.4 test'], 'June bill.pdf', { type: 'application/pdf' }));
+  fd.append('bills', new File(['jpeg'], 'july.jpg', { type: 'image/jpeg' }));
+  const req = (body) => new Request('https://aura-energy.pages.dev/api/enquiry', {
+    method: 'POST', body, headers: { Accept: 'application/json', Origin: 'https://aura-energy.pages.dev', 'CF-Connecting-IP': `198.51.100.${nextIp++}` },
+  });
+  let res = await onRequestPost({ request: req(fd), env: ENV });
+  assert.deepEqual(await res.json(), { ok: true, form: 'visit' });
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].url, 'https://formsubmit.co/leads@example.com');
+  const files = calls[0].init.body;
+  assert.equal(files.get('_subject'), 'Bills for: New site visit request (Farm) | auraenergy.ie');
+  assert.equal(files.get('attachment').name, 'June bill.pdf');
+  assert.equal(files.get('attachment2').name, 'july.jpg');
+  const main = JSON.parse(calls[1].init.body);
+  assert.equal(main['Bills uploaded'], '2 files, sent in a separate email');
+  assert.equal(main.MPRN, '10012345678');
+
+  calls = [];
+  const bad = new FormData();
+  for (const [k, v] of fd) if (k !== 'bills') bad.append(k, v);
+  bad.append('bills', new File(['MZ'], 'virus.exe', { type: 'application/octet-stream' }));
+  res = await onRequestPost({ request: req(bad), env: ENV });
+  assert.equal(res.status, 400);
+  assert.deepEqual(await res.json(), { error: 'invalid', fields: ['bills'], form: 'visit' });
+  assert.equal(calls.length, 0);
+});
+
 test('the destination address only comes from the ENQUIRY_TO setting', async () => {
   fakeFormSubmit();
   for (const env of [{}, { ENQUIRY_TO: 'not an address' }]) {

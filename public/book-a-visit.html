@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
 <title>Book a Free Site Visit | Aura Energy</title>
 <meta name="description" content="Pick the days that suit and we will arrange a free, no-obligation solar site visit for your business or farm." />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -304,7 +303,28 @@ footer :focus-visible { outline-color: #fff; }
 .bk-how li::before { counter-increment: bk; content: counter(bk); width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
 .bk-how b { display: block; color: var(--ink); font-size: 15.5px; }
 .bk-how span { font-size: 14.5px; color: var(--muted); }
-.bk-call { margin-top: 26px; font-size: 14.5px; color: var(--muted); }
+.bk-call { margin-top: 22px; font-size: 14.5px; color: var(--muted); }
+.bk-ready { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 24px 20px; box-shadow: var(--shadow); }
+.bk-ready h2 { font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; }
+.bk-ready ul { list-style: none; display: grid; gap: 12px; }
+.bk-ready li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.bk-ready li b { color: var(--ink); }
+.bk-ready li svg { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--orange-soft); color: var(--orange-text); }
+.drop { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 16px 16px 16px 14px; border: 1.5px dashed #CFCFCB; border-radius: 16px; background: #FAFAFA; cursor: pointer; transition: border-color .2s, background .2s; }
+.drop:hover, .drop.over { border-color: var(--orange); background: #FFF7F2; }
+.drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+.drop:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
+.drop-ic { width: 42px; height: 42px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex: none; color: var(--orange-text); }
+.drop-ic svg { width: 21px; height: 21px; }
+.drop-t { flex: 1; display: grid; line-height: 1.35; }
+.drop-t b { font-size: 14.5px; color: var(--ink); }
+.drop-t small { font-size: 12.5px; color: var(--muted); }
+.drop-btn { flex: none; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 999px; background: var(--ink); color: #fff; }
+.drop-list { list-style: none; display: grid; gap: 6px; margin-top: 10px; }
+.drop-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--orange-mist); border-radius: 10px; padding: 8px 12px; }
+.drop-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop-list li small { color: var(--muted); font-weight: 600; flex: none; }
+.drop-err { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--orange-text); }
 .bk-call a { color: var(--orange-text); font-weight: 800; }
 .bk-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 36px 38px 34px; box-shadow: var(--shadow-lg); }
 .bk-form fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
@@ -362,6 +382,8 @@ footer :focus-visible { outline-color: #fff; }
   .days { grid-template-columns: repeat(3, 1fr); }
   .fields { grid-template-columns: 1fr; }
   .bk-send .btn { width: 100%; }
+  .drop { flex-wrap: wrap; }
+  .drop-btn { width: 100%; text-align: center; }
 }
 </style>
 <body>
@@ -475,12 +497,21 @@ footer :focus-visible { outline-color: #fff; }
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No obligation</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>SEAI registered partner installers</li>
       </ul>
-      <p class="bk-call">Rather talk it through? Call <a href="tel:+353833945937">083 394 5937</a>.</p>
+      <div class="bk-ready">
+        <h2>Have these ready for the visit</h2>
+        <ul>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>Your electricity bills</b> for the last 12 months, or as many as you have. Upload them below or have them on the day.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span><b>Your MPRN</b>, the 11-digit number near the top of your bill.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Access</b> to the roof, the meter and the main electrical board.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-survey"/></svg><span><b>Building drawings</b>, if you have them.</span></li>
+        </ul>
+      </div>
+      <p class="bk-call">Rather talk it through? <a href="tel:+353833945937">Call us</a>.</p>
     </div>
 
     <div class="bk-card">
       <!-- Sent by functions/api/enquiry.js as the "visit" form, which emails the team (see DEPLOY.md, ENQUIRY_TO). -->
-      <form class="bk-form" id="visitForm" action="/api/enquiry" method="POST">
+      <form class="bk-form" id="visitForm" action="/api/enquiry" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="form" value="visit">
         <input type="hidden" name="source" id="visitSource" value="">
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
@@ -511,24 +542,29 @@ footer :focus-visible { outline-color: #fff; }
         </fieldset>
 
         <fieldset>
-          <legend><i>3</i>Your details</legend>
+          <legend><i>3</i>Your electricity <small>All optional</small></legend>
+          <div class="fields">
+            <label class="f">Your bill or usage <input type="text" name="bill" placeholder="e.g. about €3,000 a month"></label>
+            <label class="f">MPRN <input type="text" name="mprn" inputmode="numeric" placeholder="11 digits, top of your bill"></label>
+          </div>
+          <label class="drop" id="billDrop">
+            <input type="file" name="bills" id="billFiles" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,image/jpeg,image/png,image/webp,image/heic,image/heif">
+            <span class="drop-ic"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span>
+            <span class="drop-t"><b>Upload your recent bills</b><small>PDFs or photos, up to 3 files and 5 MB each</small></span>
+            <span class="drop-btn">Choose files</span>
+          </label>
+          <ul class="drop-list" id="billList" hidden></ul>
+          <p class="drop-err" id="billErr" role="alert" hidden></p>
+        </fieldset>
+
+        <fieldset>
+          <legend><i>4</i>Your details</legend>
           <div class="fields">
             <label class="f">Name <input type="text" name="name" autocomplete="name" required></label>
             <label class="f">Phone <input type="tel" name="phone" autocomplete="tel" required></label>
             <label class="f">Email <input type="email" name="email" autocomplete="email" required></label>
             <label class="f">Eircode of the site <input type="text" name="eircode" autocomplete="postal-code" required placeholder="e.g. R95 X2Y3"></label>
-            <label class="f">Business or farm name <em>(optional)</em> <input type="text" name="company" autocomplete="organization"></label>
-            <label class="f">Electricity bill per month <em>(optional)</em>
-              <select name="bill">
-                <option value="">Choose one</option>
-                <option>Under €500</option>
-                <option>€500 to €2,000</option>
-                <option>€2,000 to €5,000</option>
-                <option>€5,000 to €10,000</option>
-                <option>Over €10,000</option>
-                <option>Not sure</option>
-              </select>
-            </label>
+            <label class="f full">Business or farm name <em>(optional)</em> <input type="text" name="company" autocomplete="organization"></label>
             <label class="f full">Anything we should know? <em>(optional)</em> <textarea name="message" placeholder="Roof type, access, the best person to meet, or a time that never suits"></textarea></label>
           </div>
         </fieldset>
@@ -563,7 +599,9 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#models">Solar PPA</a>
         <a href="./#models">Capex installs</a>
         <a href="residential.html">Residential</a>
+        <a href="solar-for-farms.html">Solar for farms</a>
         <a href="./#how">How it works</a>
+        <a href="maintenance.html">Aftercare and maintenance</a>
         <a href="./#projects">Projects</a>
         <a href="about.html">About us</a>
         <a href="work-with-us.html">Work with us</a>
@@ -574,6 +612,7 @@ footer :focus-visible { outline-color: #fff; }
         <a href="./#why">Why solar</a>
         <a href="./#faq">FAQ</a>
         <a href="./#quote">Get a quote</a>
+        <a href="book-a-visit.html">Book a site visit</a>
         <a href="assets/aura-energy-brochure.pdf" download="Aura-Energy-Solar-as-a-Service-Brochure.pdf">Brochure (PDF)</a>
         <a href="investors.html">Investors</a>
       </div>
@@ -812,7 +851,7 @@ const ENQUIRY_DIRECT = 'https://formsubmit.co/ajax/martin@swarmsolar.co.uk';
 const ENQUIRY_FORMS = {
   quote: ['New quote request | auraenergy.ie', { name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', role: 'Role', county: 'County', sector: 'Sector', eircode: 'Eircode', ownership: 'Premises ownership', spend: 'Monthly spend', model: 'Preferred model', timeframe: 'Timeframe', message: 'Message', source: 'Came from' }],
   estimate: ['New roof estimate request | auraenergy.ie', { email: 'Email', estimate: 'Estimate' }],
-  visit: ['New site visit request | auraenergy.ie', { site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm', eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill per month', message: 'Notes', source: 'Came from' }],
+  visit: ['New site visit request | auraenergy.ie', { site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm', eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill or usage', mprn: 'MPRN', message: 'Notes', source: 'Came from' }],
   investor: ['New investor enquiry | auraenergy.ie', { name: 'Name', email: 'Email', type: 'Investor type', amount: 'Indicative amount', organisation: 'Organisation', message: 'Message' }],
 };
 async function sendDirect(form) {
@@ -828,6 +867,7 @@ async function sendDirect(form) {
   }
   try {
     const body = new FormData(); Object.entries(msg).forEach(([k, v]) => body.append(k, v));
+    fd.getAll('bills').filter(f => f && f.size).forEach((f, i) => body.append(i ? 'attachment' + (i + 1) : 'attachment', f, f.name));
     const res = await fetch(ENQUIRY_DIRECT, { method: 'POST', headers: { Accept: 'application/json' }, body });
     const out = await res.json();
     return String(out.success) === 'true' ? { ok: true } : null;
@@ -846,7 +886,7 @@ function sendEnquiry(form, onSent) {
     note.hidden = true;
     let data = null;
     try {
-      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(new FormData(form)) });
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: form.enctype === 'multipart/form-data' ? new FormData(form) : new URLSearchParams(new FormData(form)) });
       data = await res.json();
     } catch { /* offline, or no server behind the page (a static preview) */ }
     // any real web address gets the direct route, so a custom domain or a new host works too
@@ -916,10 +956,32 @@ function sendEnquiry(form, onSent) {
   document.getElementById('visitSource').value = (from || 'direct').slice(0, 120);
 })();
 
+// ---- bill uploads: check the files before they are sent, and list them ----
+(() => {
+  const input = document.getElementById('billFiles'), list = document.getElementById('billList');
+  const err = document.getElementById('billErr'), drop = document.getElementById('billDrop');
+  const OK = /\.(pdf|jpe?g|png|webp|heic|heif)$/i, MAX = 3, EACH = 5 * 1024 * 1024;
+  const size = n => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+  const check = () => {
+    const files = [...input.files];
+    let msg = '';
+    if (files.length > MAX) msg = 'Please choose up to 3 files.';
+    else if (files.some(f => !OK.test(f.name))) msg = 'Bills need to be PDFs or photos (JPG, PNG or HEIC).';
+    else if (files.some(f => f.size > EACH)) msg = 'Each file needs to be under 5 MB. A photo of the bill works well.';
+    err.hidden = !msg; err.textContent = msg;
+    input.setCustomValidity(msg);
+    list.hidden = !files.length;
+    list.replaceChildren(...files.map(f => { const li = document.createElement('li'); const a = document.createElement('span'); a.textContent = f.name; const b = document.createElement('small'); b.textContent = size(f.size); li.append(a, b); return li; }));
+  };
+  input.addEventListener('change', check);
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, () => drop.classList.add('over')));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, () => drop.classList.remove('over')));
+})();
+
 sendEnquiry(document.getElementById('visitForm'), form => {
   form.innerHTML = '<div class="bk-done"><div class="icon-tile"><svg class="ic"><use href="#i-calendar"/></svg></div>' +
     '<h2 tabindex="-1">Thanks, your visit request is in</h2>' +
-    '<p>We will call you to agree a time on one of the days you picked. If anything changes in the meantime, call us on 083 394 5937.</p></div>';
+    '<p>We will call you to agree a time on one of the days you picked. If anything changes in the meantime, <a href="tel:+353833945937">call us</a>.</p></div>';
   form.querySelector('h2').focus();
 });
 </script>

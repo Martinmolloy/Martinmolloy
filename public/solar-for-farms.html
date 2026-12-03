@@ -68,7 +68,7 @@ p { color: var(--muted); }
   border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s;
 }
 .nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 24px rgba(15,15,16,.05); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 16px; }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 0; }
 .logo { display: flex; align-items: center; color: var(--ink); }
 .logo-mark { display: block; width: 135px; height: 21px; flex: none; }
 .nav-links { display: flex; align-items: center; gap: 28px; }
@@ -447,6 +447,8 @@ footer :focus-visible { outline-color: #fff; }
   .f-stat:first-child { border-top: 0; }
   .way, .ex-l, .ex-r { padding: 28px 24px; }
 }
+
+footer::before { display: none; }
 </style>
 <body>
 
@@ -591,7 +593,7 @@ footer :focus-visible { outline-color: #fff; }
       <article class="card">
         <div class="icon-tile"><svg class="ic"><use href="#i-snow"/></svg></div>
         <h3>Dairy</h3>
-        <p>Milk cooling, water heating and the vacuum pump. Solar covers the daytime cooling and hot water, and a battery can carry power into evening milking.</p>
+        <p>Milk cooling, water heating and the vacuum pump. Solar covers the daytime cooling and hot water, two of the biggest loads on a dairy farm.</p>
       </article>
       <article class="card">
         <div class="icon-tile"><svg class="ic"><use href="#i-fan"/></svg></div>
@@ -657,7 +659,7 @@ footer :focus-visible { outline-color: #fff; }
         <h3>TAMS 3 Solar Capital Investment</h3>
         <p>The farm route, run by the Department of Agriculture. Pays 60% of approved costs up to a €90,000 investment ceiling per holding, so up to €54,000 in grant.</p>
         <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg>Systems up to 62&nbsp;kWp, with batteries up to half the panel capacity</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Systems up to 62&nbsp;kWp</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Sized to the farm's own yearly use, which can include one farm dwelling</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Its own ceiling, separate from other TAMS investments</li>
         </ul>
@@ -668,7 +670,7 @@ footer :focus-visible { outline-color: #fff; }
         <p>SEAI's business scheme, open to farms. Paid per kWp on a sliding scale, for systems up to 1,000&nbsp;kWp, so it can suit bigger farms.</p>
         <ul>
           <li><svg class="ic"><use href="#i-check"/></svg>€600/kWp from 7 to 20&nbsp;kWp, €400/kWp to 200&nbsp;kWp, €300/kWp to 1,000&nbsp;kWp</li>
-          <li><svg class="ic"><use href="#i-check"/></svg>No battery grant under this scheme</li>
+          <li><svg class="ic"><use href="#i-check"/></svg>Open to farms as well as businesses, schools and non-profits</li>
           <li><svg class="ic"><use href="#i-check"/></svg>Approval must be in place before anything is bought or fitted</li>
         </ul>
       </article>
@@ -834,16 +836,6 @@ footer :focus-visible { outline-color: #fff; }
 
 <footer>
   <div class="container">
-    <div class="foot-cta">
-      <div>
-        <h2>Ready to pay less for power?</h2>
-        <p>Get a free site assessment and see your PPA rate and a capex price side by side, within one business day. Most sites go from survey to switch-on in 6 to 10 weeks, so the sooner we look, the sooner you save.</p>
-      </div>
-      <div class="foot-cta-btns">
-        <a href="./#quote" class="btn btn-primary btn-lg">Get your free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a href="tel:+353833945937" class="btn btn-outline-light btn-lg" title="+353 83 394 5937"><svg class="ic"><use href="#i-phone"/></svg> Call now</a>
-      </div>
-    </div>
     <div class="foot-grid">
       <div class="foot-col">
         <h3>Company</h3>

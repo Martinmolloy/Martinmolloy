@@ -586,7 +586,7 @@ footer::before {
 /* ============================================================ COVERAGE MAP */
 .cov-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 60px; align-items: center; }
 .cov-copy .section-head { margin-bottom: 30px; }
-.cov-card { background: #FAFAFB; border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px 26px; max-width: 480px; }
+.cov-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px 26px 26px; max-width: 480px; }
 .cov-name { font-weight: 900; font-size: 1.3rem; letter-spacing: -0.015em; }
 .cov-prov { color: var(--muted); font-size: 12px; font-weight: 700; margin-left: 12px; letter-spacing: .1em; text-transform: uppercase; }
 .cov-yield { margin: 12px 0 8px; display: flex; align-items: baseline; gap: 8px; }
@@ -1062,16 +1062,23 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 /* the "or" between the two */
 .ways-or { position: relative; width: 64px; display: flex; align-items: center; justify-content: center; }
 .ways-or span { width: 52px; height: 52px; border-radius: 50%; background: #fff; border: 1.5px solid var(--line); box-shadow: 0 8px 24px rgba(17,17,19,.10); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 15px; color: var(--ink); text-transform: uppercase; letter-spacing: .04em; z-index: 2; }
-/* the line-by-line table, folded away */
-.ways-compare { margin-top: 34px; border: 1px solid var(--line); border-radius: 20px; background: #fff; overflow: hidden; }
-.ways-compare summary { list-style: none; display: flex; justify-content: center; align-items: center; gap: 12px; padding: 20px 24px; font-weight: 800; font-size: 15px; cursor: pointer; }
+/* very narrow phones: the project cards and their figures fit the screen */
+@media (max-width: 380px) {
+  .projects, .quote-grid { grid-template-columns: minmax(0, 1fr); }
+  .project-meta { flex-wrap: wrap; gap: 12px 20px; }
+  .qform { padding: 26px 18px; }
+  .frow, .model-pick { grid-template-columns: minmax(0, 1fr); }
+  .mobile-cta .btn { padding-inline: 14px; min-width: 0; }
+}
+/* the line-by-line table, folded away behind a small centred button */
+.ways-compare { margin-top: 30px; text-align: center; }
+.ways-compare summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 700; font-size: 14.5px; color: var(--ink); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
 .ways-compare summary::-webkit-details-marker { display: none; }
-.ways-compare summary .fx { width: 28px; height: 28px; border-radius: 50%; background: var(--orange-soft); color: var(--orange); display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease); }
-.ways-compare summary .fx svg { width: 14px; height: 14px; stroke-width: 2.6; }
-.ways-compare[open] summary .fx { transform: rotate(45deg); background: var(--orange); color: #fff; }
-.ways-compare summary:focus-visible { outline-offset: -3px; border-radius: 20px; }
-.ways-compare .compare { margin: 0; padding: 0 20px 20px; overflow-x: auto; }
-.ways-compare .compare table { box-shadow: none; }
+.ways-compare summary:hover { border-color: var(--ink); }
+.cmp-chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
+.ways-compare[open] .cmp-chev { transform: rotate(180deg); }
+.ways-compare .compare { margin: 22px 0 0; text-align: left; overflow-x: auto; animation: pathIn .4s var(--ease); }
+.wb-note { font-size: 11.5px; color: rgba(255,255,255,.45); margin-top: 2px; }
 @media (max-width: 960px) {
   .ways { grid-template-columns: 1fr; gap: 20px; }
   .ways-or { width: 100%; height: 0; }
@@ -1497,9 +1504,10 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <h3>Buy the power</h3>
         <p class="way-sub">We fund, install and run the system. You just pay for the power it makes.</p>
         <div class="way-big"><span class="way-eur">€</span><b>0</b><small>upfront</small></div>
-        <div class="way-vis" role="img" aria-label="Your PPA rate is up to 50% below the grid rate">
-          <div class="wb"><span>Grid electricity</span><em>Today's rate</em><i><u style="--w:100%"></u></i></div>
-          <div class="wb wb-on"><span>Your PPA rate</span><em>Up to 50% less</em><i><u style="--w:55%"></u></i></div>
+        <div class="way-vis" role="img" aria-label="Illustrative rates: a typical commercial grid rate of about 32 cent a unit, against a PPA rate from about 16 cent">
+          <div class="wb"><span>Typical grid rate</span><em>~32c a unit</em><i><u style="--w:100%"></u></i></div>
+          <div class="wb wb-on"><span>Your PPA rate</span><em>from ~16c a unit</em><i><u style="--w:50%"></u></i></div>
+          <p class="wb-note">Illustrative commercial rates. Yours comes from a free site survey.</p>
         </div>
         <ul class="way-list">
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>No upfront cost, no debt, no capex approval</span></li>
@@ -1525,12 +1533,12 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>SEAI or TAMS grant, plus a 100% tax write-off in year one</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Optional care plan to keep it monitored and maintained</span></li>
         </ul>
-        <a href="#quote" class="btn btn-dark way-btn">Get a capex price <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="#quote" class="btn btn-dark way-btn">Get a quote <svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
 
     <details class="ways-compare reveal">
-      <summary>Compare them line by line <span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+      <summary><span>Compare them line by line</span><svg class="cmp-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="compare">
       <table>
         <thead>
@@ -1656,44 +1664,6 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   </div>
 </section>
 
-<!-- ============================================================ RATE COMPARISON -->
-<section class="section">
-  <div class="container rate-wrap">
-    <div class="reveal">
-      <div class="kicker">The PPA advantage</div>
-      <h2 style="margin-bottom:16px">Pay less for every unit, from day one</h2>
-      <p class="lead">Irish commercial electricity prices are among the highest in Europe, and they move with global markets. A Solar PPA locks in a lower rate for the power your roof produces, giving you an immediate saving and long-term certainty.</p>
-      <div class="rate-points">
-        <div class="rate-point">
-          <div class="icon-tile"><svg class="ic"><use href="#i-euro-down"/></svg></div>
-          <div><h3>Immediate savings</h3><p>Your PPA rate is set below your current grid rate, so the saving starts the day the system is switched on, not after a payback period.</p></div>
-        </div>
-        <div class="rate-point">
-          <div class="icon-tile"><svg class="ic"><use href="#i-shield"/></svg></div>
-          <div><h3>Price certainty</h3><p>While grid prices fluctuate with gas markets, your solar rate is fixed and predictable, a genuine hedge for your energy budget.</p></div>
-        </div>
-        <div class="rate-point">
-          <div class="icon-tile"><svg class="ic"><use href="#i-leaf"/></svg></div>
-          <div><h3>Verified green energy</h3><p>Every kWh is generated on your own roof: real, traceable decarbonisation for your ESG reporting and your customers.</p></div>
-        </div>
-      </div>
-      <a href="#quote" class="btn btn-primary" style="margin-top:34px">See your exact rate <svg class="ic"><use href="#i-arrow"/></svg></a>
-    </div>
-    <div class="rate-card reveal">
-      <div class="kicker" style="margin-bottom:26px">Illustrative unit rate (c/kWh)</div>
-      <div class="rate-row">
-        <div class="top"><span>Typical commercial grid rate</span><span class="val">~32c</span></div>
-        <div class="rate-track"><div class="rate-fill rate-grid-fill" data-w="100%"></div></div>
-      </div>
-      <div class="rate-row">
-        <div class="top"><span style="color:var(--orange-text)">Aura Solar PPA rate</span><span class="val" style="color:var(--orange-text)">from ~16c</span></div>
-        <div class="rate-track"><div class="rate-fill rate-ppa-fill" data-w="50%"></div></div>
-      </div>
-      <div class="rate-badge"><svg class="ic"><use href="#i-check"/></svg> Up to 50% cheaper, fixed for the term</div>
-      <p class="rate-note">Example for illustration. Your actual PPA rate depends on site, system size and term. We'll quote your exact rate after a free site assessment.</p>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================ ROOF ESTIMATOR -->
 <section class="section" id="calculator" style="padding-top:0">
@@ -1784,8 +1754,63 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   </div>
 </section>
 
+<!-- ============================================================ GRANTS -->
+<section class="section steps-bg" id="grants">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="kicker">Grants &amp; incentives</div>
+      <h2>The State pays for part of the roof</h2>
+      <p class="lead">Irish commercial solar carries real public funding. Which scheme applies depends on what you are and how big the system is, and only one grant can go on any one system. We work with SEAI registered partner installers and handle the applications end to end.</p>
+    </div>
+    <p class="grant-flag reveal"><svg class="ic"><use href="#i-euro-down"/></svg> <span><b>Enhanced rates now open.</b> SEAI has roughly doubled its business solar grant for new applications made between 6 October 2026 and 6 July 2027.</span></p>
+    <div class="grant-cards">
+      <article class="grant-card reveal">
+        <span class="grant-amt">Up to €325,200</span>
+        <h3>SEAI Non-Domestic Microgen</h3>
+        <p>The main business scheme. Paid per kWp on a sliding scale, so the rate per kWp falls as the system gets bigger, for systems up to 1,000&nbsp;kWp.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg> Businesses, farms, schools, community centres and non-profits</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> €600/kWp from 7 to 20&nbsp;kWp, €400/kWp to 200&nbsp;kWp, €300/kWp to 1,000&nbsp;kWp</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> SEAI-registered installer, with approval in place before materials are bought or work starts</li>
+        </ul>
+      </article>
+      <article class="grant-card reveal">
+        <span class="grant-amt">60% grant</span>
+        <h3>TAMS 3 Solar Capital Investment</h3>
+        <p>The farm route, run by the Department of Agriculture rather than SEAI. Pays 60% of approved costs up to a €90,000 investment ceiling per holding, so up to €54,000 in grant.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg> Systems up to 62&nbsp;kWp</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Sized to the farm's own yearly use, which can include one farm dwelling</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Can't be combined with the SEAI grant on the same system</li>
+        </ul>
+      </article>
+      <article class="grant-card reveal">
+        <span class="grant-amt">100% in year one</span>
+        <h3>Accelerated Capital Allowance</h3>
+        <p>A tax measure rather than a grant. Write the full cost off against trading profits in the year the system starts working, instead of over eight years. Runs to 31 December 2030.</p>
+        <ul>
+          <li><svg class="ic"><use href="#i-check"/></svg> Companies, sole traders and other businesses paying Irish tax</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> The panel model must be on SEAI's Triple E register</li>
+          <li><svg class="ic"><use href="#i-check"/></svg> Claimed on your cost after any grant</li>
+        </ul>
+      </article>
+    </div>
+    <div class="grant-live reveal">
+      <div>
+        <span class="grant-live-k">On the roof you're estimating</span>
+        <span class="grant-live-n" id="grantAmt">€0</span>
+      </div>
+      <div>
+        <p id="grantCopy"></p>
+        <a href="#quote" class="btn btn-primary">Check your eligibility <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+    <p class="grant-note">SEAI figures are the enhanced rates for new applications made from 6 October 2026 to 6 July 2027; SEAI offers are valid for 8 months. TAMS terms are from the Department of Agriculture's TAMS 3 Solar terms and conditions (June 2026). Checked October 2026. Schemes change and approval must be in place before work starts, so treat these figures as indicative.</p>
+  </div>
+</section>
+
 <!-- ============================================================ PROJECTS -->
-<section class="section" id="projects" style="padding-top:0">
+<section class="section" id="projects">
   <div class="container">
     <div class="section-head reveal">
       <div class="kicker">Our work</div>
@@ -1893,46 +1918,9 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   </div>
 </section>
 
-<!-- ============================================================ SECTORS -->
-<section class="section steps-bg" id="sectors">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="kicker">Who we work with</div>
-      <h2>Built around how your sector uses power</h2>
-      <p class="lead">Solar economics come down to one thing: using the power while your roof is producing it. Here's how that plays out sector by sector.</p>
-    </div>
-    <div class="chip-rail sec-rail reveal" id="secRail" role="group" aria-label="Sector">
-      <button type="button" data-sector="industrial" aria-pressed="true">Manufacturing</button>
-      <button type="button" data-sector="warehouse" aria-pressed="false">Warehousing</button>
-      <button type="button" data-sector="agri" aria-pressed="false">Agri &amp; Food</button>
-      <button type="button" data-sector="school" aria-pressed="false">Public sector</button>
-      <button type="button" data-sector="hospital" aria-pressed="false">Hospital</button>
-      <button type="button" data-sector="university" aria-pressed="false">University</button>
-      <button type="button" data-sector="airport" aria-pressed="false">Airport</button>
-      <button type="button" data-sector="residential" aria-pressed="false">Apartments</button>
-    </div>
-    <div class="sec-stage reveal" id="secStage">
-      <div class="massview">
-        <canvas id="secCv" tabindex="0" role="img" aria-label="Rotatable 3D sketch of a typical Manufacturing & Industrial roof with its solar array. Use the left and right arrow keys to turn it."></canvas>
-        <span class="massview-hint">Drag to spin</span>
-      </div>
-      <div class="sec-copy" aria-live="polite">
-        <span class="sec-idx" id="secIdx">01 / 08</span>
-        <h3 id="secName">Manufacturing &amp; Industrial</h3>
-        <p id="secCopy">Single-shift plants draw hard through the middle of the day, which is exactly when the array is at full output. Most of what the roof makes never reaches the meter.</p>
-        <dl class="sec-facts">
-          <div><dt>Typical roof</dt><dd id="secArea">2,400 m²</dd></div>
-          <div><dt>Used on site</dt><dd id="secUse">78%</dd></div>
-          <div><dt>Indicative array</dt><dd id="secKwp">436 kWp</dd></div>
-        </dl>
-        <a class="btn btn-primary" href="#calculator" id="secCta">Model this roof <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- ============================================================ WHY SOLAR -->
-<section class="section" id="why">
+<section class="section steps-bg" id="why">
   <div class="container">
     <div class="head-pic reveal">
       <div class="section-head">
@@ -1940,7 +1928,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <h2>Why Irish businesses are switching to solar</h2>
         <p class="lead">Electricity is one of the few overheads you can permanently cut. With our PPA model, there's no capital barrier and no reason to wait.</p>
       </div>
-      <!-- An illustration made with AI, and labelled as one. Swap in a real photo when there is a good one. -->
+      <!-- Swap in a real project photo when there is a good one. -->
       <figure class="head-photo">
         <picture>
           <source type="image/webp" srcset="assets/why-roof-640.webp 640w, assets/why-roof-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 520px">
@@ -1984,7 +1972,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 </section>
 
 <!-- ============================================================ ESG / CSRD -->
-<section class="section steps-bg" id="esg">
+<section class="section" id="esg">
   <div class="container">
     <div class="section-head reveal">
       <div class="kicker">ESG and CSRD</div>
@@ -2012,63 +2000,9 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 </section>
 
 
-<!-- ============================================================ GRANTS -->
-<section class="section-sm" id="grants">
-  <div class="container">
-    <div class="section-head reveal">
-      <div class="kicker">Grants &amp; incentives</div>
-      <h2>The State pays for part of the roof</h2>
-      <p class="lead">Irish commercial solar carries real public funding. Which scheme applies depends on what you are and how big the system is, and only one grant can go on any one system. We work with SEAI registered partner installers and handle the applications end to end.</p>
-    </div>
-    <p class="grant-flag reveal"><svg class="ic"><use href="#i-euro-down"/></svg> <span><b>Enhanced rates now open.</b> SEAI has roughly doubled its business solar grant for new applications made between 6 October 2026 and 6 July 2027.</span></p>
-    <div class="grant-cards">
-      <article class="grant-card reveal">
-        <span class="grant-amt">Up to €325,200</span>
-        <h3>SEAI Non-Domestic Microgen</h3>
-        <p>The main business scheme. Paid per kWp on a sliding scale, so the rate per kWp falls as the system gets bigger, for systems up to 1,000&nbsp;kWp.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg> Businesses, farms, schools, community centres and non-profits</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> €600/kWp from 7 to 20&nbsp;kWp, €400/kWp to 200&nbsp;kWp, €300/kWp to 1,000&nbsp;kWp</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> SEAI-registered installer, with approval in place before materials are bought or work starts</li>
-        </ul>
-      </article>
-      <article class="grant-card reveal">
-        <span class="grant-amt">60% grant</span>
-        <h3>TAMS 3 Solar Capital Investment</h3>
-        <p>The farm route, run by the Department of Agriculture rather than SEAI. Pays 60% of approved costs up to a €90,000 investment ceiling per holding, so up to €54,000 in grant.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg> Systems up to 62&nbsp;kWp, with batteries up to half the panel capacity</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> Sized to the farm's own yearly use, which can include one farm dwelling</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> Can't be combined with the SEAI grant on the same system</li>
-        </ul>
-      </article>
-      <article class="grant-card reveal">
-        <span class="grant-amt">100% in year one</span>
-        <h3>Accelerated Capital Allowance</h3>
-        <p>A tax measure rather than a grant. Write the full cost off against trading profits in the year the system starts working, instead of over eight years. Runs to 31 December 2030.</p>
-        <ul>
-          <li><svg class="ic"><use href="#i-check"/></svg> Companies, sole traders and other businesses paying Irish tax</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> The panel model must be on SEAI's Triple E register</li>
-          <li><svg class="ic"><use href="#i-check"/></svg> Claimed on your cost after any grant</li>
-        </ul>
-      </article>
-    </div>
-    <div class="grant-live reveal">
-      <div>
-        <span class="grant-live-k">On the roof you're estimating</span>
-        <span class="grant-live-n" id="grantAmt">€0</span>
-      </div>
-      <div>
-        <p id="grantCopy"></p>
-        <a href="#quote" class="btn btn-primary">Check your eligibility <svg class="ic"><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-    <p class="grant-note">SEAI figures are the enhanced rates for new applications made from 6 October 2026 to 6 July 2027; SEAI offers are valid for 8 months. TAMS terms are from the Department of Agriculture's TAMS 3 Solar terms and conditions (June 2026). Checked October 2026. Schemes change and approval must be in place before work starts, so treat these figures as indicative.</p>
-  </div>
-</section>
 
 <!-- ============================================================ COVERAGE -->
-<section class="section" id="coverage">
+<section class="section steps-bg" id="coverage">
   <div class="container">
     <div class="cov-wrap">
       <div class="cov-copy">
@@ -2871,7 +2805,7 @@ function sendEnquiry(form, onSent) {
   return { view, draw: drawMass };
   };
   const MV = makeMass($('massCv'));
-  const SV = makeMass($('secCv'));
+  const SV = $('secCv') ? makeMass($('secCv')) : null;
 
   // ---- sliders ----
   const sliders = [['rngArea', 'area'], ['rngGrid', 'grid'], ['rngUse', 'use']].map(([id, key]) => ({ el: $(id), key }));
@@ -2958,6 +2892,7 @@ function sendEnquiry(form, onSent) {
   };
   document.querySelectorAll('#estSecs button').forEach(b => b.addEventListener('click', () => setEstSector(b.dataset.sector)));
 
+  if (rail) {
   // the showcase cycles on its own until someone takes the wheel
   let secTimer = null, secVisible = false, secHover = false, secStopped = reduceMotion;
   const armRotate = () => {
@@ -2981,6 +2916,7 @@ function sendEnquiry(form, onSent) {
   });
   new IntersectionObserver(([e]) => { secVisible = e.isIntersecting; armRotate(); }, { threshold: 0.3 }).observe(stage);
   $('secCta').addEventListener('click', () => { stopRotate(); setEstSector($('secCta').dataset.sector || 'industrial'); });
+  }
 
   // estimate email: the summary above goes with it
   sendEnquiry($('estForm'), form => {
@@ -2988,7 +2924,7 @@ function sendEnquiry(form, onSent) {
     form.firstChild.focus();
   });
 
-  showSector('industrial');
+  if (rail) showSector('industrial');
   render();
 })();
 

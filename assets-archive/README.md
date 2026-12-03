@@ -36,5 +36,6 @@ those are for real photos only.
 - `farm-dairy-shed.jpg`: the background of the top section of the Solar for farms page. The site's
   copy is a wide crop, mirrored so the shed sits on the right, with the reversed tractor lettering
   softened, and the page darkens and mutes it.
-- `van-crew-unloading.jpg`: the top picture on the About page. The number plate is blurred; keep it blurred.
+- `van-pembroke-street.jpg`: the top picture on the About page (the Aura van on Pembroke Street).
+- `van-crew-unloading.jpg`: not used on the site right now. Its number plate is blurred.
 - `crew-fitting-panel.mp4`: the jobs page picture is a still frame from this clip (at about 1 second).

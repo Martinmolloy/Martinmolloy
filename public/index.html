@@ -1018,49 +1018,43 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 .way-ppa h3 { color: #fff; }
 .way-sub { font-size: 15px; max-width: 42ch; }
 .way-ppa .way-sub { color: rgba(255,255,255,.72); }
-/* the big euro figure */
-.way-big { display: flex; align-items: flex-start; gap: 4px; margin: 26px 0 22px; line-height: .82; }
-.way-eur { font-size: 2.6rem; font-weight: 800; margin-top: .25rem; color: var(--orange); }
-.way-big b { font-size: clamp(5rem, 9vw, 6.6rem); font-weight: 900; letter-spacing: -0.05em; }
+/* the big figure */
+.way-big { display: flex; align-items: flex-end; gap: 4px; margin: 24px 0 20px; line-height: .82; }
+.way-eur { align-self: flex-start; font-size: 2.4rem; font-weight: 800; margin-top: .2rem; color: var(--orange); }
+.way-big b { font-size: clamp(4.4rem, 7.6vw, 5.8rem); font-weight: 900; letter-spacing: -0.05em; }
 .way-ppa .way-big b { color: #fff; }
-.way-big small { align-self: flex-end; margin: 0 0 .5rem 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
+.way-capex .way-big b { color: var(--ink); }
+.way-big small { margin: 0 0 .45rem 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.25; }
 .way-ppa .way-big small { color: rgba(255,255,255,.75); }
 .way-capex .way-big small { color: var(--muted); }
-/* what you pay per unit, against the grid */
-.way-bars { display: grid; gap: 12px; padding: 18px 18px 16px; border-radius: 18px; margin-bottom: 24px; }
-.way-ppa .way-bars { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
-.way-capex .way-bars { background: var(--orange-mist); border: 1px solid var(--line); }
-.wb { display: grid; grid-template-columns: 118px 1fr auto; align-items: center; gap: 12px; font-size: 13px; }
+/* one small picture each: the rate against the grid, or the payback over the system's life */
+.way-vis { display: grid; gap: 14px; padding: 18px 18px 16px; border-radius: 18px; margin-bottom: 24px; }
+.way-ppa .way-vis { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
+.way-capex .way-vis { background: var(--orange-mist); border: 1px solid var(--line); }
+.wb { display: grid; grid-template-columns: 1fr auto; row-gap: 7px; font-size: 13px; }
 .wb span { font-weight: 700; }
-.way-ppa .wb span { color: rgba(255,255,255,.8); }
-.wb i { display: block; height: 12px; border-radius: 999px; overflow: hidden; }
-.way-ppa .wb i { background: rgba(255,255,255,.08); }
-.way-capex .wb i { background: #E6E6E8; }
-.wb u { display: block; height: 100%; width: var(--w); border-radius: 999px; background: #A9A9AE; transform-origin: left center; transform: scaleX(0); transition: transform 1.3s cubic-bezier(.2,.8,.2,1) .2s; }
-.wb-on u { background: linear-gradient(90deg, var(--orange), #FF8A4D); transition-delay: .5s; }
-.way-card.in .wb u { transform: scaleX(1); }
-.wb em { font-style: normal; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.way-ppa .wb span { color: rgba(255,255,255,.85); }
+.wb em { font-style: normal; font-size: 12px; font-weight: 700; }
 .way-ppa .wb em { color: rgba(255,255,255,.55); }
 .way-ppa .wb-on em { color: #FFA477; }
-.way-capex .wb em { color: var(--muted); }
-.way-capex .wb-on em { color: var(--orange-text); }
+.wb i { grid-column: 1 / -1; display: block; height: 10px; border-radius: 999px; overflow: hidden; background: rgba(255,255,255,.08); }
+.wb u, .wt u { display: block; height: 100%; border-radius: 999px; transform-origin: left center; transform: scaleX(0); transition: transform 1.3s cubic-bezier(.2,.8,.2,1) .2s; }
+.wb u { width: var(--w); background: #A9A9AE; }
+.wb-on u { background: linear-gradient(90deg, var(--orange), #FF8A4D); transition-delay: .5s; }
+.wt i { display: flex; gap: 4px; height: 14px; }
+.wt-pay { flex: 0 0 22%; background: #B9B9BE; }
+.wt-save { flex: 1; background: linear-gradient(90deg, var(--orange), #FF8A4D); transition-delay: .6s !important; }
+.wt-k { display: flex; justify-content: space-between; gap: 12px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+.wt-k .on { color: var(--orange-text); text-align: right; }
+.way-card.in .wb u, .way-card.in .wt u { transform: scaleX(1); }
 .way-list { list-style: none; display: grid; gap: 12px; margin-bottom: 28px; flex: 1; }
-.way-list li { display: flex; gap: 11px; font-size: 14.5px; line-height: 1.5; }
-.way-list li svg { width: 20px; height: 20px; flex: none; margin-top: 1px; padding: 3px; border-radius: 50%; stroke-width: 3; }
-.way-ppa .way-list li { color: rgba(255,255,255,.72); }
-.way-ppa .way-list b { color: #fff; }
+.way-list li { display: flex; gap: 11px; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.way-list li svg { width: 20px; height: 20px; flex: none; margin-top: 2px; padding: 3px; border-radius: 50%; stroke-width: 3; }
+.way-ppa .way-list li { color: rgba(255,255,255,.88); }
 .way-ppa .way-list li svg { background: rgba(254,80,0,.22); color: #FFA477; }
-.way-capex .way-list li { color: var(--muted); }
-.way-capex .way-list b { color: var(--ink); }
+.way-capex .way-list li { color: var(--ink); }
 .way-capex .way-list li svg { background: var(--orange-soft); color: var(--orange-text); }
-.way-foot { padding-top: 22px; display: grid; gap: 16px; }
-.way-ppa .way-foot { border-top: 1px solid rgba(255,255,255,.12); }
-.way-capex .way-foot { border-top: 1px solid var(--line); }
-.way-foot p { font-size: 14px; }
-.way-ppa .way-foot p { color: rgba(255,255,255,.7); }
-.way-ppa .way-foot b { color: #FFA477; }
-.way-capex .way-foot b { color: var(--orange-text); }
-.way-foot .btn { justify-self: start; }
+.way-btn { align-self: flex-start; }
 .btn-dark { background: var(--ink); color: #fff; }
 .btn-dark:hover { background: #2A2A2E; transform: translateY(-2px); }
 .way-ppa :focus-visible { outline-color: #fff; }
@@ -1086,11 +1080,8 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   .way-card { padding: 28px 22px 26px; border-radius: 22px; }
   .way-top { flex-wrap: wrap; }
   .way-tag { white-space: nowrap; }
-  .wb { grid-template-columns: 1fr auto; row-gap: 7px; }
-  .wb span { grid-row: 1; grid-column: 1; }
-  .wb em { grid-row: 1; grid-column: 2; }
-  .wb i { grid-row: 2; grid-column: 1 / -1; }
-  .way-foot .btn { justify-self: stretch; }
+  .way-btn { align-self: stretch; }
+  .wt-k { font-size: 12px; }
   .ways-compare .compare table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .way-card { transition: none; } .way-card:hover { transform: none; } .wb u { transition: none; transform: none; } }
@@ -1503,22 +1494,18 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
       <article class="way-card way-ppa reveal">
         <div class="way-top"><span class="way-tag">Most popular</span><span class="way-kind">Solar PPA</span></div>
         <h3>Buy the power</h3>
-        <p class="way-sub">We fund, install, insure and run the system on your roof. You just pay for the power it makes.</p>
-        <div class="way-big"><span class="way-eur">€</span><b>0</b><small>upfront.<br>Ever.</small></div>
-        <div class="way-bars" role="img" aria-label="Your PPA rate is up to 50% below the grid rate">
-          <div class="wb"><span>Grid electricity</span><i><u style="--w:100%"></u></i><em>Today's rate</em></div>
-          <div class="wb wb-on"><span>Your PPA rate</span><i><u style="--w:55%"></u></i><em>Up to 50% less</em></div>
+        <p class="way-sub">We fund, install and run the system. You just pay for the power it makes.</p>
+        <div class="way-big"><span class="way-eur">€</span><b>0</b><small>upfront</small></div>
+        <div class="way-vis" role="img" aria-label="Your PPA rate is up to 50% below the grid rate">
+          <div class="wb"><span>Grid electricity</span><em>Today's rate</em><i><u style="--w:100%"></u></i></div>
+          <div class="wb wb-on"><span>Your PPA rate</span><em>Up to 50% less</em><i><u style="--w:55%"></u></i></div>
         </div>
         <ul class="way-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Savings from day one</b>, at a fixed rate locked in for the term</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>No capital, no debt</b>, no capex approval to chase</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>We carry the risk</b>: maintenance, repairs and performance</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>The system becomes yours</b> at the end of the term, or buy it out early</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>No upfront cost, no debt, no capex approval</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>A fixed rate below your grid price, locked in for the term</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Maintenance, repairs and performance risk are ours</span></li>
         </ul>
-        <div class="way-foot">
-          <p><b>Best if</b> you want lower bills now without spending capital.</p>
-          <a href="#quote" class="btn btn-primary">See your PPA rate <svg class="ic"><use href="#i-arrow"/></svg></a>
-        </div>
+        <a href="#quote" class="btn btn-primary way-btn">See your PPA rate <svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
 
       <div class="ways-or" aria-hidden="true"><span>or</span></div>
@@ -1526,22 +1513,18 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
       <article class="way-card way-capex reveal">
         <div class="way-top"><span class="way-tag">Biggest lifetime saving</span><span class="way-kind">Capex purchase</span></div>
         <h3>Buy the system</h3>
-        <p class="way-sub">You own the system from day one, with grants and a 100% tax write-off bringing the cost down.</p>
-        <div class="way-big"><span class="way-eur">€</span><b>0</b><small>a unit, once<br>it's paid for</small></div>
-        <div class="way-bars" role="img" aria-label="Once the system has paid for itself, the power it makes costs nothing">
-          <div class="wb"><span>Grid electricity</span><i><u style="--w:100%"></u></i><em>Today's rate</em></div>
-          <div class="wb wb-on"><span>Your own power</span><i><u style="--w:3%"></u></i><em>€0 after payback</em></div>
+        <p class="way-sub">You own it from day one, with grants and tax relief bringing the cost down.</p>
+        <div class="way-big"><b>4&ndash;6</b><small>years typical<br>payback</small></div>
+        <div class="way-vis" role="img" aria-label="A typical system pays for itself in 4 to 6 years, then keeps saving for the rest of its 25 years or more">
+          <div class="wt"><i><u class="wt-pay"></u><u class="wt-save"></u></i></div>
+          <div class="wt-k"><span>Pays for itself</span><span class="on">Then it&rsquo;s all saving, for the rest of its life</span></div>
         </div>
         <ul class="way-list">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Typical payback of 4 to 6 years</b>, then decades of near-free power</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>SEAI or TAMS grants</b> and the Accelerated Capital Allowance cut the cost</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Every unit is yours</b>, for the life of the system</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span><b>Optional care plan</b>: we keep monitoring and looking after it</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>You own the system and every unit it makes</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>SEAI or TAMS grant, plus a 100% tax write-off in year one</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span>Optional care plan to keep it monitored and maintained</span></li>
         </ul>
-        <div class="way-foot">
-          <p><b>Best if</b> you have the capital and want the biggest return over 25 years.</p>
-          <a href="#quote" class="btn btn-dark">Get a capex price <svg class="ic"><use href="#i-arrow"/></svg></a>
-        </div>
+        <a href="#quote" class="btn btn-dark way-btn">Get a capex price <svg class="ic"><use href="#i-arrow"/></svg></a>
       </article>
     </div>
 

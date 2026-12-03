@@ -33,6 +33,8 @@ those are for real photos only.
 - `roof-with-shop-sign.jpg`: step 4 of "How it works" and the picture beside "Why Irish businesses
   are switching to solar". The site's copies are cropped to leave out the shop sign, which names a
   business. Keep them cropped.
-- `farm-dairy-shed.jpg`: the top picture on the Solar for farms page.
+- `farm-dairy-shed.jpg`: the background of the top section of the Solar for farms page. The site's
+  copy is a wide crop, mirrored so the shed sits on the right, with the reversed tractor lettering
+  softened, and the page darkens and mutes it.
 - `van-crew-unloading.jpg`: the top picture on the About page. The number plate is blurred; keep it blurred.
 - `crew-fitting-panel.mp4`: the jobs page picture is a still frame from this clip (at about 1 second).

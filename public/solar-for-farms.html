@@ -390,30 +390,45 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .tl .tl-fill, .tl .tl-node, .tl .tl-body { transition: none !important; }
 }
-/* ---------------- farm hero: copy beside a tall farm photo, with the key numbers along the bottom */
-.fh { position: relative; overflow: hidden; padding: 124px 0 0; background: radial-gradient(620px 520px at 96% 0%, rgba(254,80,0,.08), rgba(254,80,0,0) 70%), #fff; }
-.fh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-.fh h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); margin-bottom: 20px; text-wrap: balance; }
+/* ---------------- farm hero: the farm photo behind the heading, darkened and softened, with the numbers below */
+.fh { position: relative; isolation: isolate; overflow: hidden; background: #0E0E10; color: #fff; min-height: min(88svh, 740px); display: flex; align-items: center; padding: 150px 0 96px; }
+.fh-bg { position: absolute; inset: 0; z-index: -1; }
+.fh-bg picture, .fh-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fh-bg img { object-fit: cover; object-position: 60% 50%; filter: saturate(.72) contrast(.96) brightness(.92); }
+.fh-scrim { position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.78) 34%, rgba(10,10,12,.52) 62%, rgba(10,10,12,.40) 100%),
+  linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 26%, rgba(10,10,12,0) 64%, rgba(10,10,12,.55) 100%); }
+.fh-in { width: 100%; }
+.fh-copy { max-width: 620px; }
+.fh .kicker { color: #FFA477; }
+.fh h1 { color: #fff; font-size: clamp(2.2rem, 4.8vw, 3.6rem); margin-bottom: 20px; text-wrap: balance; text-shadow: 0 2px 28px rgba(0,0,0,.3); }
 .fh h1 span { display: block; color: var(--orange); }
-.fh .lead { margin-bottom: 32px; max-width: 540px; }
-.fh-media img { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: 6 / 7; object-fit: cover; object-position: 35% 45%; border-radius: 28px; box-shadow: var(--shadow-lg); }
-.fh-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 64px 0 0; border-top: 1px solid var(--line); }
-.fh-stats > div { padding: 28px 24px 40px; border-left: 1px solid var(--line); }
+.fh .lead { color: rgba(255,255,255,.86); margin-bottom: 32px; max-width: 540px; }
+.fh .btn-ghost { color: #fff; border-color: rgba(255,255,255,.42); }
+.fh .btn-ghost:hover { background: #fff; border-color: #fff; color: var(--ink); }
+.fh :focus-visible { outline-color: #fff; }
+.fh .ticks { border-top-color: rgba(255,255,255,.18); }
+.fh .ticks li { color: #fff; }
+.fh .ticks .ic { background: rgba(254,80,0,.22); color: #FFA477; }
+.fh-numbers { background: #fff; border-bottom: 1px solid var(--line); }
+.fh-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
+.fh-stats > div { padding: 34px 24px 38px; border-left: 1px solid var(--line); }
 .fh-stats > div:first-child { border-left: 0; padding-left: 0; }
 .fh-stats dt { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
 .fh-stats dt span { color: var(--orange); }
 .fh-stats dd { margin: 10px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 22ch; }
 @media (max-width: 1024px) {
-  .fh { padding-top: 100px; }
-  .fh-grid { grid-template-columns: 1fr; gap: 36px; }
-  .fh-media { order: -1; }
-  .fh-media img { aspect-ratio: 4 / 3; max-height: none; object-position: 30% 50%; }
-  .fh-stats { grid-template-columns: 1fr 1fr; margin-top: 44px; }
+  .fh-stats { grid-template-columns: 1fr 1fr; }
   .fh-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
   .fh-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
+@media (max-width: 760px) {
+  .fh { min-height: 0; padding: 116px 0 64px; }
+  .fh-bg img { object-position: 70% 50%; }
+  .fh-scrim { background: linear-gradient(180deg, rgba(10,10,12,.70) 0%, rgba(10,10,12,.78) 55%, rgba(10,10,12,.88) 100%); }
+}
 @media (max-width: 560px) {
-  .fh-stats > div { padding: 22px 14px 26px; }
+  .fh-stats > div { padding: 24px 14px 26px; }
   .fh-stats dd { font-size: 13px; }
   .fh .pick-path .btn { flex: 1 1 100%; }
 }
@@ -528,9 +543,15 @@ footer :focus-visible { outline-color: #fff; }
 <main>
 
 <section class="fh" id="top">
-  <div class="container">
-    <div class="fh-grid">
-      <div class="fh-copy">
+  <div class="fh-bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/farm-bg-900.webp 900w, assets/farm-bg-1800.webp 1800w" sizes="100vw">
+      <img src="assets/farm-bg-1800.jpg" width="1800" height="1067" fetchpriority="high" decoding="async" alt="">
+    </picture>
+    <div class="fh-scrim"></div>
+  </div>
+  <div class="container fh-in">
+    <div class="fh-copy">
         <div class="kicker">Solar for farms</div>
         <h1>Put your farm's roofs to work. <span>Cut the cost of power for good.</span></h1>
         <p class="lead">Farms run pumps, cooling, ventilation and drying through the day, exactly when solar makes its power. We size the system to your farm, handle the grant paperwork and fit it around your routine.</p>
@@ -544,14 +565,12 @@ footer :focus-visible { outline-color: #fff; }
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tier-1 equipment</li>
         </ul>
       </div>
-      <div class="fh-media">
-        <picture>
-          <source type="image/webp" srcset="assets/farm-dairy-700.webp 700w, assets/farm-dairy-1100.webp 1100w" sizes="(max-width: 1024px) 92vw, 540px">
-          <img src="assets/farm-dairy-1100.jpg" width="1100" height="1245" fetchpriority="high" decoding="async" alt="A dairy farm with black solar panels covering the roof of a long green cubicle shed, a milk tanker in the yard, a tractor and cows grazing beside it">
-        </picture>
-      </div>
-    </div>
-    <dl class="fh-stats" aria-label="Farm solar in numbers">
+  </div>
+</section>
+
+<section class="fh-numbers" aria-label="Farm solar in numbers">
+  <div class="container">
+    <dl class="fh-stats">
       <div><dt>60<span>%</span></dt><dd>TAMS grant on approved costs</dd></div>
       <div><dt>€54<span>k</span></dt><dd>The most a farm can get in TAMS solar grant</dd></div>
       <div><dt>950</dt><dd>kWh a year from each kWp of panels</dd></div>

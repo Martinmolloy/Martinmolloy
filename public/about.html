@@ -318,7 +318,7 @@ footer :focus-visible { outline-color: #fff; }
 .story-copy .story-big { font-size: clamp(1.25rem, 2.1vw, 1.55rem); line-height: 1.45; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 22px; }
 .story-copy .story-big strong { color: var(--orange-text); font-weight: 800; }
 /* what we do */
-.do-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.do-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .do-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px 26px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
 .do-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
 .do-card .icon-tile { margin-bottom: 20px; }
@@ -327,7 +327,7 @@ footer :focus-visible { outline-color: #fff; }
 .do-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 800; color: var(--orange-text); }
 .do-go .ic { width: 16px; height: 16px; transition: transform .2s var(--ease); }
 .do-card:hover .do-go .ic { transform: translateX(4px); }
-@media (max-width: 1100px) { .do-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1024px) { .do-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .do-grid { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .do-card { transition: none; } .do-card:hover { transform: none; } }
 </style>
@@ -508,12 +508,6 @@ footer :focus-visible { outline-color: #fff; }
         <p>Panels, batteries and hot water diverters for Irish homes, with the SEAI grant.</p>
         <span class="do-go">Home solar <svg class="ic"><use href="#i-arrow"/></svg></span>
       </a>
-      <a class="do-card" href="maintenance.html">
-        <div class="icon-tile"><svg class="ic"><use href="#i-wrench"/></svg></div>
-        <h3>Aftercare</h3>
-        <p>Monitoring, inspections and repairs for the life of the system.</p>
-        <span class="do-go">Aftercare <svg class="ic"><use href="#i-arrow"/></svg></span>
-      </a>
     </div>
   </div>
 </section>
@@ -603,7 +597,6 @@ footer :focus-visible { outline-color: #fff; }
         <a href="residential.html">Residential</a>
         <a href="solar-for-farms.html">Solar for farms</a>
         <a href="./#how">How it works</a>
-        <a href="maintenance.html">Aftercare and maintenance</a>
         <a href="./#projects">Projects</a>
         <a href="about.html">About us</a>
         <a href="work-with-us.html">Work with us</a>

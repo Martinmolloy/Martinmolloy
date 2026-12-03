@@ -40,6 +40,7 @@
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 body { font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; background: #fff; color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
 img, svg { display: block; }
 a { text-decoration: none; color: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
@@ -689,7 +690,7 @@ footer :focus-visible { outline-color: #fff; }
           <a href="modern-slavery.html">Modern slavery</a>
           <button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
         </nav>
-        <span>© 2026 Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
+        <span>© <span class="yr">2026</span> Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
         <!-- TODO when incorporation completes: the same full particulars as the main page's footer
              (company number and full registered office). Never use another business's number here. -->
         <span class="foot-reg">Aura Energy Limited · Registered office: Dublin, Ireland</span>
@@ -853,5 +854,6 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
   });
 })();
 </script>
+<script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
 </body>
 </html>

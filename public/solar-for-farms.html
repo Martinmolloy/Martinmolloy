@@ -29,6 +29,7 @@
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 body { font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; background: #fff; color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
 img, svg { display: block; }
 a { text-decoration: none; color: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
@@ -496,6 +497,9 @@ footer::before { display: none; }
       <circle cx="12" cy="7.2" r="2.5"/>
       <path d="M12 2.6v1.3M16.2 4.4l-.9.9M7.8 4.4l.9.9"/>
     </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8L7.2 7.2M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M6.5 16.5a5.5 5.5 0 0111 0M3 16.5h18M6 20h12M12 4.5V8M5.2 8.7l1.8 1.8M18.8 8.7L17 10.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2.5M13.5 14H16M8 17.2h2.5"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/></symbol>
@@ -906,7 +910,7 @@ footer::before { display: none; }
           <a href="modern-slavery.html">Modern slavery</a>
           <button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
         </nav>
-        <span>© 2026 Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
+        <span>© <span class="yr">2026</span> Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
         <!-- TODO when incorporation completes: the same full particulars as the main page's footer
              (company number and full registered office). Never use another business's number here. -->
         <span class="foot-reg">Aura Energy Limited · Registered office: Dublin, Ireland</span>
@@ -1070,6 +1074,7 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
   });
 })();
 </script>
+<script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
 <script>
 // the timeline lights up step by step the first time it scrolls into view
 (() => {

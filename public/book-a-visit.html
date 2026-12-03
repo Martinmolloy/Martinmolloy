@@ -29,6 +29,7 @@
   --ease: cubic-bezier(.22,.61,.36,1);
 }
 body { font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; background: #fff; color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
 img, svg { display: block; }
 a { text-decoration: none; color: inherit; }
 :focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
@@ -297,94 +298,187 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
 
 /* ---------------- book a site visit */
-.bk-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 56px; align-items: start; }
-.bk-copy { position: sticky; top: 112px; }
-.bk-how { list-style: none; display: grid; gap: 16px; margin: 6px 0 0; counter-reset: bk; }
-.bk-how li { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
-.bk-how li::before { counter-increment: bk; content: counter(bk); width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center; }
-.bk-how b { display: block; color: var(--ink); font-size: 15.5px; }
-.bk-how span { font-size: 14.5px; color: var(--muted); }
-.bk-call { margin-top: 22px; font-size: 14.5px; color: var(--muted); }
-.bk-ready { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 24px 24px 20px; box-shadow: var(--shadow); }
-.bk-ready h2 { font-size: 1.05rem; font-weight: 800; margin-bottom: 14px; }
+.bk-hero { padding-bottom: 88px; }
+.bk-grid { display: grid; grid-template-columns: .92fr 1.08fr; grid-template-areas: "intro card" "side card"; grid-template-rows: auto 1fr; gap: 0 60px; align-items: start; }
+.bk-intro { grid-area: intro; }
+.bk-side { grid-area: side; }
+.bk-card { grid-area: card; }
+.bk-intro .lead { margin-bottom: 0; }
+
+/* what happens next: three orange steps joined by a line */
+.bk-next { margin-top: 38px; }
+.bk-next-h { font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
+.bk-steps { list-style: none; }
+.bk-steps li { position: relative; display: grid; grid-template-columns: 48px 1fr; gap: 16px; padding-bottom: 24px; }
+.bk-steps li:last-child { padding-bottom: 0; }
+.bk-steps li:not(:last-child)::after { content: ""; position: absolute; left: 23px; top: 56px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(var(--orange-line), var(--line)); }
+.bk-st-ic { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(254,80,0,.24); }
+.bk-st-ic .ic { width: 22px; height: 22px; }
+.bk-steps em { display: block; font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-text); margin: 1px 0 4px; }
+.bk-steps b { display: block; font-size: 16px; color: var(--ink); line-height: 1.3; }
+.bk-steps p { font-size: 14.5px; color: var(--muted); line-height: 1.5; margin-top: 3px; }
+.bk-side .ticks { margin-top: 30px; }
+
+.bk-ready { margin-top: 30px; background: var(--orange-mist); border: 1px solid var(--line); border-radius: 20px; padding: 24px 24px 22px; }
+.bk-ready h2 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 14px; }
 .bk-ready ul { list-style: none; display: grid; gap: 12px; }
 .bk-ready li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; font-size: 14px; color: var(--muted); line-height: 1.5; }
 .bk-ready li b { color: var(--ink); }
-.bk-ready li svg { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: var(--orange-soft); color: var(--orange-text); }
+.bk-ready li .ic { width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: #fff; border: 1px solid var(--line); color: var(--orange-text); }
+.bk-call { margin-top: 20px; font-size: 14.5px; color: var(--muted); }
+.bk-call a { color: var(--orange-text); font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+.bk-call a .ic { width: 16px; height: 16px; stroke-width: 2.4; }
+.bk-call a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* the form card */
+.bk-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-lg); overflow: hidden; }
+.bk-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 22px 38px 20px; }
+.bk-card-top h2 { font-size: 1.3rem; letter-spacing: -0.015em; }
+.bk-card-top span { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.bk-card-top span .ic { width: 16px; height: 16px; color: var(--orange-text); }
+.bk-bar { height: 3px; background: var(--line); }
+.bk-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #FF7A42, var(--orange)); border-radius: 0 3px 3px 0; transition: width .45s var(--ease); }
+.bk-form { padding: 30px 38px 34px; }
+.bk-form fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
+.bk-form fieldset + fieldset { padding-top: 28px; border-top: 1px solid var(--line); }
+.bk-form legend { display: flex; align-items: center; gap: 10px; width: 100%; font-weight: 800; font-size: 1.05rem; color: var(--ink); margin-bottom: 16px; float: left; }
+.bk-form legend + * { clear: both; }
+.bk-form legend i { position: relative; font-style: normal; display: inline-flex; width: 28px; height: 28px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); font-size: 13px; font-weight: 800; align-items: center; justify-content: center; flex: none; transition: background .25s, color .25s; }
+.bk-form legend i .ic { position: absolute; width: 15px; height: 15px; stroke-width: 3; color: var(--ink); opacity: 0; transform: scale(.5); transition: opacity .25s, transform .3s var(--ease); }
+.bk-form fieldset.done legend i { background: var(--orange); color: transparent; }
+.bk-form fieldset.done legend i .ic { opacity: 1; transform: none; }
+.bk-form legend small { margin-left: auto; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.bk-form legend small.on { color: var(--orange-text); }
+
+/* choices: site type and time of day */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; }
+.chip input, .slot input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip span {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 9px 16px;
+  border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; color: var(--ink);
+  cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s; user-select: none;
+}
+.chip span:hover, .slot span:hover { border-color: var(--ink); }
+.chip input:checked + span, .slot input:checked + span { background: var(--orange-soft); border-color: var(--orange); box-shadow: 0 0 0 1px var(--orange); }
+.chip input:focus-visible + span, .slot input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* the calendar: Monday to Friday, three or four weeks ahead */
+.cal { background: var(--orange-mist); border-radius: 18px; padding: 12px 12px 12px; }
+.cal-head, .days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; }
+.cal-head { padding: 2px 0 9px; }
+.cal-head span { text-align: center; font-size: 11.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.day {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 58px; padding: 8px 2px;
+  border: 1.5px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); line-height: 1.1;
+  cursor: pointer; transition: border-color .2s, background .2s, box-shadow .2s, transform .2s var(--ease); user-select: none;
+}
+.day b { font-size: 1.2rem; font-weight: 800; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.day small { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+button.day:hover { border-color: var(--ink); }
+button.day[aria-pressed="true"] { background: var(--orange); border-color: var(--orange); box-shadow: 0 6px 16px rgba(254,80,0,.28); transform: translateY(-1px); }
+button.day[aria-pressed="true"] small { color: rgba(14,14,15,.72); }
+button.day:disabled { opacity: .4; cursor: not-allowed; }
+button.day:disabled:hover { border-color: var(--line); }
+.day-off { background: transparent; border-color: transparent; cursor: default; opacity: .42; }
+.day-hol { background: transparent; border: 1.5px dashed #D4D4D0; cursor: default; }
+.day-hol b { color: var(--muted); }
+.days-note { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
+.days-note b { color: var(--ink); }
+
+.when-l { display: block; margin: 22px 0 8px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.when { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.slot { position: relative; }
+.slot span {
+  display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; height: 100%; padding: 11px 14px;
+  border: 1.5px solid var(--line); border-radius: 14px; background: #fff; cursor: pointer; user-select: none;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+.slot .ic { grid-row: 1 / 3; width: 22px; height: 22px; color: var(--orange-text); }
+.slot b { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.slot small { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+/* fields */
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.fields .full { grid-column: 1 / -1; }
+.bk-form label.f { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.bk-form label.f em { font-style: normal; font-weight: 600; color: var(--muted); }
+.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="tel"], .bk-form textarea {
+  width: 100%; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); transition: border-color .2s, box-shadow .2s;
+}
+.bk-form input::placeholder, .bk-form textarea::placeholder { color: #9A9B9E; }
+.bk-form textarea { min-height: 92px; resize: vertical; }
+.bk-form input:focus, .bk-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(254,80,0,.14); }
+
+/* bill uploads */
 .drop { position: relative; display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 16px 16px 16px 14px; border: 1.5px dashed #CFCFCB; border-radius: 16px; background: #FAFAFA; cursor: pointer; transition: border-color .2s, background .2s; }
 .drop:hover, .drop.over { border-color: var(--orange); background: #FFF7F2; }
 .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
 .drop:focus-within { outline: 3px solid var(--orange); outline-offset: 2px; }
 .drop-ic { width: 42px; height: 42px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; flex: none; color: var(--orange-text); }
-.drop-ic svg { width: 21px; height: 21px; }
+.drop-ic .ic { width: 21px; height: 21px; }
 .drop-t { flex: 1; display: grid; line-height: 1.35; }
 .drop-t b { font-size: 14.5px; color: var(--ink); }
 .drop-t small { font-size: 12.5px; color: var(--muted); }
-.drop-btn { flex: none; font-size: 13px; font-weight: 800; padding: 9px 14px; border-radius: 999px; background: var(--ink); color: #fff; }
+.drop-btn { flex: none; font-size: 13px; font-weight: 800; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); border: 1.5px solid var(--line); transition: border-color .2s; }
+.drop:hover .drop-btn { border-color: var(--ink); }
 .drop-list { list-style: none; display: grid; gap: 6px; margin-top: 10px; }
 .drop-list li { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); background: var(--orange-mist); border-radius: 10px; padding: 8px 12px; }
 .drop-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .drop-list li small { color: var(--muted); font-weight: 600; flex: none; }
 .drop-err { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--orange-text); }
-.bk-call a { color: var(--orange-text); font-weight: 800; }
-.bk-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 36px 38px 34px; box-shadow: var(--shadow-lg); }
-.bk-form fieldset { border: 0; padding: 0; margin: 0 0 30px; min-width: 0; }
-.bk-form legend { display: flex; align-items: baseline; gap: 10px; width: 100%; font-weight: 800; font-size: 1.05rem; color: var(--ink); margin-bottom: 14px; }
-.bk-form legend i { font-style: normal; display: inline-flex; width: 26px; height: 26px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); font-size: 13px; align-items: center; justify-content: center; flex: none; transform: translateY(-1px); }
-.bk-form legend small { margin-left: auto; font-size: 12.5px; font-weight: 600; color: var(--muted); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { position: relative; }
-.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.chip span, .day {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 9px 16px;
-  border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 14px; font-weight: 700; color: var(--ink);
-  cursor: pointer; transition: border-color .2s, background .2s, color .2s; user-select: none;
-}
-.chip span:hover, .day:hover { border-color: var(--ink); }
-.chip input:checked + span { background: var(--ink); border-color: var(--ink); color: #fff; }
-.chip input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
-.days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
-.day { flex-direction: column; gap: 0; border-radius: 14px; padding: 9px 6px; line-height: 1.2; font-family: inherit; }
-.day small { font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.day[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
-.day[aria-pressed="true"] small { color: rgba(255,255,255,.7); }
-.day:disabled { opacity: .38; cursor: not-allowed; }
-.day:disabled:hover { border-color: var(--line); }
-.days-note { margin-top: 10px; font-size: 13px; }
-.days-note b { color: var(--ink); }
-.when { margin-top: 18px; }
-.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-.fields .full { grid-column: 1 / -1; }
-.bk-form label.f { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
-.bk-form label.f em { font-style: normal; font-weight: 600; color: var(--muted); }
-.bk-form input[type="text"], .bk-form input[type="email"], .bk-form input[type="tel"], .bk-form select, .bk-form textarea {
-  width: 100%; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
-  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); transition: border-color .2s, box-shadow .2s;
-}
-.bk-form textarea { min-height: 92px; resize: vertical; }
-.bk-form input:focus, .bk-form select:focus, .bk-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(254,80,0,.14); }
-.bk-send { display: flex; align-items: center; gap: 16px 20px; flex-wrap: wrap; padding-top: 6px; }
-.bk-send .btn { padding: 16px 30px; }
-.bk-fine { font-size: 12.5px; max-width: 300px; }
+
+/* send */
+.bk-send { padding-top: 2px; }
+.bk-send .btn { width: 100%; padding: 17px 30px; font-size: 16px; }
+.bk-fine { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; text-wrap: balance; }
+.bk-fine .ic { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
 .bk-fine a { color: var(--orange-text); font-weight: 700; }
 .form-error { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: #FFF1EC; border: 1px solid var(--orange-line); color: var(--ink); font-size: 14px; }
 .form-error a { color: var(--orange-text); font-weight: 700; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.bk-done { text-align: center; padding: 26px 6px 10px; }
+.bk-done { text-align: center; padding: 30px 6px 18px; }
 .bk-done .icon-tile { margin: 0 auto 18px; }
 .bk-done h2 { font-size: 1.6rem; margin-bottom: 10px; }
-.bk-done p { max-width: 420px; margin: 0 auto; }
+.bk-done p { max-width: 430px; margin: 0 auto; color: var(--muted); }
+.bk-done p b { color: var(--ink); }
+.bk-done p + p { margin-top: 10px; font-size: 14px; }
+.bk-done a { color: var(--orange-text); font-weight: 700; }
+
+/* good to know */
+.bk-faq { background: var(--orange-mist); border-top: 1px solid var(--line); }
+.bk-faq .section-head { margin-inline: auto; text-align: center; }
+.bk-faq .faq-body a { color: var(--orange-text); font-weight: 700; }
+
+@media (min-width: 1025px) and (min-height: 760px) { .bk-side { position: sticky; top: 100px; } }
 @media (max-width: 1024px) {
-  .bk-grid { grid-template-columns: 1fr; gap: 36px; }
-  .bk-copy { position: static; }
+  .bk-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "intro" "card" "side"; gap: 0; }
+  .bk-card { margin-top: 32px; }
+  .bk-next { margin-top: 44px; }
 }
 @media (max-width: 560px) {
-  .bk-card { padding: 26px 20px 24px; border-radius: 22px; }
-  .days { grid-template-columns: repeat(3, 1fr); }
-  .fields { grid-template-columns: 1fr; }
-  .bk-send .btn { width: 100%; }
+  .bk-hero { padding-bottom: 60px; }
+  .bk-card { border-radius: 22px; }
+  .bk-card-top { padding: 18px 20px 16px; }
+  .bk-card-top h2 { font-size: 1.15rem; }
+  .bk-form { padding: 24px 20px 26px; }
+  .fields { grid-template-columns: minmax(0, 1fr); }
+  .bk-form legend { flex-wrap: wrap; row-gap: 3px; }
+  .bk-form legend small { flex-basis: 100%; margin-left: 38px; }
   .drop { flex-wrap: wrap; }
   .drop-btn { width: 100%; text-align: center; }
+  .cal { padding: 10px 8px; margin-inline: -4px; }
+  .cal-head, .days { gap: 5px; }
+  .day { min-height: 52px; border-radius: 10px; }
+  .day b { font-size: 1.05rem; }
+  .day small { font-size: 10.5px; }
+  .slot span { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 3px; padding: 11px 4px; }
+  .slot .ic { grid-row: auto; }
+}
+@media (max-width: 380px) {
+  .bk-card-top span { display: none; }
+  .day small { font-size: 9.5px; letter-spacing: -0.01em; }
 }
 
 footer::before { display: none; }
@@ -435,6 +529,9 @@ footer::before { display: none; }
       <circle cx="12" cy="7.2" r="2.5"/>
       <path d="M12 2.6v1.3M16.2 4.4l-.9.9M7.8 4.4l.9.9"/>
     </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8L7.2 7.2M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M6.5 16.5a5.5 5.5 0 0111 0M3 16.5h18M6 20h12M12 4.5V8M5.2 8.7l1.8 1.8M18.8 8.7L17 10.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></symbol>
     <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2.5M13.5 14H16M8 17.2h2.5"/></symbol>
     <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/></symbol>
@@ -484,17 +581,23 @@ footer::before { display: none; }
 
 <main>
 
-<section class="p-hero" id="top">
+<section class="p-hero bk-hero" id="top">
   <div class="container bk-grid">
-    <div class="bk-copy">
+    <div class="bk-intro">
       <div class="kicker">Free site visit</div>
       <h1>Book your free site visit. <span>Pick the days, we do the rest.</span></h1>
       <p class="lead">A surveyor walks your roof and site, looks at your electricity bills and your grid connection, and answers your questions. It's free, there's no obligation, and it's where every Aura quote starts.</p>
-      <ol class="bk-how">
-        <li><div><b>Pick up to three days</b><span>And whether mornings or afternoons suit you better.</span></div></li>
-        <li><div><b>We call to agree a time</b><span>One quick call to lock in a slot on one of your days.</span></div></li>
-        <li><div><b>We visit, then send your proposal</b><span>A Solar PPA rate and a price to buy outright, side by side.</span></div></li>
-      </ol>
+    </div>
+
+    <div class="bk-side">
+      <div class="bk-next">
+        <h2 class="bk-next-h">What happens next</h2>
+        <ol class="bk-steps">
+          <li><span class="bk-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span><div><em>Now</em><b>Pick up to three days</b><p>And whether mornings or afternoons suit you better.</p></div></li>
+          <li><span class="bk-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><div><em>Within one business day</em><b>We call to agree a time</b><p>One quick call to lock in a slot on one of your days.</p></div></li>
+          <li><span class="bk-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-survey"/></svg></span><div><em>After the visit</em><b>Your proposal, side by side</b><p>A Solar PPA rate and a price to buy outright, so you can compare.</p></div></li>
+        </ol>
+      </div>
       <ul class="ticks">
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No cost</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>No obligation</li>
@@ -503,16 +606,21 @@ footer::before { display: none; }
       <div class="bk-ready">
         <h2>Have these ready for the visit</h2>
         <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>Your electricity bills</b> for the last 12 months, or as many as you have. Upload them below or have them on the day.</span></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span><b>Your electricity bills</b> for the last 12 months, or as many as you have. Upload them with your request or have them on the day.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg><span><b>Your MPRN</b>, the 11-digit number near the top of your bill.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span><b>Access</b> to the roof, the meter and the main electrical board.</span></li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-survey"/></svg><span><b>Building drawings</b>, if you have them.</span></li>
         </ul>
       </div>
-      <p class="bk-call">Rather talk it through? <a href="tel:+353833945937">Call us</a>.</p>
+      <p class="bk-call">Rather talk it through? <a href="tel:+353833945937"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a></p>
     </div>
 
     <div class="bk-card">
+      <div class="bk-card-top">
+        <h2>Request your visit</h2>
+        <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>About 2 minutes</span>
+      </div>
+      <div class="bk-bar" aria-hidden="true"><i id="bkBar"></i></div>
       <!-- Sent by functions/api/enquiry.js as the "visit" form, which emails the team (see DEPLOY.md, ENQUIRY_TO). -->
       <form class="bk-form" id="visitForm" action="/api/enquiry" method="POST" enctype="multipart/form-data">
         <input type="hidden" name="form" value="visit">
@@ -520,7 +628,7 @@ footer::before { display: none; }
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
         <fieldset>
-          <legend><i>1</i>What kind of site is it?</legend>
+          <legend><i>1<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>What kind of site is it?</legend>
           <div class="chips">
           <label class="chip"><input type="radio" name="site" value="Farm" required><span>Farm</span></label>
           <label class="chip"><input type="radio" name="site" value="Factory or warehouse"><span>Factory or warehouse</span></label>
@@ -533,19 +641,23 @@ footer::before { display: none; }
         </fieldset>
 
         <fieldset>
-          <legend><i>2</i>Which days suit you? <small>Pick up to three</small></legend>
-          <div class="days" id="dayChips" hidden></div>
+          <legend><i>2<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>Which days suit you? <small id="daysCount">Pick up to three</small></legend>
+          <div class="cal" id="cal" hidden>
+            <div class="cal-head" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span></div>
+            <div class="days" id="dayChips"></div>
+          </div>
           <label class="f" id="daysTextWrap">Preferred days <input type="text" name="days" id="daysText" required placeholder="For example: Tuesday or Thursday next week"></label>
           <p class="days-note" id="daysNote" hidden aria-live="polite"></p>
-          <div class="chips when" role="radiogroup" aria-label="Time of day">
-            <label class="chip"><input type="radio" name="time" value="Morning"><span>Morning</span></label>
-            <label class="chip"><input type="radio" name="time" value="Afternoon"><span>Afternoon</span></label>
-            <label class="chip"><input type="radio" name="time" value="Either" checked><span>Either</span></label>
+          <span class="when-l" id="whenL">Time of day</span>
+          <div class="when" role="radiogroup" aria-labelledby="whenL">
+            <label class="slot"><input type="radio" name="time" value="Morning"><span><svg class="ic" aria-hidden="true"><use href="#i-sunrise"/></svg><b>Morning</b><small>Before 1pm</small></span></label>
+            <label class="slot"><input type="radio" name="time" value="Afternoon"><span><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg><b>Afternoon</b><small>After 1pm</small></span></label>
+            <label class="slot"><input type="radio" name="time" value="Either" checked><span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><b>Either</b><small>Any time</small></span></label>
           </div>
         </fieldset>
 
         <fieldset>
-          <legend><i>3</i>Your electricity <small>All optional</small></legend>
+          <legend><i>3<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>Your electricity <small>All optional</small></legend>
           <div class="fields">
             <label class="f">Your bill or usage <input type="text" name="bill" placeholder="e.g. about €3,000 a month"></label>
             <label class="f">MPRN <input type="text" name="mprn" inputmode="numeric" placeholder="11 digits, top of your bill"></label>
@@ -561,23 +673,64 @@ footer::before { display: none; }
         </fieldset>
 
         <fieldset>
-          <legend><i>4</i>Your details</legend>
+          <legend><i>4<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></i>Your details</legend>
           <div class="fields">
             <label class="f">Name <input type="text" name="name" autocomplete="name" required></label>
             <label class="f">Phone <input type="tel" name="phone" autocomplete="tel" required></label>
             <label class="f">Email <input type="email" name="email" autocomplete="email" required></label>
             <label class="f">Eircode of the site <input type="text" name="eircode" autocomplete="postal-code" required placeholder="e.g. R95 X2Y3"></label>
-            <label class="f full">Business or farm name <em>(optional)</em> <input type="text" name="company" autocomplete="organization"></label>
-            <label class="f full">Anything we should know? <em>(optional)</em> <textarea name="message" placeholder="Roof type, access, the best person to meet, or a time that never suits"></textarea></label>
+            <label class="f full"><span>Business or farm name <em>(optional)</em></span> <input type="text" name="company" autocomplete="organization"></label>
+            <label class="f full"><span>Anything we should know? <em>(optional)</em></span> <textarea name="message" placeholder="Roof type, access, the best person to meet, or a time that never suits"></textarea></label>
           </div>
         </fieldset>
 
         <p class="form-error" role="alert" hidden></p>
         <div class="bk-send">
           <button type="submit" class="btn btn-primary">Request my visit <svg class="ic"><use href="#i-arrow"/></svg></button>
-          <p class="bk-fine">We only use your details to arrange your visit. See our <a href="privacy.html">privacy notice</a>.</p>
+          <p class="bk-fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>We only use your details to arrange your visit. See our <a href="privacy.html">privacy notice</a>.</p>
         </div>
       </form>
+    </div>
+  </div>
+</section>
+
+<section class="section bk-faq" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">Good to know</div>
+      <h2>Before your visit</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq">
+        <summary>Does the visit cost anything?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">No. The site visit is free and there's no obligation to go ahead with anything.</div>
+      </details>
+
+      <details class="faq">
+        <summary>How long does it take?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">It depends on the size of the site and how easy the roof is to reach. We'll give you an idea when we call to agree the time.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Who needs to be there?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Someone who can show us the roof, the electricity meter and the main electrical board. If that isn't you, put their name in the notes and we'll arrange it with them.</div>
+      </details>
+
+      <details class="faq">
+        <summary>What if I don't have my bills to hand?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">That's fine. Have them ready on the day, or send them on after the visit. Your MPRN is useful too, and it's on any recent bill.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Can I change the day later?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Yes. <a href="tel:+353833945937">Call us</a> or reply to our email and we&rsquo;ll move it.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Do you visit farms and homes too?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Farms, yes: pick <b>Farm</b> as the site type, and see <a href="solar-for-farms.html">solar for farms</a> for the grants. For your home, see <a href="residential.html">solar for homes</a>.</div>
+      </details>
+
     </div>
   </div>
 </section>
@@ -656,7 +809,7 @@ footer::before { display: none; }
           <a href="modern-slavery.html">Modern slavery</a>
           <button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
         </nav>
-        <span>© 2026 Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
+        <span>© <span class="yr">2026</span> Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
         <!-- TODO when incorporation completes: the same full particulars as the main page's footer
              (company number and full registered office). Never use another business's number here. -->
         <span class="foot-reg">Aura Energy Limited · Registered office: Dublin, Ireland</span>
@@ -820,6 +973,7 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
   });
 })();
 </script>
+<script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
 <script>
 // Sent to /api/enquiry (functions/api/enquiry.js), which emails the team. The same sender as
 // the main page; without JavaScript the form still posts and gets a short thank-you page back.
@@ -895,49 +1049,94 @@ function sendEnquiry(form, onSent) {
 }
 
 
-// ---- the day picker: the next fifteen weekdays, starting two days out, up to three picked ----
+// ---- the day picker: Monday to Friday, from two days out, up to three picked ----
 (() => {
   const form = document.getElementById('visitForm');
-  const wrap = document.getElementById('dayChips'), text = document.getElementById('daysText');
-  const note = document.getElementById('daysNote'), MAX = 3;
-  const day = new Intl.DateTimeFormat('en-IE', { weekday: 'short' });
-  const dm = new Intl.DateTimeFormat('en-IE', { day: 'numeric', month: 'short' });
-  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + 2);
-  const picked = [];
-  while (wrap.children.length < 15) {
-    if (d.getDay() !== 0 && d.getDay() !== 6) {
-      const label = day.format(d) + ' ' + dm.format(d);
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false'); b.dataset.label = label;
-      b.innerHTML = '<small>' + day.format(d) + '</small>' + dm.format(d);
-      b.setAttribute('aria-label', new Intl.DateTimeFormat('en-IE', { weekday: 'long', day: 'numeric', month: 'long' }).format(d));
-      wrap.appendChild(b);
+  const cal = document.getElementById('cal'), wrap = document.getElementById('dayChips'), text = document.getElementById('daysText');
+  const note = document.getElementById('daysNote'), count = document.getElementById('daysCount'), MAX = 3;
+  const wd = new Intl.DateTimeFormat('en-IE', { weekday: 'short' });
+  const mon = new Intl.DateTimeFormat('en-IE', { month: 'short' });
+  const full = new Intl.DateTimeFormat('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const p2 = n => String(n).padStart(2, '0');
+  const key = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  // Irish public holidays, so nobody books a day we are closed. Add any other closed days to CLOSED as 'YYYY-MM-DD'.
+  const CLOSED = [];
+  const holidays = y => {
+    const out = [], add = (m, day) => out.push(y + '-' + p2(m) + '-' + p2(day));
+    const firstMon = m => { const x = new Date(y, m - 1, 1); while (x.getDay() !== 1) x.setDate(x.getDate() + 1); return x.getDate(); };
+    const lastMon = m => { const x = new Date(y, m, 0); while (x.getDay() !== 1) x.setDate(x.getDate() - 1); return x.getDate(); };
+    add(1, 1); add(3, 17); add(12, 25); add(12, 26);
+    add(2, new Date(y, 1, 1).getDay() === 5 ? 1 : firstMon(2));              // St Brigid's Day
+    const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451);
+    const easter = new Date(y, Math.floor((h + l - 7 * m + 114) / 31) - 1, ((h + l - 7 * m + 114) % 31) + 1);
+    easter.setDate(easter.getDate() + 1); add(easter.getMonth() + 1, easter.getDate());   // Easter Monday
+    add(5, firstMon(5)); add(6, firstMon(6)); add(8, firstMon(8)); add(10, lastMon(10));
+    return out;
+  };
+  const start = new Date(); start.setHours(12, 0, 0, 0); start.setDate(start.getDate() + 2);
+  while (start.getDay() === 0 || start.getDay() === 6) start.setDate(start.getDate() + 1);
+  const off = new Set([...holidays(start.getFullYear()), ...holidays(start.getFullYear() + 1), ...CLOSED]);
+  const d = new Date(start); d.setDate(d.getDate() - (d.getDay() - 1));     // the Monday of that week
+  const weeks = start.getDay() <= 3 ? 3 : 4;                                   // a late start in the week gets a fourth week
+  for (let w = 0; w < weeks; w++) {
+    for (let i = 0; i < 5; i++) {
+      const cell = '<b>' + d.getDate() + '</b><small>' + mon.format(d) + '</small>';
+      if (d < start) { const s = document.createElement('span'); s.className = 'day day-off'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = cell; wrap.appendChild(s); }
+      else if (off.has(key(d))) { const s = document.createElement('span'); s.className = 'day day-hol'; s.title = full.format(d) + ': closed'; s.setAttribute('aria-hidden', 'true'); s.innerHTML = '<b>' + d.getDate() + '</b><small>Closed</small>'; wrap.appendChild(s); }
+      else {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'day'; b.setAttribute('aria-pressed', 'false');
+        b.dataset.label = wd.format(d) + ' ' + d.getDate() + ' ' + mon.format(d); b.dataset.key = key(d);
+        b.setAttribute('aria-label', full.format(d)); b.innerHTML = cell;
+        wrap.appendChild(b);
+      }
+      d.setDate(d.getDate() + 1);
     }
-    d.setDate(d.getDate() + 1);
+    d.setDate(d.getDate() + 2);
   }
+  const picked = [];
   const sync = () => {
-    text.value = picked.join(', ');
-    wrap.querySelectorAll('.day').forEach(b => { b.disabled = picked.length >= MAX && b.getAttribute('aria-pressed') !== 'true'; });
-    note.hidden = false;
-    note.innerHTML = picked.length ? 'You picked <b>' + picked.join(', ') + '</b>.' : 'Pick at least one day.';
+    picked.sort((x, y) => x.dataset.key < y.dataset.key ? -1 : 1);
+    const labels = picked.map(b => b.dataset.label);
+    text.value = labels.join(', ');
+    wrap.querySelectorAll('button.day').forEach(b => { b.disabled = picked.length >= MAX && !picked.includes(b); });
+    note.hidden = !picked.length;
+    note.innerHTML = picked.length ? 'You picked <b>' + labels.join('</b>, <b>') + '</b>.' + (picked.length < MAX ? ' Add another if you like.' : '') : '';
+    count.textContent = picked.length ? picked.length + ' of 3 picked' : 'Pick up to three';
+    count.classList.toggle('on', picked.length > 0);
+    form.dispatchEvent(new Event('change'));
   };
   wrap.addEventListener('click', e => {
-    const b = e.target.closest('.day'); if (!b || b.disabled) return;
-    const on = b.getAttribute('aria-pressed') !== 'true', i = picked.indexOf(b.dataset.label);
-    if (on && picked.length < MAX) picked.push(b.dataset.label); else if (!on && i > -1) picked.splice(i, 1);
-    b.setAttribute('aria-pressed', String(on && picked.includes(b.dataset.label)));
+    const b = e.target.closest('button.day'); if (!b || b.disabled) return;
+    const i = picked.indexOf(b);
+    if (i > -1) picked.splice(i, 1); else if (picked.length < MAX) picked.push(b);
+    b.setAttribute('aria-pressed', String(picked.includes(b)));
     sync();
   });
-  // with JavaScript the chips replace the plain text box
+  // with JavaScript the calendar replaces the plain text box
   text.type = 'hidden'; text.required = false;
   document.getElementById('daysTextWrap').replaceWith(text);
-  wrap.hidden = false;
+  cal.hidden = false;
   form.addEventListener('submit', e => {      // runs before the sender below
     if (picked.length) return;
     e.preventDefault(); e.stopImmediatePropagation();
     note.hidden = false; note.innerHTML = '<b>Pick at least one day</b> that suits you.';
-    wrap.querySelector('.day').focus();
+    wrap.querySelector('button.day').focus();
   });
+  // a tick on each part once it is filled in, and a bar across the top for the parts that are needed
+  const sets = form.querySelectorAll('fieldset'), bar = document.getElementById('bkBar'), el = form.elements;
+  const progress = () => {
+    const done = [
+      !!form.querySelector('input[name="site"]:checked'),
+      picked.length > 0,
+      !!(el.bill.value.trim() || el.mprn.value.trim() || document.getElementById('billFiles').files.length),
+      ['name', 'phone', 'email', 'eircode'].every(n => el[n].value.trim()) && el.email.validity.valid,
+    ];
+    done.forEach((x, i) => sets[i].classList.toggle('done', x));
+    bar.style.width = ([done[0], done[1], done[3]].filter(Boolean).length / 3 * 100) + '%';
+  };
+  form.addEventListener('input', progress); form.addEventListener('change', progress);
   // a link can choose the site type: book-a-visit.html?site=farm
   const p = new URLSearchParams(location.search);
   const SITE = { farm: 'Farm', factory: 'Factory or warehouse', warehouse: 'Factory or warehouse', retail: 'Retail', office: 'Office', hotel: 'Hotel or hospitality', school: 'School or community' };
@@ -946,6 +1145,7 @@ function sendEnquiry(form, onSent) {
   let from = p.get('from') || '';
   try { if (!from && document.referrer) from = new URL(document.referrer).pathname; } catch (err) {}
   document.getElementById('visitSource').value = (from || 'direct').slice(0, 120);
+  progress();
 })();
 
 // ---- bill uploads: check the files before they are sent, and list them ----
@@ -971,9 +1171,14 @@ function sendEnquiry(form, onSent) {
 })();
 
 sendEnquiry(document.getElementById('visitForm'), form => {
+  const days = (document.getElementById('daysText') || {}).value || '';
+  const safe = days.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  document.getElementById('bkBar').style.width = '100%';
+  const top = document.querySelector('.bk-card-top'); top.querySelector('h2').textContent = 'Request sent'; top.querySelector('span').style.display = 'none';
   form.innerHTML = '<div class="bk-done"><div class="icon-tile"><svg class="ic"><use href="#i-calendar"/></svg></div>' +
     '<h2 tabindex="-1">Thanks, your visit request is in</h2>' +
-    '<p>We will call you to agree a time on one of the days you picked. If anything changes in the meantime, <a href="tel:+353833945937">call us</a>.</p></div>';
+    '<p>We will call you within one business day to agree a time' + (safe ? ' on one of your days: <b>' + safe + '</b>.' : '.') + '</p>' +
+    '<p>If anything changes in the meantime, <a href="tel:+353833945937">call us</a>.</p></div>';
   form.querySelector('h2').focus();
 });
 </script>

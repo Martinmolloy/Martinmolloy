@@ -390,6 +390,33 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .tl .tl-fill, .tl .tl-node, .tl .tl-body { transition: none !important; }
 }
+/* ---------------- farm hero: copy beside a tall farm photo, with the key numbers along the bottom */
+.fh { position: relative; overflow: hidden; padding: 124px 0 0; background: radial-gradient(620px 520px at 96% 0%, rgba(254,80,0,.08), rgba(254,80,0,0) 70%), #fff; }
+.fh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+.fh h1 { font-size: clamp(2.2rem, 4.6vw, 3.5rem); margin-bottom: 20px; text-wrap: balance; }
+.fh h1 span { display: block; color: var(--orange); }
+.fh .lead { margin-bottom: 32px; max-width: 540px; }
+.fh-media img { display: block; width: 100%; height: auto; max-height: 620px; aspect-ratio: 6 / 7; object-fit: cover; object-position: 35% 45%; border-radius: 28px; box-shadow: var(--shadow-lg); }
+.fh-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 64px 0 0; border-top: 1px solid var(--line); }
+.fh-stats > div { padding: 28px 24px 40px; border-left: 1px solid var(--line); }
+.fh-stats > div:first-child { border-left: 0; padding-left: 0; }
+.fh-stats dt { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
+.fh-stats dt span { color: var(--orange); }
+.fh-stats dd { margin: 10px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 22ch; }
+@media (max-width: 1024px) {
+  .fh { padding-top: 100px; }
+  .fh-grid { grid-template-columns: 1fr; gap: 36px; }
+  .fh-media { order: -1; }
+  .fh-media img { aspect-ratio: 4 / 3; max-height: none; object-position: 30% 50%; }
+  .fh-stats { grid-template-columns: 1fr 1fr; margin-top: 44px; }
+  .fh-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .fh-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .fh-stats > div { padding: 22px 14px 26px; }
+  .fh-stats dd { font-size: 13px; }
+  .fh .pick-path .btn { flex: 1 1 100%; }
+}
 @media (max-width: 1024px) {
   .grant-cards { grid-template-columns: 1fr; }
   .f-stats { grid-template-columns: 1fr 1fr; }
@@ -500,43 +527,36 @@ footer :focus-visible { outline-color: #fff; }
 
 <main>
 
-<section class="p-hero" id="top">
-  <div class="container p-hero-grid">
-    <div>
-      <div class="kicker">Solar for farms</div>
-      <h1>Put your farm's roofs to work. <span>Cut the cost of power for good.</span></h1>
-      <p class="lead">Sheds, parlours and stores have the big, open roofs solar needs, and farms run pumps, cooling, ventilation and drying through the day, which is exactly when solar makes its power. We size the system to your farm, sort the grant paperwork and fit it around your routine.</p>
-      <div class="pick-path">
-        <a class="btn btn-primary" href="book-a-visit.html?site=farm&amp;from=farms">Book a free farm survey <svg class="ic"><use href="#i-arrow"/></svg></a>
-        <a class="btn btn-ghost" href="#grants">See the grants</a>
-      </div>
-      <ul class="ticks">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>TAMS or SEAI grant</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Fitted around milking and feeding</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tier-1 equipment</li>
-      </ul>
-    </div>
-    <div class="p-media">
-      <picture>
-        <source type="image/webp" srcset="assets/farm-shed-800.webp 800w, assets/farm-shed-1182.webp 1182w" sizes="(max-width: 1024px) 92vw, 540px">
-        <img src="assets/farm-shed-1182.jpg" width="1182" height="788" fetchpriority="high" decoding="async" alt="A row of black solar panels on the green metal roof of a concrete farm shed, behind a cattle gate and railings">
-      </picture>
-      <div class="p-media-tag">
-        <div class="icon-tile"><svg class="ic"><use href="#i-panel-sun"/></svg></div>
-        <span><b>Grant paperwork handled</b><small>TAMS or SEAI, we apply for you</small></span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:40px" aria-label="Farm solar in numbers">
+<section class="fh" id="top">
   <div class="container">
-    <div class="f-stats">
-      <div class="f-stat"><b>60<span>%</span></b><small>TAMS grant on approved costs, up to a €90,000 investment per holding</small></div>
-      <div class="f-stat"><b>€54<span>k</span></b><small>The most a farm can get in TAMS solar grant</small></div>
-      <div class="f-stat"><b>950</b><small>kWh a year from each kWp of panels on a typical Irish roof</small></div>
-      <div class="f-stat"><b>100<span>%</span></b><small>Tax write-off in year one through the Accelerated Capital Allowance</small></div>
+    <div class="fh-grid">
+      <div class="fh-copy">
+        <div class="kicker">Solar for farms</div>
+        <h1>Put your farm's roofs to work. <span>Cut the cost of power for good.</span></h1>
+        <p class="lead">Farms run pumps, cooling, ventilation and drying through the day, exactly when solar makes its power. We size the system to your farm, handle the grant paperwork and fit it around your routine.</p>
+        <div class="pick-path">
+          <a class="btn btn-primary" href="book-a-visit.html?site=farm&amp;from=farms">Book a free farm survey <svg class="ic"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="#grants">See the grants</a>
+        </div>
+        <ul class="ticks">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>TAMS or SEAI grant</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Fitted around milking and feeding</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Tier-1 equipment</li>
+        </ul>
+      </div>
+      <div class="fh-media">
+        <picture>
+          <source type="image/webp" srcset="assets/farm-dairy-700.webp 700w, assets/farm-dairy-1100.webp 1100w" sizes="(max-width: 1024px) 92vw, 540px">
+          <img src="assets/farm-dairy-1100.jpg" width="1100" height="1245" fetchpriority="high" decoding="async" alt="A dairy farm with black solar panels covering the roof of a long green cubicle shed, a milk tanker in the yard, a tractor and cows grazing beside it">
+        </picture>
+      </div>
     </div>
+    <dl class="fh-stats" aria-label="Farm solar in numbers">
+      <div><dt>60<span>%</span></dt><dd>TAMS grant on approved costs</dd></div>
+      <div><dt>€54<span>k</span></dt><dd>The most a farm can get in TAMS solar grant</dd></div>
+      <div><dt>950</dt><dd>kWh a year from each kWp of panels</dd></div>
+      <div><dt>100<span>%</span></dt><dd>Tax write-off in year one (ACA)</dd></div>
+    </dl>
   </div>
 </section>
 

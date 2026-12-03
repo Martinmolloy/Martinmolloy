@@ -18,8 +18,8 @@ The originals of the AI-made pictures on the site. The Terms of use say that som
 made with AI. Never use these on the "Our work" cards:
 those are for real photos only.
 
-- `installer-kneeling.jpg`: the main picture on the About page, and step 3 of "How it works" on the
-  home page.
+- `installer-kneeling.jpg`: step 3 of "How it works" on the home page, and the Warranties section
+  of the Aftercare page.
 - `vest-back.jpg`: not used on the site right now.
 - `surveyor-yard.jpg`: step 1 of "How it works" on the home page.
 - `design-desk.jpg`: step 2 of "How it works" on the home page.
@@ -34,4 +34,6 @@ those are for real photos only.
 - `roof-with-shop-sign.jpg`: step 4 of "How it works" and the picture beside "Why Irish businesses
   are switching to solar". The site's copies are cropped to leave out the shop sign, which names a
   business. Keep them cropped.
+- `farm-dairy-shed.jpg`: the top picture on the Solar for farms page.
+- `van-crew-unloading.jpg`: the top picture on the About page. The number plate is blurred; keep it blurred.
 - `crew-fitting-panel.mp4`: the jobs page picture is a still frame from this clip (at about 1 second).

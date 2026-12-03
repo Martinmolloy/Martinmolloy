@@ -208,11 +208,11 @@ footer :focus-visible { outline-color: #fff; }
 .btn-lg { padding: 18px 36px; font-size: 16.5px; }
 .pick-path { display: flex; gap: 14px; flex-wrap: wrap; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1179px) {
   .nav-links { display: none; }
   .nav-small { display: flex; }
 }
-@media (min-width: 1081px) { .mobile-menu.open { display: none; } }
+@media (min-width: 1180px) { .mobile-menu.open { display: none; } }
 @media (max-width: 1024px) {
   .foot-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -244,7 +244,7 @@ footer :focus-visible { outline-color: #fff; }
 .about-media picture { position: relative; z-index: 1; display: block; }
 /* the three stripes of the Aura mark, peeking out from behind the photo */
 .about-stripes { position: absolute; top: -34px; right: -36px; width: 190px; height: auto; fill: var(--orange); opacity: .18; pointer-events: none; }
-.about-media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.about-media img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); }
 /* the card straddles the picture's bottom edge, so it doesn't cover the work going on in it */
 .irish-card {
   position: absolute; left: -28px; bottom: -26px; display: flex; align-items: center; gap: 14px;
@@ -287,6 +287,49 @@ footer :focus-visible { outline-color: #fff; }
   .about-hero { background: radial-gradient(320px 320px at 100% 0, rgba(254,80,0,.08), rgba(254,80,0,0) 70%), #fff; }
 }
 
+/* Business / Home switch in the header: a pill with a sliding thumb */
+.aud-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; margin: 0 auto 0 22px; padding: 3px; border-radius: 999px; background: #F1F1F2; border: 1px solid var(--line); isolation: isolate; }
+.aud-switch::before { content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); box-shadow: 0 2px 8px rgba(17,17,19,.18); transition: transform .28s var(--ease); }
+.aud-switch.is-home::before { transform: translateX(100%); }
+.aud-switch a { padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink); opacity: .72; transition: color .2s, opacity .2s; }
+.aud-switch a:hover { opacity: 1; }
+.aud-switch a.on { color: #fff; opacity: 1; }
+.aud-switch a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 1000px) { .aud-switch { margin-left: 14px; } }
+@media (max-width: 560px) {
+  .aud-switch { margin-left: 10px; padding: 2px; }
+  .aud-switch::before { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); }
+  .aud-switch a { padding: 6px 10px; font-size: 12.5px; }
+  .nav-small { gap: 4px; }
+  .nav-call, .nav-burger { width: 38px; height: 38px; }
+}
+@media (max-width: 480px) { .nav-call { display: none !important; } }   /* phones: the switch takes its place; Call now stays in the menu */
+@media (max-width: 420px) { .logo-mark { width: 112px; height: 18px; } }
+@media (max-width: 370px) {
+  .logo-mark { width: 100px; height: 16px; }
+  .aud-switch { margin-left: 8px; }
+  .aud-switch a { padding: 6px 8px; font-size: 12px; }
+}
+.nav-links, .nav-small { margin-left: 12px; }
+@media (max-width: 340px) { .nav-inner { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
+
+/* who we are: one big line, then short paragraphs */
+.story-copy .story-big { font-size: clamp(1.25rem, 2.1vw, 1.55rem); line-height: 1.45; color: var(--ink); font-weight: 600; letter-spacing: -0.01em; margin-bottom: 22px; }
+.story-copy .story-big strong { color: var(--orange-text); font-weight: 800; }
+/* what we do */
+.do-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.do-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px 26px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.do-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+.do-card .icon-tile { margin-bottom: 20px; }
+.do-card h3 { font-size: 1.15rem; margin-bottom: 8px; }
+.do-card p { font-size: 14.5px; flex: 1; }
+.do-go { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14px; font-weight: 800; color: var(--orange-text); }
+.do-go .ic { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.do-card:hover .do-go .ic { transform: translateX(4px); }
+@media (max-width: 1100px) { .do-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .do-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .do-card { transition: none; } .do-card:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -341,6 +384,10 @@ footer :focus-visible { outline-color: #fff; }
 <header class="nav" id="nav">
   <div class="container nav-inner">
     <a href="./" class="logo" aria-label="Aura Energy home"><svg class="logo-mark" viewBox="0 0 662 103" aria-hidden="true"><use href="#aura-logo"/></svg></a>
+    <nav class="aud-switch" aria-label="Solar for business or for your home">
+      <a href="./" class="on" aria-current="page">Business</a>
+      <a href="residential.html">Home</a>
+    </nav>
     <nav class="nav-links" aria-label="Main">
       <a href="./#models">Solar PPA</a>
       <a href="./#how">How it works</a>
@@ -392,8 +439,8 @@ footer :focus-visible { outline-color: #fff; }
     <div class="about-media">
       <svg class="about-stripes" viewBox="0 0 139 100" aria-hidden="true" focusable="false"><path d="M0 100 L44.44 0 L61.11 0 L16.67 100 Z"/><path d="M38.89 100 L83.33 0 L100 0 L55.56 100 Z"/><path d="M77.78 100 L122.22 0 L138.89 0 L94.45 100 Z"/></svg>
       <picture>
-        <source type="image/webp" srcset="assets/about-installer-800.webp 800w, assets/about-installer-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 540px">
-        <img src="assets/about-installer-1200.jpg" width="1200" height="805" alt="An installer in an orange Aura hi-vis vest and a white hard hat kneels on a flat roof, tightening a clamp that holds a solar panel to its rail" fetchpriority="high">
+        <source type="image/webp" srcset="assets/about-van-800.webp 800w, assets/about-van-1200.webp 1200w" sizes="(max-width: 1024px) 92vw, 540px">
+        <img src="assets/about-van-1200.jpg" width="1200" height="800" fetchpriority="high" decoding="async" alt="Two installers in orange Aura hi-vis vests and white hard hats lift a solar panel out of a white Aura van outside an industrial unit">
       </picture>
       <div class="irish-card">
         <span class="flag" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -411,10 +458,10 @@ footer :focus-visible { outline-color: #fff; }
     </div>
     <div class="story-grid">
       <div class="story-copy">
-        <p>Irish businesses pay some of the highest electricity prices in Europe, while the roofs over their heads do nothing. The physics is settled: <strong>a commercial roof in Ireland returns about 950 kWh for every kilowatt of panels on it, every year, for twenty-five years.</strong> Aura Energy exists to change that.</p>
-        <p><strong>We design, install and look after the whole system</strong>, and you choose how to pay for it. On a Solar PPA, Aura funds and owns the system and you buy the power it makes at a fixed rate below your grid rate, locked for the term: no capital, no debt, no maintenance bills. Prefer to own it? We'll price the system outright, with any grants and tax reliefs you qualify for, and show you both options side by side.</p>
-        <p>Every system uses Tier-1 panels and inverters and is fitted by vetted crews and certified electricians, after a structural check of the roof. On a PPA we own, insure and run the system for the full term, so <strong>if an array underperforms, the shortfall is ours</strong>, not a line on your bill.</p>
-        <p>Business roofs are our focus, from farms and offices to warehouses and factories, and homeowners get the same standards through <a href="residential.html">Aura Home Energy</a>.</p>
+        <p class="story-big">A commercial roof in Ireland returns about <strong>950&nbsp;kWh for every kilowatt of panels</strong>, every year, for twenty-five years. Most of them do nothing.</p>
+        <p>Irish businesses pay some of the highest electricity prices in Europe. Aura Energy exists to put their roofs to work.</p>
+        <p><strong>We design, install and look after the whole system</strong>, and you choose how to pay: a Solar PPA with nothing upfront, or buy it outright with grants and tax relief. We price both, side by side.</p>
+        <p>Every system uses Tier-1 equipment, fitted by vetted crews and certified electricians after a structural check of the roof. On a PPA we own, insure and run it for the full term, so <strong>if it underperforms, the shortfall is ours</strong>, not yours.</p>
         <p class="founded">Founded by Martin Molloy.</p>
       </div>
       <div class="story-aside">
@@ -435,7 +482,43 @@ footer :focus-visible { outline-color: #fff; }
   </div>
 </section>
 
-<section class="section values-bg" id="how-we-work" aria-labelledby="hwwTitle">
+<section class="section values-bg" id="what-we-do" aria-labelledby="wwdTitle">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">What we do</div>
+      <h2 id="wwdTitle">Solar for every kind of roof</h2>
+      <p class="lead">Businesses are our focus, and the same standards go on every roof we touch.</p>
+    </div>
+    <div class="do-grid">
+      <a class="do-card" href="./#models">
+        <div class="icon-tile"><svg class="ic"><use href="#i-grid"/></svg></div>
+        <h3>Business solar</h3>
+        <p>Warehouses, factories, offices and shops, on a Solar PPA or bought outright.</p>
+        <span class="do-go">Business solar <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="do-card" href="solar-for-farms.html">
+        <div class="icon-tile"><svg class="ic"><use href="#i-panel-sun"/></svg></div>
+        <h3>Farms</h3>
+        <p>Systems sized to the farm, with the TAMS or SEAI grant paperwork handled.</p>
+        <span class="do-go">Solar for farms <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="do-card" href="residential.html">
+        <div class="icon-tile"><svg class="ic"><use href="#i-handshake"/></svg></div>
+        <h3>Homes</h3>
+        <p>Panels, batteries and hot water diverters for Irish homes, with the SEAI grant.</p>
+        <span class="do-go">Home solar <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+      <a class="do-card" href="maintenance.html">
+        <div class="icon-tile"><svg class="ic"><use href="#i-wrench"/></svg></div>
+        <h3>Aftercare</h3>
+        <p>Monitoring, inspections and repairs for the life of the system.</p>
+        <span class="do-go">Aftercare <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how-we-work" aria-labelledby="hwwTitle">
   <div class="container">
     <div class="section-head">
       <div class="kicker">How we work</div>
@@ -467,7 +550,7 @@ footer :focus-visible { outline-color: #fff; }
   </div>
 </section>
 
-<section class="section" id="work-with-us">
+<section class="section values-bg" id="work-with-us">
   <div class="container">
     <div class="section-head">
       <div class="kicker">Work with us</div>
@@ -723,6 +806,28 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
   document.addEventListener('click', e => { if (e.target.closest('[data-cookie-settings]')) open(true); });
   const c = get();
   if (c === 'yes') load(); else if (c !== 'no') open(false);
+})();
+</script>
+<script>
+/* Business / Home switch: slide the thumb across, then open the other page */
+(function () {
+  var sw = document.querySelector('.aud-switch'); if (!sw) return;
+  var home = sw.classList.contains('is-home');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sw.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('on')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+      if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      sw.classList.toggle('is-home', !home);
+      sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b === a); });
+      setTimeout(function () { location.href = a.href; }, 280);
+    });
+  });
+  window.addEventListener('pageshow', function () {   // coming back with the Back button: put the thumb where it belongs
+    sw.classList.toggle('is-home', home);
+    sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b.hasAttribute('aria-current')); });
+  });
 })();
 </script>
 </body>

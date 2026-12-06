@@ -127,6 +127,14 @@ Before pointing auraenergy.ie at the site:
 7. A trademark search for "Aura Energy" is sensible before spending more on the brand; Aura
    Power, an established solar developer, is active in Ireland and the UK.
 
+## WhatsApp on the Homes page
+
+`public/residential.html` has a "get a quote on WhatsApp" link in the hero, a WhatsApp card under
+the estimate, a link in the FAQ intro and a round button on phones. All four use the same
+`wa.me` link, which for now points at Martin's mobile. When the WhatsApp Business number is set
+up, replace `353833945937` in each `wa.me` link (search the file for `wa.me`). The privacy
+notice has a WhatsApp section.
+
 ## Working on it
 
 - `npm test` runs the tests for both functions (no API key needed, nothing is charged or

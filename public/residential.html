@@ -58,6 +58,15 @@ p { color: var(--muted); }
 /* page frame: the footer sits at the bottom even while the page is short */
 body { min-height: 100svh; display: flex; flex-direction: column; }
 main { flex: 1; }
+.skip-link {
+  position: fixed; top: 10px; left: 10px; z-index: 300;
+  background: var(--ink); color: #fff;
+  font-size: 14px; font-weight: 700;
+  padding: 12px 22px; border-radius: 999px;
+  box-shadow: var(--shadow-lg);
+  transform: translateY(calc(-100% - 20px));
+}
+.skip-link:focus { transform: none; }
 
 /* hero */
 .page-hero { padding: 88px 0 72px; }
@@ -244,7 +253,7 @@ main { flex: 1; }
 .home-hero-scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.74) 30%, rgba(10,10,12,.30) 56%, rgba(10,10,12,.04) 100%),
+    linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.78) 34%, rgba(10,10,12,.36) 60%, rgba(10,10,12,.04) 100%),
     linear-gradient(180deg, rgba(10,10,12,.22) 0%, rgba(10,10,12,0) 24%, rgba(10,10,12,0) 66%, rgba(10,10,12,.48) 100%);
 }
 .home-hero-in { display: flex; align-items: center; width: 100%; padding-block: 96px; }
@@ -358,7 +367,7 @@ main { flex: 1; }
   .home-hero { min-height: 0; }
   .home-hero-in { padding-block: 72px 64px; }
   .home-hero-media img { object-position: 79% 30%; }
-  .home-hero-scrim { background: linear-gradient(180deg, rgba(10,10,12,.62) 0%, rgba(10,10,12,.72) 55%, rgba(10,10,12,.82) 100%); }
+  .home-hero-scrim { background: linear-gradient(180deg, rgba(10,10,12,.68) 0%, rgba(10,10,12,.76) 55%, rgba(10,10,12,.84) 100%); }
   .hero-btns .btn { flex: 1 1 100%; }
   .path { padding: 24px 20px 28px; border-radius: 20px; }
   .path-rail { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
@@ -608,6 +617,13 @@ footer :focus-visible { outline-color: #fff; }
   .marquee-track { animation: none; flex-wrap: wrap; justify-content: center; max-width: 760px; margin: 0 auto; }
   .marquee-track[aria-hidden="true"], .brands-toggle { display: none; }
 }
+@media (prefers-reduced-motion: reduce) and (max-width: 760px) {
+  /* without the moving strip, phones show the logos three to a row instead of one long column */
+  .marquee { padding: 0 16px; }
+  .marquee-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .marquee li { width: auto; height: 84px; border-radius: 14px; }
+  .brand-logo { width: calc(var(--w) * .5px); height: calc(var(--h) * .5px); max-width: 90%; }
+}
 
 /* ---------------- finance: spread the cost, then on to the estimate */
 .finance { padding: 0 0 96px; }
@@ -693,7 +709,8 @@ footer :focus-visible { outline-color: #fff; }
 .wa-qr svg { width: 72px; height: 72px; display: block; flex: none; }
 .wa-fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 130; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: none; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.22); opacity: 0; transform: scale(.6) translateY(10px); pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
 .wa-fab .wa-ic { width: 30px; height: 30px; fill: #fff; }
-.wa-fab.on { opacity: 1; transform: none; pointer-events: auto; }
+.wa-fab { visibility: hidden; transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }
+.wa-fab.on { opacity: 1; transform: none; pointer-events: auto; visibility: visible; transition-delay: 0s; }
 @media (max-width: 860px) { .wa-qr { display: none; } }
 @media (max-width: 720px) {
   .wa-card { grid-template-columns: auto minmax(0, 1fr); gap: 16px; padding: 20px; }
@@ -702,9 +719,12 @@ footer :focus-visible { outline-color: #fff; }
   .wa-fab { display: flex; }
 }
 @media (prefers-reduced-motion: reduce) { .wa-fab, .wa-btn { transition: none; } }
+.foot-legal a, footer .ck-link { padding-block: 4px; }
+.nav .logo { padding-block: 8px; margin-block: -8px; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -781,7 +801,7 @@ footer :focus-visible { outline-color: #fff; }
   <a href="#estimate" class="btn btn-primary">Get your estimate</a>
 </div>
 
-<main>
+<main id="main">
 
 <section class="home-hero" id="top">
   <div class="home-hero-media">
@@ -922,7 +942,7 @@ footer :focus-visible { outline-color: #fff; }
 </svg>
           <button type="button" class="hs-dot" data-i="0" style="left:66.89%;top:16.15%" aria-label="1: Solar panels" aria-pressed="true">1</button><button type="button" class="hs-dot" data-i="1" style="left:46.67%;top:26.04%" aria-label="2: Inverter" aria-pressed="false">2</button><button type="button" class="hs-dot" data-i="2" style="left:37.22%;top:85.68%" aria-label="3: Fuse board" aria-pressed="false">3</button><button type="button" class="hs-dot" data-i="3" style="left:40.22%;top:46.35%" aria-label="4: Hot water diverter" aria-pressed="false">4</button><button type="button" class="hs-dot" data-i="4" style="left:30.22%;top:80.21%" aria-label="5: Home battery" aria-pressed="false">5</button><button type="button" class="hs-dot" data-i="5" style="left:13.33%;top:72.92%" aria-label="6: EV charger" aria-pressed="false">6</button><button type="button" class="hs-dot" data-i="6" style="left:73.00%;top:73.96%" aria-label="7: Meter and grid" aria-pressed="false">7</button>
         </div>
-        <aside class="hs-info" aria-live="polite">
+        <div class="hs-info" aria-live="polite">
           <div class="hs-info-main">
             <div class="hs-info-k"><span class="hs-info-n" id="hsN">1</span><span id="hsOf">Part 1 of 7</span></div>
             <h3 id="hsName">Solar panels</h3>
@@ -935,7 +955,7 @@ footer :focus-visible { outline-color: #fff; }
               <button type="button" id="hsNext" aria-label="Next part"><svg class="ic"><use href="#i-chev"/></svg></button>
             </div>
           </div>
-        </aside>
+        </div>
       </div>
 
       <div class="hs-chips" role="group" aria-label="Parts of a solar home"><button type="button" data-i="0" aria-pressed="true"><span>1</span>Panels</button><button type="button" data-i="1" aria-pressed="false"><span>2</span>Inverter</button><button type="button" data-i="2" aria-pressed="false"><span>3</span>Fuse board</button><button type="button" data-i="3" aria-pressed="false"><span>4</span>Hot water</button><button type="button" data-i="4" aria-pressed="false"><span>5</span>Battery</button><button type="button" data-i="5" aria-pressed="false"><span>6</span>EV charger</button><button type="button" data-i="6" aria-pressed="false"><span>7</span>Grid</button></div>
@@ -1217,6 +1237,7 @@ footer :focus-visible { outline-color: #fff; }
   </div>
 </section>
 
+<a class="wa-fab" id="waFab" href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20a%20solar%20quote%20for%20my%20home.%0A%0AEircode%3A%0AMonthly%20electricity%20bill%3A%20%E2%82%AC" target="_blank" rel="noopener" aria-label="Chat with Aura Energy on WhatsApp"><svg class="wa-ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </main>
 
 <footer>
@@ -1809,7 +1830,7 @@ label.ck-row { cursor: pointer; }
   #ckSet { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .ck-sw, .ck-sw::before { transition: none; } }
-footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; }
+footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; padding-block: 4px; }
 footer .ck-link:hover { color: #fff; }
 footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 </style>
@@ -1872,7 +1893,6 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
 })();
 </script>
 <script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
-<a class="wa-fab" id="waFab" href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20a%20solar%20quote%20for%20my%20home.%0A%0AEircode%3A%0AMonthly%20electricity%20bill%3A%20%E2%82%AC" target="_blank" rel="noopener" aria-label="Chat with Aura Energy on WhatsApp"><svg class="wa-ic" aria-hidden="true"><use href="#i-wa"/></svg></a>
 <script>
 // WhatsApp button on phones: shows once the visitor is past the top of the page, and steps
 // aside while the WhatsApp card or the footer is on screen.

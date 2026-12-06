@@ -198,7 +198,7 @@ footer :focus-visible { outline-color: #fff; }
 .hero-scrim {
   position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.74) 34%, rgba(10,10,12,.30) 64%, rgba(10,10,12,.10) 100%),
+    linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.78) 38%, rgba(10,10,12,.36) 66%, rgba(10,10,12,.10) 100%),
     linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 22%, rgba(10,10,12,0) 60%, rgba(10,10,12,.55) 100%);
 }
 .hero-in { position: relative; flex: 1; width: 100%; display: flex; flex-direction: column; justify-content: center; padding-top: 148px; padding-bottom: 84px; }
@@ -328,7 +328,7 @@ footer :focus-visible { outline-color: #fff; }
 .path-rail [role="tab"]:hover { color: #fff; }
 .path-rail [role="tab"] .pr-n { width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 12.5px; transition: inherit; }
 .path-rail [role="tab"][aria-selected="true"] { background: #fff; color: var(--ink); }
-.path-rail [role="tab"][aria-selected="true"] .pr-n { background: var(--orange); color: #fff; }
+.path-rail [role="tab"][aria-selected="true"] .pr-n { background: var(--orange); color: #0E0E0F; }
 .path-rail [role="tab"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .path-body { position: relative; margin-top: 30px; }
 .path-pane { display: none; }
@@ -911,7 +911,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   .section { padding: 72px 0; }
   .hero { min-height: 0; }
   .hero-in { padding-top: 116px; padding-bottom: 96px; }
-  .hero-scrim { background: linear-gradient(180deg, rgba(10,10,12,.62) 0%, rgba(10,10,12,.74) 55%, rgba(10,10,12,.84) 100%); }
+  .hero-scrim { background: linear-gradient(180deg, rgba(10,10,12,.68) 0%, rgba(10,10,12,.76) 55%, rgba(10,10,12,.86) 100%); }
   .hero-cap { left: 24px; right: 24px; bottom: 26px; justify-content: space-between; }
   .hero-stats { grid-template-columns: 1fr 1fr; }
   .hero-stat { padding: 16px 12px; gap: 11px; }
@@ -939,7 +939,8 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
     border-top: 1px solid var(--line);
     transition: transform .3s var(--ease);
   }
-  .mobile-cta.hidden { transform: translateY(110%); }
+  .mobile-cta.hidden { transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+  html { scroll-padding-bottom: 96px; }   /* keyboard focus never lands behind the bar */
   footer { padding-bottom: 130px; }
 }
 
@@ -995,7 +996,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 .way-ppa .way-tag { background: var(--orange); color: #0E0E0F; }
 .way-capex .way-tag { background: var(--orange-soft); color: var(--orange-text); border: 1px solid var(--orange-line); }
 .way-kind { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; }
-.way-ppa .way-kind { color: rgba(255,255,255,.55); }
+.way-ppa .way-kind { color: rgba(255,255,255,.66); }
 .way-capex .way-kind { color: var(--muted); }
 .way-card h3 { font-size: clamp(1.7rem, 2.6vw, 2.15rem); letter-spacing: -0.025em; margin-bottom: 8px; }
 .way-ppa h3 { color: #fff; }
@@ -1060,7 +1061,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 .cmp-chev { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s var(--ease); }
 .ways-compare[open] .cmp-chev { transform: rotate(180deg); }
 .ways-compare .compare { margin: 22px 0 0; text-align: left; overflow-x: auto; animation: pathIn .4s var(--ease); }
-.wb-note { font-size: 11.5px; color: rgba(255,255,255,.45); margin-top: 2px; }
+.wb-note { font-size: 11.5px; color: rgba(255,255,255,.6); margin-top: 2px; }
 @media (max-width: 960px) {
   .ways { grid-template-columns: 1fr; gap: 20px; }
   .ways-or { width: 100%; height: 0; }
@@ -1075,6 +1076,8 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
   .ways-compare .compare table { font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .way-card { transition: none; } .way-card:hover { transform: none; } .wb u { transition: none; transform: none; } }
+.foot-legal a, footer .ck-link { padding-block: 4px; }
+.nav .logo { padding-block: 8px; margin-block: -8px; }
 </style>
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 <script type="application/ld+json">
@@ -2330,7 +2333,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 </footer>
 
 <!-- persistent mobile CTA bar (visible under 720px, hides while the quote form is on screen) -->
-<div class="mobile-cta" id="mobileCta">
+<div class="mobile-cta" id="mobileCta" role="region" aria-label="Quick contact">
   <a href="tel:+353833945937" class="btn btn-ghost" aria-label="Call Aura Energy"><svg class="ic"><use href="#i-phone"/></svg> Call</a>
   <a href="#quote" class="btn btn-primary" style="flex:1">Get a free quote</a>
 </div>
@@ -3211,7 +3214,7 @@ label.ck-row { cursor: pointer; }
   #ckSet { grid-column: 1 / -1; }
 }
 @media (prefers-reduced-motion: reduce) { .ck-sw, .ck-sw::before { transition: none; } }
-footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; }
+footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; padding-block: 4px; }
 footer .ck-link:hover { color: #fff; }
 footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
 </style>

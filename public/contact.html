@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact Us | Aura Energy</title>
+<meta name="description" content="Get in touch with Aura Energy: email, phone or WhatsApp, or ask for a solar quote for your business or your home. We reply within one business day." />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="canonical" href="https://auraenergy.ie/contact" />
+<meta name="theme-color" content="#FE5000" />
+<meta property="og:site_name" content="Aura Energy" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://auraenergy.ie/contact" />
+<meta property="og:title" content="Contact Us" />
+<meta property="og:description" content="Get in touch with Aura Energy: email, phone or WhatsApp, or ask for a solar quote for your business or your home. We reply within one business day." />
+<meta property="og:image" content="https://auraenergy.ie/assets/seam-roof.jpg" />
+<style>
+/* A cut-down copy of the main page's design system (public/index.html) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:root {
+  --orange: #FE5000; --orange-deep: #E54800; --orange-soft: #FFEDE3; --orange-mist: #F6F6F7;
+  --orange-line: #FFD2BC; --orange-text: #B83A0A; --ink: #111113; --muted: #5C5D60;
+  --line: #E9E9E7; --radius: 20px; --radius-sm: 14px;
+  --shadow: 0 6px 30px rgba(15,15,16,0.06); --shadow-lg: 0 20px 60px rgba(15,15,16,0.10);
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+body { font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; background: #fff; color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+img, svg { display: block; }
+a { text-decoration: none; color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+h1, h2, h3 { line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 900; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+h3 { font-size: 1.2rem; }
+p { color: var(--muted); }
+.lead { font-size: 1.15rem; max-width: 640px; }
+.kicker { display: inline-flex; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 18px; }
+.section-head { max-width: 720px; margin-bottom: 52px; }
+.section-head h2 { margin-bottom: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 30px; border-radius: 999px; font-size: 15.5px; font-weight: 700; border: none; transition: all .22s var(--ease); white-space: nowrap; cursor: pointer; }
+.btn svg { width: 17px; height: 17px; }
+.btn-primary { background: var(--orange); color: #0E0E0F; box-shadow: 0 6px 20px rgba(254,80,0,.30); }
+.btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.ic { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-tile {
+  width: 54px; height: 54px; border-radius: 16px; flex: none;
+  background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 18px rgba(254,80,0,.26), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+
+
+
+/* ---------------- header and footer: the main site's (public/index.html) */
+[id] { scroll-margin-top: 92px; }
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s;
+}
+.nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 24px rgba(15,15,16,.05); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 0; }
+.logo { display: flex; align-items: center; color: var(--ink); }
+.logo-mark { display: block; width: 135px; height: 21px; flex: none; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a:not(.btn) { font-size: 14.5px; font-weight: 600; color: var(--ink); opacity: .82; transition: .2s; }
+.nav-links a { white-space: nowrap; }
+.nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { opacity: 1; color: var(--orange-text); }
+.nav-phone { display: inline-flex; align-items: center; gap: 7px; font-weight: 700 !important; }
+.nav-phone svg { width: 15px; height: 15px; color: var(--orange); }
+.nav .btn { padding: 11px 22px; font-size: 14px; }
+.nav-small { display: none; align-items: center; gap: 8px; }
+.nav-call { display: flex; width: 42px; height: 42px; border-radius: 12px; background: var(--orange-soft); color: var(--orange-text); align-items: center; justify-content: center; }
+.nav-call svg { width: 19px; height: 19px; }
+.nav-burger { display: flex; background: none; border: none; width: 42px; height: 42px; border-radius: 10px; align-items: center; justify-content: center; cursor: pointer; }
+.nav-burger svg { width: 26px; height: 26px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.mobile-menu {
+  display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+  background: #fff; border-bottom: 1px solid var(--line); padding: 18px 24px 28px; box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; padding: 13px 4px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.mobile-menu a[aria-current="page"] { color: var(--orange-text); }
+.mobile-menu .btn { display: flex; justify-content: center; margin-top: 18px; width: 100%; padding: 15px 24px; border-bottom: none; }
+
+/* ---------------- footer (the main site's) */
+footer { background: var(--ink); color: #fff; padding: 84px 0 36px; position: relative; overflow: hidden; }
+footer::before {
+  content: ""; position: absolute; top: -280px; right: -220px; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(254,80,0,.20) 0%, rgba(254,80,0,0) 68%); pointer-events: none;
+}
+footer :focus-visible { outline-color: #fff; }
+.foot-cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 36px; flex-wrap: wrap;
+  padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.12); position: relative;
+}
+.foot-cta h2 { color: #fff; margin-bottom: 10px; }
+.foot-cta p { color: rgba(255,255,255,.65); font-size: 15.5px; max-width: 460px; }
+.foot-cta-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+.btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.foot-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 48px; margin-bottom: 64px; position: relative; }
+.foot-col h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.foot-col a { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.78); font-size: 14.5px; padding: 7px 0; font-weight: 500; transition: color .2s, transform .2s; }
+.foot-col a:hover { color: #FFA477; transform: translateX(3px); }
+.foot-contact a { gap: 12px; }
+.foot-contact a:hover { transform: none; color: #fff; }
+.foot-contact .f-ic { width: 38px; height: 38px; border-radius: 11px; flex: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); transition: background .2s, border-color .2s; display: flex; align-items: center; justify-content: center; }
+.foot-contact .f-ic svg { width: 16px; height: 16px; color: #fff; }
+.foot-contact a:hover .f-ic { background: var(--orange); border-color: var(--orange); }
+.social-row { display: flex; align-items: center; gap: 12px; }
+.social-row + .social-row { margin-top: 10px; }
+.social { display: inline-flex; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); align-items: center; justify-content: center; transition: all .2s var(--ease); }
+.social:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; fill: #fff; stroke: none; }
+.social .social-x { width: 16px; height: 16px; }
+.foot-follow a.social { padding: 0; justify-content: center; flex: none; }
+.foot-follow a.social-lbl { padding: 0; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.78); }
+.foot-follow a.social-lbl:hover { color: #FFA477; transform: none; }
+
+/* the big brand mark, as on the main site */
+.foot-mark { display: block; width: min(100%, 500px); color: #fff; margin-bottom: 44px; position: relative; border-radius: 6px; }
+.foot-mark svg { display: block; width: 100%; height: auto; }
+.foot-mark .fm-s > *, .foot-mark .fm-l > * { transition: transform 1s cubic-bezier(.2,.75,.15,1); }
+.foot-mark .fm-s > * { transition-delay: calc(var(--i) * 110ms); }
+.foot-mark .fm-l > * { transition-delay: calc(330ms + var(--i) * 90ms); }
+.foot-mark.armed:not(.in) .fm-s > * { transform: translate(-47px, 106px); }
+.foot-mark.armed:not(.in) .fm-l > * { transform: translateY(106px); }
+
+.foot-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px 16px; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,.55); }
+.foot-fine { display: grid; gap: 7px; }
+.foot-legal { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot-legal a { color: rgba(255,255,255,.78); font-weight: 600; transition: color .2s; }
+.foot-legal a:hover { color: #fff; }
+.foot-reg { font-size: 12px; color: rgba(255,255,255,.45); }
+.foot-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.foot-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.6);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 6px 14px;
+}
+.foot-badge svg { width: 14px; height: 14px; color: #FFA477; }
+.btn-lg { padding: 18px 36px; font-size: 16.5px; }
+.pick-path { display: flex; gap: 14px; flex-wrap: wrap; }
+
+@media (max-width: 1179px) {
+  .nav-links { display: none; }
+  .nav-small { display: flex; }
+}
+@media (min-width: 1180px) { .mobile-menu.open { display: none; } }
+@media (max-width: 1024px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+  .foot-cta .btn { width: 100%; }
+  .pick-path .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot-mark .fm-s > *, .foot-mark .fm-l > * { transition: none; transform: none !important; }
+}
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/* ---------------- new pages: shared parts */
+.p-hero {
+  position: relative; overflow: hidden; padding: 132px 0 64px;
+  background: radial-gradient(560px 560px at 94% -6%, rgba(254,80,0,.10), rgba(254,80,0,0) 70%),
+              radial-gradient(560px 440px at -6% 80%, rgba(254,80,0,.06), rgba(254,80,0,0) 70%), #fff;
+}
+.p-hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 64px; align-items: center; }
+.p-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 20px; text-wrap: balance; }
+.p-hero h1 span { display: block; color: var(--orange); }
+.p-hero .lead { margin-bottom: 32px; }
+.p-media { position: relative; }
+.p-media img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.p-media-tag {
+  position: absolute; left: -22px; bottom: -22px; display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 20px 12px 14px; box-shadow: 0 18px 44px rgba(15,15,16,.14);
+}
+.p-media-tag .icon-tile { width: 40px; height: 40px; border-radius: 12px; }
+.p-media-tag .icon-tile svg { width: 20px; height: 20px; }
+.p-media-tag b { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.25; }
+.p-media-tag small { display: block; font-size: 12.5px; color: var(--muted); }
+.ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ticks li { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.ticks .ic { width: 22px; height: 22px; flex: none; padding: 4px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); stroke-width: 3; }
+.tint { background: var(--orange-mist); border-block: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+.card .icon-tile { margin-bottom: 20px; }
+.card h3 { font-size: 1.12rem; margin-bottom: 9px; }
+.card p { font-size: 14.5px; }
+.card ul { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+.card li { display: flex; gap: 9px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+.card li svg { width: 17px; height: 17px; color: var(--orange); flex: none; margin-top: 2px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: st; }
+.step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
+.step-n { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 18px; }
+.step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.step p { font-size: 14.5px; }
+.step a { color: var(--orange-text); font-weight: 700; }
+.cta-band { background: var(--ink); color: #fff; border-radius: 26px; padding: 48px 52px; display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.cta-band::after { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.28), rgba(254,80,0,0) 70%); pointer-events: none; }
+.cta-band > * { position: relative; z-index: 1; }
+.cta-band h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; }
+.cta-band p { color: rgba(255,255,255,.72); max-width: 520px; }
+.cta-band .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-band :focus-visible { outline-color: #fff; }
+.mock-note { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.mock-note p { margin-top: 88px; margin-bottom: -60px; font-size: 12.5px; color: var(--orange-text); font-weight: 700; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1024px) {
+  .p-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .p-media { max-width: 640px; order: -1; margin-bottom: 18px; }
+  .p-media-tag { left: 16px; bottom: -22px; }
+  .cards.three { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .p-hero { padding: 100px 0 40px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .cta-band { padding: 36px 26px; }
+  .cta-band .btns .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.faq-wrap { max-width: 820px; margin: 0 auto; }
+.faq { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 14px; background: #fff; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.faq[open], .faq:hover { border-color: var(--orange-line); }
+.faq[open] { box-shadow: var(--shadow); }
+.faq summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 22px 26px; font-weight: 700; font-size: 15.5px; cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* the keyboard focus ring sits inside the question row: outside it, the card would clip it to a line across the answer */
+.faq summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-sm); }
+.faq summary .fx {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--orange-soft); color: var(--orange);
+  display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease);
+}
+.faq summary .fx svg { width: 15px; height: 15px; stroke-width: 2.4; }
+.faq[open] summary .fx { transform: rotate(45deg); background: var(--orange); color: #fff; }
+.faq .faq-body { padding: 0 26px 24px; font-size: 14.5px; color: var(--muted); max-width: 700px; }
+.faq .faq-body a { color: var(--orange-text); font-weight: 700; }
+.grant-flag { display: flex; gap: 12px; align-items: flex-start; background: var(--orange-soft); border: 1px solid var(--orange-line); border-radius: var(--radius-sm); padding: 14px 18px; margin-bottom: 22px; color: var(--ink); font-size: 14.5px; }
+.grant-flag svg { width: 20px; height: 20px; color: var(--orange-text); flex: none; margin-top: 2px; }
+.grant-flag b { font-weight: 800; }
+.grant-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.grant-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 28px; display: flex; flex-direction: column; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.grant-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+.grant-amt { align-self: flex-start; background: var(--orange-soft); color: var(--orange-text); border: 1px solid var(--orange-line); font-size: 13px; font-weight: 800; padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.grant-card h3 { font-size: 1.12rem; margin: 20px 0 10px; }
+.grant-card > p { font-size: 14.5px; }
+.grant-card ul { list-style: none; display: grid; gap: 10px; padding-top: 20px; align-content: start; }
+.grant-card ul::before { content: ""; display: block; height: 1px; background: var(--line); margin: 0 0 8px; }
+.grant-card li { display: flex; gap: 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.grant-card li svg { width: 18px; height: 18px; color: var(--orange); flex: none; margin-top: 2px; }
+.grant-note { font-size: 12px; color: var(--muted); margin-top: 16px; }
+/* Business / Home switch in the header: a pill with a sliding thumb */
+.aud-switch { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; flex: none; margin: 0 auto 0 22px; padding: 3px; border-radius: 999px; background: #F1F1F2; border: 1px solid var(--line); isolation: isolate; }
+.aud-switch::before { content: ""; position: absolute; z-index: -1; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 999px; background: var(--ink); box-shadow: 0 2px 8px rgba(17,17,19,.18); transition: transform .28s var(--ease); }
+.aud-switch.is-home::before { transform: translateX(100%); }
+.aud-switch a { padding: 7px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink); opacity: .72; transition: color .2s, opacity .2s; }
+.aud-switch a:hover { opacity: 1; }
+.aud-switch a.on { color: #fff; opacity: 1; }
+.aud-switch a:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+@media (max-width: 1000px) { .aud-switch { margin-left: 14px; } }
+@media (max-width: 560px) {
+  .aud-switch { margin-left: 10px; padding: 2px; }
+  .aud-switch::before { top: 2px; bottom: 2px; left: 2px; width: calc(50% - 2px); }
+  .aud-switch a { padding: 6px 10px; font-size: 12.5px; }
+  .nav-small { gap: 4px; }
+  .nav-call, .nav-burger { width: 38px; height: 38px; }
+}
+@media (max-width: 480px) { .nav-call { display: none !important; } }   /* phones: the switch takes its place; Call now stays in the menu */
+@media (max-width: 420px) { .logo-mark { width: 112px; height: 18px; } }
+@media (max-width: 370px) {
+  .logo-mark { width: 100px; height: 16px; }
+  .aud-switch { margin-left: 8px; }
+  .aud-switch a { padding: 6px 8px; font-size: 12px; }
+}
+.nav-links, .nav-small { margin-left: 12px; }
+@media (max-width: 340px) { .nav-inner { padding-inline: 16px; } }
+@media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
+
+/* ---------------- contact */
+.ct-hero { padding-bottom: 96px; }
+.ct-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 64px; align-items: start; }
+.ct-intro .lead { margin-bottom: 30px; }
+
+/* every way to reach us, one clean row each */
+.ct-list { list-style: none; border-top: 1px solid var(--line); }
+.ct-list li { border-bottom: 1px solid var(--line); }
+.ct-list a { display: grid; grid-template-columns: 44px minmax(0, 1fr) 18px; gap: 16px; align-items: center; padding: 16px 4px; color: var(--ink); transition: background .2s; border-radius: 12px; }
+.ct-list a:hover { background: var(--orange-mist); }
+.ct-list a:hover .ct-go { color: var(--orange-text); transform: translateX(3px); }
+.ct-ic { width: 44px; height: 44px; border-radius: 13px; background: var(--orange-soft); color: var(--orange-text); display: flex; align-items: center; justify-content: center; }
+.ct-ic .ic { width: 21px; height: 21px; }
+.ct-ic .wa { width: 21px; height: 21px; fill: #25D366; }
+.ct-ic.is-wa { background: #E9FAF0; }
+.ct-list small { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.ct-list b { display: block; font-size: 16px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.ct-go { width: 18px; height: 18px; color: #A9AAAD; transition: transform .2s var(--ease), color .2s; }
+.ct-meta { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 22px; }
+.ct-meta p { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.ct-meta p .ic { width: 17px; height: 17px; color: var(--orange-text); }
+.ct-social { display: flex; gap: 8px; }
+.ct-social a { width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; color: var(--ink); transition: border-color .2s, background .2s; }
+.ct-social a:hover { border-color: var(--ink); }
+.ct-social .ic { width: 17px; height: 17px; fill: currentColor; stroke: none; }
+.ct-next { margin-top: 26px; padding: 18px 20px; border-radius: 16px; background: var(--orange-mist); font-size: 14.5px; color: var(--muted); }
+.ct-next a { color: var(--orange-text); font-weight: 800; white-space: nowrap; }
+.ct-next a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.ct-reg { margin-top: 18px; font-size: 12.5px; color: var(--muted); }
+
+/* the quote form */
+.ct-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow-lg); padding: 30px 34px 32px; }
+.ct-card h2 { font-size: 1.35rem; letter-spacing: -0.015em; margin-bottom: 4px; }
+.ct-card > p { font-size: 14.5px; color: var(--muted); margin-bottom: 20px; }
+.ct-for { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--orange-mist); border: 1px solid var(--line); margin-bottom: 24px; }
+.ct-for::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); box-shadow: 0 2px 8px rgba(17,17,19,.18); transition: transform .28s var(--ease); }
+.ct-for.is-home::before { transform: translateX(100%); }
+.ct-for label { position: relative; z-index: 1; }
+.ct-for input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ct-for span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: color .2s; }
+.ct-for input:checked + span { color: #fff; }
+.ct-for input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.ct-for .ic { width: 17px; height: 17px; }
+.ct-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; }
+.ct-fields .full { grid-column: 1 / -1; }
+.ct-form label.f { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.ct-form label.f em { font-style: normal; font-weight: 600; color: var(--muted); }
+.ct-form [hidden] { display: none !important; }
+.ct-form input[type="text"], .ct-form input[type="email"], .ct-form input[type="tel"], .ct-form select, .ct-form textarea {
+  width: 100%; padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); transition: border-color .2s, box-shadow .2s;
+}
+.ct-form select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5D60' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px; }
+.ct-form input::placeholder, .ct-form textarea::placeholder { color: #9A9B9E; }
+.ct-form textarea { min-height: 110px; resize: vertical; }
+.ct-form input:focus, .ct-form select:focus, .ct-form textarea:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(254,80,0,.14); }
+.ct-send { margin-top: 22px; }
+.ct-send .btn { width: 100%; padding: 17px 30px; font-size: 16px; }
+.ct-fine { margin-top: 14px; font-size: 13px; color: var(--muted); text-align: center; text-wrap: balance; }
+.ct-fine .ic { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+.ct-fine a { color: var(--orange-text); font-weight: 700; }
+.form-error { margin: 0 0 16px; padding: 12px 16px; border-radius: 12px; background: #FFF1EC; border: 1px solid var(--orange-line); color: var(--ink); font-size: 14px; }
+.form-error a { color: var(--orange-text); font-weight: 700; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ct-done { text-align: center; padding: 34px 6px 22px; }
+.ct-done .icon-tile { margin: 0 auto 18px; }
+.ct-done h2 { font-size: 1.6rem; margin-bottom: 10px; }
+.ct-done p { max-width: 420px; margin: 0 auto; color: var(--muted); }
+.ct-done a { color: var(--orange-text); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .ct-for::before, .ct-go { transition: none; } }
+@media (max-width: 1024px) {
+  .ct-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+}
+@media (max-width: 560px) {
+  .ct-hero { padding-bottom: 64px; }
+  .ct-card { padding: 24px 20px 26px; border-radius: 22px; }
+  .ct-fields { grid-template-columns: minmax(0, 1fr); }
+  .ct-for span { font-size: 14px; }
+}
+
+footer::before { display: none; }
+</style>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="aura-logo" viewBox="-4 -1 662 103">
+      <path fill="#FE5000" d="M0 100 L44.44 0 L61.11 0 L16.67 100 Z M38.89 100 L83.33 0 L100 0 L55.56 100 Z M77.78 100 L122.22 0 L138.89 0 L94.45 100 Z"/>
+      <g transform="translate(186.89 0)" fill="currentColor">
+        <path fill-rule="evenodd" d="M0 100 L44.44 0 L62.44 0 L106.89 100 L83.89 100 L74.56 79 L32.33 79 L23 100 Z M39.44 63 L53.44 31.5 L67.44 63 Z M130.89 0 L150.89 0 L150.89 59 A22 22 0 0 0 194.89 59 L194.89 0 L214.89 0 L214.89 59 A42 42 0 0 1 130.89 59 Z M363.89 100 L408.33 0 L426.33 0 L470.78 100 L447.78 100 L438.45 79 L396.22 79 L386.89 100 Z M403.33 63 L417.33 31.5 L431.33 63 Z"/>
+        <path d="M250.89 0 L270.89 0 L270.89 100 L250.89 100 Z M281.33 50 L304.33 50 L326.56 100 L303.56 100 Z"/>
+        <path fill-rule="evenodd" d="M260.89 0 L306.89 0 A29 29 0 0 1 306.89 58 L260.89 58 Z M270.89 18 L306.89 18 A11 11 0 0 1 306.89 40 L270.89 40 Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 5.5L20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.8l4.6 4.6L19.5 6.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 7.9-7 9.8-4.1-1.9-7-5.3-7-9.8V5.8z"/><path d="M8.9 12.1l2.2 2.2 4-4.4"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 103-3"/><path d="M14 14l2.5 2.5a1 1 0 103-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4"/><path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 103-3M3 4h8"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4M6.8 12.2l2.6-3.2 2.2 2 3.4-4.2 2.2 2.6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 00-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 005.9-5.9L14.5 12 12 9.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><path d="M9 20H5.5A1.5 1.5 0 014 18.5V5.5A1.5 1.5 0 015.5 4h9A1.5 1.5 0 0116 5.5V9"/><path d="M7.5 8h5M7.5 11.5h3"/><circle cx="15.5" cy="15.5" r="4"/><path d="M18.5 18.5L21 21"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h4l1.5 4.5-2.2 1.7a12.5 12.5 0 005 5l1.7-2.2L20 14.5v4a2 2 0 01-2.2 2A16.5 16.5 0 013.5 6.2 2 2 0 015.5 4z" fill="currentColor" opacity=".12" stroke="none"/><path d="M5.5 4h4l1.5 4.5-2.2 1.7a12.5 12.5 0 005 5l1.7-2.2L20 14.5v4a2 2 0 01-2.2 2A16.5 16.5 0 013.5 6.2 2 2 0 015.5 4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" fill="currentColor" opacity=".12" stroke="none"/><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.49 2.49 0 11-.02 4.98 2.49 2.49 0 01.02-4.98zM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.9 2.6 4.9 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <path d="M8.5 21L12 7l3.5 14M9.5 16.8h5M6.5 7h11M9 3.5h6M10.3 7L9 3.5M13.7 7L15 3.5"/>
+    </symbol>
+    <symbol id="i-euro-down" viewBox="0 0 24 24">
+      <circle cx="10.3" cy="10.3" r="7.1" fill="currentColor" opacity=".12" stroke="none"/>
+      <path d="M14.4 6.6a5.4 5.4 0 10-.3 7.6"/>
+      <path d="M5.2 9.2h6.3M5.2 11.8h5.3"/>
+      <path d="M14.6 14.6L19 19M19.2 15.2v4h-4"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z" fill="currentColor" opacity=".12" stroke="none"/>
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-panel-sun" viewBox="0 0 24 24">
+      <path d="M5 13.5h14l1.7 6.5H3.3z" fill="currentColor" opacity=".14" stroke="none"/>
+      <path d="M5 13.5h14l1.7 6.5H3.3z"/>
+      <path d="M9.7 13.5L9 20M14.3 13.5l.7 6.5M4.2 16.7h15.6"/>
+      <circle cx="12" cy="7.2" r="2.5"/>
+      <path d="M12 2.6v1.3M16.2 4.4l-.9.9M7.8 4.4l.9.9"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8L7.2 7.2M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M6.5 16.5a5.5 5.5 0 0111 0M3 16.5h18M6 20h12M12 4.5V8M5.2 8.7l1.8 1.8M18.8 8.7L17 10.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2.5M13.5 14H16M8 17.2h2.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c0-3.6.8-6.7 3.4-6.7 2.4 0 2.6 3.6-3.4 6.7zM13.8 12c3.6 0 6.7.8 6.7 3.4 0 2.4-3.6 2.6-6.7-3.4zM12 13.8c0 3.6-.8 6.7-3.4 6.7-2.4 0-2.6-3.6 3.4-6.7zM10.2 12c-3.6 0-6.7-.8-6.7-3.4 0-2.4 3.6-2.6 6.7 3.4z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M4 7l16 10M4 17L20 7M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 01-1 1h-11a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M13.5 3v5h5M9 13h6M9 16.5h6"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="./" class="logo" aria-label="Aura Energy home"><svg class="logo-mark" viewBox="0 0 662 103" aria-hidden="true"><use href="#aura-logo"/></svg></a>
+    <nav class="aud-switch" aria-label="Solar for business or for your home">
+      <a href="./" class="on" aria-current="page">Business</a>
+      <a href="residential.html">Home</a>
+    </nav>
+    <nav class="nav-links" aria-label="Main">
+      <a href="./#models">Solar PPA</a>
+      <a href="./#how">How it works</a>
+      <a href="./#calculator">Estimator</a>
+      <a href="./#projects">Projects</a>
+      <a href="about.html">About</a>
+      <a href="./#faq">FAQ</a>
+      <a href="tel:+353833945937" class="nav-phone" title="+353 83 394 5937"><svg class="ic"><use href="#i-phone"/></svg>Call now</a>
+      <a href="./#quote" class="btn btn-primary">Get a quote</a>
+    </nav>
+    <div class="nav-small">
+      <a href="tel:+353833945937" class="nav-call" aria-label="Call Aura Energy"><svg class="ic"><use href="#i-phone"/></svg></a>
+      <button type="button" class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="./#models">Solar PPA</a>
+  <a href="./#how">How it works</a>
+  <a href="./#calculator">Estimator</a>
+  <a href="./#projects">Projects</a>
+  <a href="./#why">Why solar</a>
+  <a href="about.html">About</a>
+  <a href="./#faq">FAQ</a>
+  <a href="tel:+353833945937">Call now</a>
+  <a href="./#quote" class="btn btn-primary">Get a quote</a>
+</div>
+
+<main>
+
+<script>
+/* Which form to show: ?for=home, or arriving from the Homes page, means a home; anything else a business.
+   This runs before the header's Business / Home switch is set up, so the switch shows the same choice. */
+(() => {
+  let home = /(^|[?&])for=home(&|$)/.test(location.search);
+  try { if (!/(^|[?&])for=/.test(location.search) && document.referrer && /\/residential(\.html)?$/.test(new URL(document.referrer).pathname)) home = true; } catch (e) {}
+  document.documentElement.dataset.ctFor = home ? 'Home' : 'Business';
+  const sw = document.querySelector('.aud-switch');
+  if (sw && home) {
+    sw.classList.add('is-home');
+    sw.querySelectorAll('a').forEach(a => { const on = /residential/.test(a.getAttribute('href')); a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+})();
+</script>
+<section class="p-hero ct-hero" id="top">
+  <div class="container ct-grid">
+    <div class="ct-intro">
+      <div class="kicker">Contact us</div>
+      <h1>Talk to Aura. <span>We'll take it from there.</span></h1>
+      <p class="lead">Ask a question or get a quote, for your business or your home. We reply within one business day.</p>
+      <ul class="ct-list">
+        <li><a href="mailto:info@auraenergy.ie"><span class="ct-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>Email</small><b>info@auraenergy.ie</b></span><svg class="ic ct-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <!-- Phone: show the business number here (for example 01 234 5678) once it's set up, and use it in the link. -->
+        <li><a href="tel:+353833945937"><span class="ct-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><small>Phone</small><b>Call us</b></span><svg class="ic ct-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20to%20ask%20about%20solar." target="_blank" rel="noopener"><span class="ct-ic is-wa"><svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span><span><small>WhatsApp</small><b>Message us on WhatsApp</b></span><svg class="ic ct-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=136%20Capel%20Street%2C%20Dublin%2C%20Ireland" target="_blank" rel="noopener"><span class="ct-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><span><small>Registered office</small><b>136 Capel Street, Dublin, Ireland</b></span><svg class="ic ct-go" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
+      </ul>
+      <div class="ct-meta">
+        <p><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>We reply within one business day.</p>
+        <div class="ct-social">
+          <a href="https://www.linkedin.com/company/aurenergy/" target="_blank" rel="noopener" aria-label="Aura Energy on LinkedIn"><svg class="ic" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+          <a href="https://x.com/auraenergyie" target="_blank" rel="noopener" aria-label="Aura Energy on X"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></a>
+        </div>
+      </div>
+      <p class="ct-next" data-for="Business">Ready to have a look at your roof? <a href="book-a-visit.html">Book a free site survey &rarr;</a></p>
+      <p class="ct-next" data-for="Home" hidden>Want a number now? <a href="residential.html#estimate">Get your home estimate in a minute &rarr;</a></p>
+      <p class="ct-reg">Aura Energy Limited · Registered in Ireland</p>
+    </div>
+
+    <div class="ct-card">
+      <h2>Get a quote</h2>
+      <p>Tell us a little and we'll come back with your options.</p>
+      <!-- Sent by functions/api/enquiry.js as the "contact" form, which emails the team (see DEPLOY.md, ENQUIRY_TO). -->
+      <form class="ct-form" id="contactForm" action="/api/enquiry" method="POST">
+        <input type="hidden" name="form" value="contact">
+        <input type="hidden" name="source" id="ctSource" value="">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="ct-for" id="ctFor" role="radiogroup" aria-label="Who is the quote for?">
+          <label><input type="radio" name="audience" value="Business" checked><span>For my business</span></label>
+          <label><input type="radio" name="audience" value="Home"><span>For my home</span></label>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="ct-fields">
+          <label class="f">Name <input type="text" name="name" autocomplete="name" required></label>
+          <label class="f">Phone <input type="tel" name="phone" autocomplete="tel"></label>
+          <label class="f full"><span data-for="Business">Work email</span><span data-for="Home" hidden>Email</span> <input type="email" name="email" autocomplete="email" required></label>
+          <label class="f full" data-for="Business">Company name <input type="text" name="company" autocomplete="organization" required></label>
+          <label class="f"><span data-for="Business">Eircode of the site <em>(optional)</em></span><span data-for="Home" hidden>Eircode</span> <input type="text" name="eircode" autocomplete="postal-code" placeholder="e.g. D01 X2Y3"></label>
+          <label class="f" data-for="Business"><span>Monthly spend <em>(optional)</em></span>
+            <select name="spend"><option value="">Select…</option><option>Under €1,000</option><option>€1,000 to €2,500</option><option>€2,500 to €5,000</option><option>€5,000 to €10,000</option><option>€10,000 to €25,000</option><option>Over €25,000</option></select></label>
+          <label class="f" data-for="Home" hidden><span>Two-monthly bill <em>(optional)</em></span>
+            <select name="spend" disabled><option value="">Select…</option><option>Under €150</option><option>€150 to €250</option><option>€250 to €400</option><option>Over €400</option></select></label>
+          <label class="f full"><span>Anything else? <em>(optional)</em></span> <textarea name="message" placeholder="Your roof, your bills, a question, or a good time to call"></textarea></label>
+        </div>
+        <div class="ct-send">
+          <button type="submit" class="btn btn-primary">Send my quote request <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <p class="ct-fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>We only use your details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h3>Company</h3>
+        <a href="./#models">Solar PPA</a>
+        <a href="./#models">Capex installs</a>
+        <a href="residential.html">Residential</a>
+        <a href="solar-for-farms.html">Solar for farms</a>
+        <a href="./#how">How it works</a>
+        <a href="./#projects">Projects</a>
+        <a href="about.html">About us</a>
+        <a href="work-with-us.html">Work with us</a>
+        <a href="contact.html">Contact us</a>
+      </div>
+      <div class="foot-col">
+        <h3>Resources</h3>
+        <a href="./#calculator">Roof estimator</a>
+        <a href="./#why">Why solar</a>
+        <a href="./#faq">FAQ</a>
+        <a href="./#quote">Get a quote</a>
+        <a href="book-a-visit.html">Book a site survey</a>
+        <a href="assets/aura-energy-brochure.pdf" download="Aura-Energy-Solar-as-a-Service-Brochure.pdf">Brochure (PDF)</a>
+        <a href="investors.html">Investors</a>
+      </div>
+      <div class="foot-col foot-contact">
+        <h3>Contact</h3>
+        <a href="mailto:info@auraenergy.ie"><span class="f-ic"><svg class="ic"><use href="#i-mail"/></svg></span> info@auraenergy.ie</a>
+        <a href="tel:+353833945937" title="+353 83 394 5937"><span class="f-ic"><svg class="ic"><use href="#i-phone"/></svg></span> Call us</a>
+        <a href="https://maps.app.goo.gl/KxhC7wEBNVmJSZ4m9" target="_blank" rel="noopener"><span class="f-ic"><svg class="ic"><use href="#i-pin"/></svg></span> Dublin, Ireland · Nationwide<span class="sr-only"> (Google Maps, opens in a new tab)</span></a>
+      </div>
+      <div class="foot-col foot-follow">
+        <h3>Follow us</h3>
+        <div class="social-row">
+          <a class="social" href="https://www.linkedin.com/company/aurenergy/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-linkedin"/></svg></a>
+          <a class="social-lbl" href="https://www.linkedin.com/company/aurenergy/" target="_blank" rel="noopener">Follow us on LinkedIn</a>
+        </div>
+        <div class="social-row">
+          <a class="social" href="https://x.com/auraenergyie" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><svg class="social-x" viewBox="0 0 24 24"><use href="#i-x"/></svg></a>
+          <a class="social-lbl" href="https://x.com/auraenergyie" target="_blank" rel="noopener">Follow us on X</a>
+        </div>
+      </div>
+    </div>
+    <a href="#top" class="foot-mark" id="footMark" aria-label="Aura Energy, back to top">
+      <svg viewBox="-4 -1 662 103" aria-hidden="true" focusable="false">
+        <defs><clipPath id="footMarkClip"><rect x="-4" y="-1" width="662" height="103"/></clipPath></defs>
+        <g clip-path="url(#footMarkClip)">
+          <g class="fm-s" fill="#FE5000">
+            <path style="--i:0" d="M0 100 L44.44 0 L61.11 0 L16.67 100 Z"/>
+            <path style="--i:1" d="M38.89 100 L83.33 0 L100 0 L55.56 100 Z"/>
+            <path style="--i:2" d="M77.78 100 L122.22 0 L138.89 0 L94.45 100 Z"/>
+          </g>
+          <g class="fm-l" transform="translate(186.89 0)" fill="currentColor">
+            <path style="--i:0" fill-rule="evenodd" d="M0 100 L44.44 0 L62.44 0 L106.89 100 L83.89 100 L74.56 79 L32.33 79 L23 100 Z M39.44 63 L53.44 31.5 L67.44 63 Z"/>
+            <path style="--i:1" d="M130.89 0 L150.89 0 L150.89 59 A22 22 0 0 0 194.89 59 L194.89 0 L214.89 0 L214.89 59 A42 42 0 0 1 130.89 59 Z"/>
+            <g style="--i:2">
+              <path d="M250.89 0 L270.89 0 L270.89 100 L250.89 100 Z M281.33 50 L304.33 50 L326.56 100 L303.56 100 Z"/>
+              <path fill-rule="evenodd" d="M260.89 0 L306.89 0 A29 29 0 0 1 306.89 58 L260.89 58 Z M270.89 18 L306.89 18 A11 11 0 0 1 306.89 40 L270.89 40 Z"/>
+            </g>
+            <path style="--i:3" fill-rule="evenodd" d="M363.89 100 L408.33 0 L426.33 0 L470.78 100 L447.78 100 L438.45 79 L396.22 79 L386.89 100 Z M403.33 63 L417.33 31.5 L431.33 63 Z"/>
+          </g>
+        </g>
+      </svg>
+    </a>
+    <div class="foot-bottom">
+      <div class="foot-fine">
+        <nav class="foot-legal" aria-label="Legal">
+          <a href="privacy.html">Privacy</a>
+          <a href="terms.html">Terms of use</a>
+          <a href="accessibility.html">Accessibility</a>
+          <a href="modern-slavery.html">Modern slavery</a>
+          <button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
+        </nav>
+        <span>© <span class="yr">2026</span> Aura Energy · Dublin, Ireland · Serving businesses nationwide</span>
+        <!-- Company number: once the CRO issues it, add " · Company number NNNNNN" after "Registered in Ireland" on this line, on every page. Never use another business's number. -->
+        <span class="foot-reg">Aura Energy Limited · Registered in Ireland · Registered office: 136 Capel Street, Dublin, Ireland</span>
+      </div>
+      <div class="foot-badges">
+        <span class="foot-badge"><svg class="ic"><use href="#i-shield"/></svg> SEAI Registered Partner Installers</span>
+        <span class="foot-badge"><svg class="ic"><use href="#i-grid"/></svg> ESB Networks Notified</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+// ---- header: a shadow once scrolled, and the menu on small screens ----
+(() => {
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 10);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const burger = document.getElementById('burger'), menu = document.getElementById('mobileMenu');
+  const close = () => { menu.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); burger.setAttribute('aria-label', 'Open menu'); };
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', close));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('open')) { close(); burger.focus(); } });
+})();
+// footer logo: hide its parts only once we know we can bring them back
+(() => {
+  const mark = document.getElementById('footMark');
+  if (!mark || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  mark.classList.add('armed');
+  const mo = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { mark.classList.add('in'); mo.disconnect(); }
+  }), { threshold: 0.6 });
+  mo.observe(mark);
+})();
+</script>
+<!-- ============================================================ COOKIE CHOICE
+     Leadfeeder (company-level visitor identification) loads only after consent. Three choices:
+     Cookie settings, Essential only, Yes, I accept. The choice is remembered in this browser, and
+     "Cookie settings" in the footer reopens the settings. -->
+<div class="ck" id="ckBar" role="region" aria-label="Cookie choice" hidden>
+  <div id="ckMain">
+    <p class="ck-t">Your cookie settings</p>
+    <p>By clicking 'Yes, I accept', you agree to our use of cookies for analytics and marketing. Please read our <a href="privacy.html#cookies">Privacy Notice</a>.</p>
+    <div class="ck-btns">
+      <button type="button" class="ck-ghost" id="ckSet">Cookie settings</button>
+      <button type="button" class="ck-light" id="ckNo">Essential only</button>
+      <button type="button" class="ck-go" id="ckYes">Yes, I accept</button>
+    </div>
+  </div>
+  <div id="ckPrefs" hidden>
+    <p class="ck-t" id="ckPrefsT" tabindex="-1">Cookie settings</p>
+    <div class="ck-row">
+      <div><b>Essential</b><span class="ck-d">Keeps the site working and remembers your choice here.</span></div>
+      <span class="ck-on">Always on</span>
+    </div>
+    <label class="ck-row" for="ckAn">
+      <span><b id="ckAnL">Analytics and marketing</b><span class="ck-d" id="ckAnD">Leadfeeder shows us which companies visit our site.</span></span>
+      <input type="checkbox" role="switch" id="ckAn" class="ck-sw" aria-labelledby="ckAnL" aria-describedby="ckAnD">
+    </label>
+    <div class="ck-btns ck-two">
+      <button type="button" class="ck-light" id="ckSave">Save my choices</button>
+      <button type="button" class="ck-go" id="ckAll">Accept all</button>
+    </div>
+  </div>
+</div>
+<style>
+.ck { position: fixed; z-index: 140; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(540px, calc(100% - 32px)); box-sizing: border-box; padding: 20px 22px; border-radius: 18px;
+  background: #121214; color: rgba(255,255,255,.82); box-shadow: 0 18px 50px rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1);
+  font-size: 14px; line-height: 1.55; }
+.ck[hidden], .ck [hidden] { display: none; }
+.ck p { margin: 0 0 14px; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.55; }
+.ck .ck-t { margin: 0 0 6px; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; outline: none; }
+.ck a { color: #FFA477; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ck-btns { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; }
+.ck-btns.ck-two { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+.ck-btns button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; white-space: nowrap; transition: filter .2s, box-shadow .2s, background .2s; }
+.ck-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34); }
+.ck-ghost:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1.5px #fff; }
+.ck-light { background: #fff; color: #121214; }
+.ck-go { background: #FE5000; color: #121214; }
+.ck-light:hover, .ck-go:hover { filter: brightness(.94); }
+.ck-btns button:focus-visible, .ck a:focus-visible, .ck-sw:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ck-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.1); }
+label.ck-row { cursor: pointer; }
+.ck-row b { display: block; color: #fff; font-size: 14px; font-weight: 700; }
+.ck-d { display: block; margin-top: 2px; font-size: 13px; color: rgba(255,255,255,.66); }
+.ck-on { flex: none; font-size: 12px; font-weight: 700; color: #FFA477; }
+.ck-sw { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 999px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); cursor: pointer; transition: background .2s, box-shadow .2s; }
+.ck-sw::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ck-sw:checked { background: #FE5000; box-shadow: none; }
+.ck-sw:checked::before { transform: translateX(18px); }
+@media (max-width: 560px) {
+  .ck-btns { grid-template-columns: 1fr 1fr; }
+  #ckSet { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-sw, .ck-sw::before { transition: none; } }
+footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; padding-block: 4px; }
+footer .ck-link:hover { color: #fff; }
+footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+</style>
+<script>
+(() => {
+  const KEY = 'aura-cookies', bar = document.getElementById('ckBar');
+  const main = document.getElementById('ckMain'), prefs = document.getElementById('ckPrefs'), sw = document.getElementById('ckAn');
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, v); } catch {} };
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    // Leadfeeder's tracking code, as supplied
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('bElvO73nrmb8ZMqj');
+  };
+  const forget = () => {   // withdrawing consent: remove Leadfeeder's cookies, then start clean
+    const host = location.hostname, parts = host.split('.');
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^_lf/.test(n)).forEach(n => {
+      for (let i = 0; i < parts.length - 1; i++) document.cookie = n + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+      document.cookie = n + '=; Max-Age=0; path=/';
+    });
+    location.reload();
+  };
+  const choose = v => { const was = get(); set(v); bar.hidden = true; if (v === 'yes') load(); else if (was === 'yes' && loaded) forget(); };
+  // the first view gives three choices; the settings view has the analytics switch
+  const open = settings => {
+    main.hidden = settings; prefs.hidden = !settings; bar.hidden = false;
+    if (settings) { sw.checked = get() === 'yes'; document.getElementById('ckPrefsT').focus(); }
+  };
+  document.getElementById('ckYes').addEventListener('click', () => choose('yes'));
+  document.getElementById('ckNo').addEventListener('click', () => choose('no'));
+  document.getElementById('ckAll').addEventListener('click', () => choose('yes'));
+  document.getElementById('ckSave').addEventListener('click', () => choose(sw.checked ? 'yes' : 'no'));
+  document.getElementById('ckSet').addEventListener('click', () => open(true));
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookie-settings]')) open(true); });
+  const c = get();
+  if (c === 'yes') load(); else if (c !== 'no') open(false);
+})();
+</script>
+<script>
+/* Business / Home switch: slide the thumb across, then open the other page */
+(function () {
+  var sw = document.querySelector('.aud-switch'); if (!sw) return;
+  var home = sw.classList.contains('is-home');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sw.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      if (a.classList.contains('on')) { e.preventDefault(); window.scrollTo({ top: 0, behavior: still ? 'auto' : 'smooth' }); return; }
+      if (still || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      e.preventDefault();
+      sw.classList.toggle('is-home', !home);
+      sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b === a); });
+      setTimeout(function () { location.href = a.href; }, 280);
+    });
+  });
+  window.addEventListener('pageshow', function () {   // coming back with the Back button: put the thumb where it belongs
+    sw.classList.toggle('is-home', home);
+    sw.querySelectorAll('a').forEach(function (b) { b.classList.toggle('on', b.hasAttribute('aria-current')); });
+  });
+})();
+</script>
+<script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
+<script>
+// Sent to /api/enquiry (functions/api/enquiry.js), which emails the team. The same sender as
+// the main page; without JavaScript the form still posts and gets a short thank-you page back.
+const ENQUIRY_ERRORS = {
+  email: 'Please check your email address.',
+  invalid: 'Please fill in the required fields.',
+  busy: 'That is a lot of tries in a short time. Please wait a few minutes and send it again.',
+  failed: 'Sorry, that did not send. Please try again, or email <a href="mailto:info@auraenergy.ie">info@auraenergy.ie</a>.',
+  preview: 'This is a preview of the website, so nothing was sent. On the live site this goes straight to the team.',
+  file: 'This page was opened as a file on your computer, so it cannot send. Open it from its web address instead.',
+};
+// the real site (and Cloudflare preview deployments) have the sending function behind them;
+// anywhere else, a failed send means there is simply no server, not a fault
+const ENQUIRY_LIVE = location.protocol.startsWith('http');   // any real web address; only the Claude preview isn't one
+// Until launch the site is uploaded as plain files, so /api/enquiry does not exist there.
+// When it is missing, the live site sends the enquiry to FormSubmit straight from the
+// browser instead, with the same subject and labels the server would use. Once the site
+// deploys from Git with the functions (see DEPLOY.md), /api/enquiry answers first and this
+// is never reached; delete ENQUIRY_DIRECT then so the address leaves the page source.
+const ENQUIRY_DIRECT = 'https://formsubmit.co/ajax/martin@swarmsolar.co.uk';
+const ENQUIRY_FORMS = {
+  quote: ['New quote request | auraenergy.ie', { name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', role: 'Role', county: 'County', sector: 'Sector', eircode: 'Eircode', ownership: 'Premises ownership', spend: 'Monthly spend', model: 'Preferred model', timeframe: 'Timeframe', message: 'Message', source: 'Came from' }],
+  estimate: ['New roof estimate request | auraenergy.ie', { email: 'Email', estimate: 'Estimate' }],
+  visit: ['New site visit request | auraenergy.ie', { site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm', eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill or usage', mprn: 'MPRN', message: 'Notes', source: 'Came from' }],
+  contact: ['New quote request (contact page) | auraenergy.ie', { audience: 'For', name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', eircode: 'Eircode', spend: 'Electricity spend', message: 'Message', source: 'Came from' }],
+  investor: ['New investor enquiry | auraenergy.ie', { name: 'Name', email: 'Email', type: 'Investor type', amount: 'Indicative amount', organisation: 'Organisation', message: 'Message' }],
+};
+async function sendDirect(form) {
+  const fd = new FormData(form);
+  const def = ENQUIRY_FORMS[fd.get('form')];
+  if (!def) return null;
+  if (fd.get('_honey')) return { ok: true };
+  const email = String(fd.get('email') || '').trim();
+  const msg = { _subject: def[0], _template: 'table', _captcha: 'false', _replyto: email };
+  for (const [key, label] of Object.entries(def[1])) {
+    const v = String(fd.get(key) || '').trim();
+    if (v) msg[label] = v;
+  }
+  try {
+    const body = new FormData(); Object.entries(msg).forEach(([k, v]) => body.append(k, v));
+    fd.getAll('bills').filter(f => f && f.size).forEach((f, i) => body.append(i ? 'attachment' + (i + 1) : 'attachment', f, f.name));
+    const res = await fetch(ENQUIRY_DIRECT, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    const out = await res.json();
+    return String(out.success) === 'true' ? { ok: true } : null;
+  } catch { return null; }
+}
+function sendEnquiry(form, onSent) {
+  if (!form) return;
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.innerHTML;
+  const note = form.querySelector('.form-error');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    note.hidden = true;
+    let data = null;
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: form.enctype === 'multipart/form-data' ? new FormData(form) : new URLSearchParams(new FormData(form)) });
+      data = await res.json();
+    } catch { /* offline, or no server behind the page (a static preview) */ }
+    // any real web address gets the direct route, so a custom domain or a new host works too
+    if (!data && ENQUIRY_DIRECT && location.protocol.startsWith('http')) data = await sendDirect(form);
+    if (data && data.ok) return onSent(form);
+    btn.disabled = false;
+    btn.innerHTML = label;
+    const fields = (data && data.fields) || [];
+    note.innerHTML = ENQUIRY_ERRORS[!data ? (location.protocol === 'file:' ? 'file' : ENQUIRY_LIVE ? 'failed' : 'preview')
+      : data.error === 'invalid' ? (fields.includes('email') ? 'email' : 'invalid')
+      : data.error === 'busy' ? 'busy' : 'failed'];
+    note.hidden = false;
+  });
+}
+
+
+// ---- business or home: one form, the right questions for each ----
+(() => {
+  const form = document.getElementById('contactForm'), seg = document.getElementById('ctFor');
+  const set = who => {
+    seg.classList.toggle('is-home', who === 'Home');
+    form.querySelector('input[name="audience"][value="' + who + '"]').checked = true;
+    document.querySelectorAll('[data-for]').forEach(el => {
+      const on = el.dataset.for === who;
+      el.hidden = !on;
+      el.querySelectorAll('input, select, textarea').forEach(f => { f.disabled = !on; });   // hidden fields are not sent
+    });
+    const eir = form.elements.eircode; eir.required = who === 'Home';
+    form.elements.company && (form.elements.company.required = who === 'Business');
+  };
+  form.querySelectorAll('input[name="audience"]').forEach(r => r.addEventListener('change', () => set(r.value)));
+  set(document.documentElement.dataset.ctFor === 'Home' ? 'Home' : 'Business');
+  // where the visitor came from, for the team's email
+  const p = new URLSearchParams(location.search);
+  let from = p.get('from') || '';
+  try { if (!from && document.referrer) from = new URL(document.referrer).pathname; } catch (err) {}
+  document.getElementById('ctSource').value = (from || 'direct').slice(0, 120);
+})();
+
+sendEnquiry(document.getElementById('contactForm'), form => {
+  const home = form.querySelector('input[name="audience"]:checked').value === 'Home';
+  form.innerHTML = '<div class="ct-done"><div class="icon-tile"><svg class="ic"><use href="#i-check"/></svg></div>' +
+    '<h2 tabindex="-1">Thanks, your request is in</h2>' +
+    '<p>We will reply within one business day. ' + (home
+      ? 'Meanwhile, you can <a href="residential.html#estimate">get your home estimate in a minute</a>.'
+      : 'If you would like us to look at the roof, <a href="book-a-visit.html">book a free site survey</a>.') + '</p></div>';
+  form.querySelector('h2').focus();
+});
+</script>
+</body>
+</html>

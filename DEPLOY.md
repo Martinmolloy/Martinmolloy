@@ -14,11 +14,11 @@ Pages, Upload assets). In that mode:
 - Every page works. Aura AI shows its offline message, because the chat function isn't uploaded.
 - The forms still email martin@swarmsolar.co.uk: with no `/api/enquiry` behind them, they send
   straight to FormSubmit from the browser (`ENQUIRY_DIRECT` in `public/index.html`,
-  `public/investors.html` and `public/book-a-visit.html`). This means the address is visible in the page source until launch.
+  `public/investors.html`, `public/book-a-visit.html` and `public/contact.html`). This means the address is visible in the page source until launch.
 - The first enquiry triggers FormSubmit's one-time "Activate Form" email; click it, and every
   enquiry after that arrives.
 
-At launch, after the Git setup below: delete the `ENQUIRY_DIRECT` line in all three files (and
+At launch, after the Git setup below: delete the `ENQUIRY_DIRECT` line in all four files (and
 `HOME_DIRECT` in `public/residential.html`, which sends the home estimate the same way), so the
 address leaves the page source and enquiries go through the private function only.
 

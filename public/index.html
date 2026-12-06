@@ -1005,6 +1005,8 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 /* the big figure */
 .way-big { display: flex; align-items: flex-end; gap: 4px; margin: 24px 0 20px; line-height: .82; }
 .way-eur { align-self: flex-start; font-size: 2.4rem; font-weight: 800; margin-top: .2rem; color: var(--orange); }
+/* the plus mirrors the euro sign on the other card: orange, top-aligned, tucked against the number */
+.way-plus { display: inline-block; vertical-align: top; font-size: .46em; font-weight: 800; letter-spacing: 0; line-height: 1; margin: .1em 0 0 .03em; color: var(--orange); }
 .way-big b { font-size: clamp(4.4rem, 7.6vw, 5.8rem); font-weight: 900; letter-spacing: -0.05em; }
 .way-ppa .way-big b { color: #fff; }
 .way-capex .way-big b { color: var(--ink); }
@@ -1515,8 +1517,8 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <div class="way-top"><span class="way-tag">Biggest lifetime saving</span><span class="way-kind">Capex purchase</span></div>
         <h3>Buy the system</h3>
         <p class="way-sub">You own it from day one, with grants and tax relief bringing the cost down.</p>
-        <div class="way-big"><b>4&ndash;6</b><small>years typical<br>payback</small></div>
-        <div class="way-vis" role="img" aria-label="A typical system pays for itself in 4 to 6 years, then keeps saving for the rest of its 25 years or more">
+        <div class="way-big"><b>4<span class="way-plus">+</span></b><small>years typical<br>payback</small></div>
+        <div class="way-vis" role="img" aria-label="A typical system pays for itself in 4 years or more, then keeps saving for the rest of its 25 years or more">
           <div class="wt"><i><u class="wt-pay"></u><u class="wt-save"></u></i></div>
           <div class="wt-k"><span>Pays for itself</span><span class="on">Then it&rsquo;s all saving, for the rest of its life</span></div>
         </div>
@@ -2257,6 +2259,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <a href="#projects">Projects</a>
         <a href="about.html">About us</a>
         <a href="work-with-us.html">Work with us</a>
+        <a href="contact.html">Contact us</a>
       </div>
       <div class="foot-col">
         <h3>Resources</h3>

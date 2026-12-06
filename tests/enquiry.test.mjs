@@ -151,6 +151,23 @@ test('bills uploaded with a site visit go in a separate email, and bad files are
   assert.equal(calls.length, 0);
 });
 
+test('the contact page form says business or home in the subject', async () => {
+  fakeFormSubmit();
+  const home = await onRequestPost({ request: post({ form: 'contact', audience: 'Home', name: 'Ciara Walsh', email: 'ciara@example.ie', eircode: 'D07 X2Y3', spend: '€250 to €400', message: 'South-facing roof.' }), env: ENV });
+  assert.equal(home.status, 200);
+  assert.deepEqual(await home.json(), { ok: true, form: 'contact' });
+  const sent = JSON.parse(calls[0].init.body);
+  assert.equal(sent._subject, 'New home quote request (contact page) | auraenergy.ie');
+  assert.equal(sent.For, 'Home');
+  assert.equal(sent['Electricity spend'], '€250 to €400');
+  const biz = await onRequestPost({ request: post({ form: 'contact', audience: 'Business', name: 'Tom Daly', email: 'tom@example.ie', company: 'Daly Logistics' }), env: ENV });
+  assert.equal(biz.status, 200);
+  assert.equal(JSON.parse(calls[1].init.body)._subject, 'New business quote request (contact page) | auraenergy.ie');
+  const bad = await onRequestPost({ request: post({ form: 'contact', audience: 'Home', name: '', email: 'not-an-email' }), env: ENV });
+  assert.equal(bad.status, 400);
+  assert.equal(calls.length, 2);
+});
+
 test('the destination address only comes from the ENQUIRY_TO setting', async () => {
   fakeFormSubmit();
   for (const env of [{}, { ENQUIRY_TO: 'not an address' }]) {
@@ -170,7 +187,7 @@ test('missing or wrong details are sent back before anything is emailed', async 
   res = await onRequestPost({ request: post({ ...QUOTE, email: 'aoife at example' }), env: ENV });
   assert.deepEqual(await res.json(), { error: 'invalid', fields: ['email'], form: 'quote' });
 
-  for (const form of ['', 'contact', '__proto__', 'toString']) {
+  for (const form of ['', 'newsletter', '__proto__', 'toString']) {
     res = await onRequestPost({ request: post({ ...QUOTE, form }), env: ENV });
     assert.equal(res.status, 400, form);
   }

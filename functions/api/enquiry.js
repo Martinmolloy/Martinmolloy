@@ -1,4 +1,4 @@
-// POST /api/enquiry: the quote, roof estimate, investor, home estimate and site visit forms (Cloudflare Pages Function).
+// POST /api/enquiry: the quote, roof estimate, investor, home estimate, site visit and contact forms (Cloudflare Pages Function).
 //
 // The forms post here rather than straight to an email service, so the address enquiries go
 // to never appears in the page or in this repository: it comes from the ENQUIRY_TO setting.
@@ -73,6 +73,16 @@ const FORMS = {
       mprn: 'MPRN', message: 'Notes', source: 'Came from',
     },
     files: true,   // up to three bills (PDF or photos), emailed on in a second message
+  },
+  // The contact page: a short quote request for a business or a home, whichever the visitor chose.
+  contact: {
+    subject: (v) => `New ${v.audience === 'Home' ? 'home' : 'business'} quote request (contact page) | auraenergy.ie`,
+    back: '/contact',
+    required: ['name', 'email'],
+    fields: {
+      audience: 'For', name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', eircode: 'Eircode',
+      spend: 'Electricity spend', message: 'Message', source: 'Came from',
+    },
   },
   investor: {
     subject: 'New investor enquiry | auraenergy.ie',

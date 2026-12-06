@@ -12,7 +12,7 @@
 <link rel="canonical" href="https://auraenergy.ie/" />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
 <meta name="theme-color" content="#FE5000" />
-<meta name="description" content="Zero upfront commercial solar for Irish businesses. Our Solar PPA cuts your unit rate by up to 50%, or buy outright with SEAI grants. Free site assessment." />
+<meta name="description" content="Zero upfront commercial solar for Irish businesses. Our Solar PPA cuts your unit rate by up to 50%, or buy outright with SEAI grants. Free quote and site survey." />
 
 <!-- Open Graph -->
 <meta property="og:site_name" content="Aura Energy" />
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://auraenergy.ie/" />
 <meta property="og:title" content="Solar PPA Ireland | Zero Upfront Commercial Solar | Aura Energy" />
-<meta property="og:description" content="Zero upfront Solar PPA and capex solar for Irish businesses. Pay up to 50% less per unit from day one. Free site assessment." />
+<meta property="og:description" content="Zero upfront Solar PPA and capex solar for Irish businesses. Pay up to 50% less per unit from day one. Free quote and site survey." />
 <!-- og:image is an absolute URL; it resolves once the site is live at https://auraenergy.ie/ -->
 <meta property="og:image" content="https://auraenergy.ie/assets/seam-roof.jpg" />
 <meta property="og:image:width" content="1400" />
@@ -31,7 +31,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@auraenergyie" />
 <meta name="twitter:title" content="Solar PPA Ireland | Zero Upfront Commercial Solar | Aura Energy" />
-<meta name="twitter:description" content="Zero upfront Solar PPA and capex solar for Irish businesses. Pay up to 50% less per unit from day one. Free site assessment." />
+<meta name="twitter:description" content="Zero upfront Solar PPA and capex solar for Irish businesses. Pay up to 50% less per unit from day one. Free quote and site survey." />
 <meta name="twitter:image" content="https://auraenergy.ie/assets/seam-roof.jpg" />
 <meta name="twitter:image:alt" content="Solar arrays on the roof of an industrial unit in Co. Dublin, installed by Aura Energy" />
 <style>
@@ -321,15 +321,7 @@ footer :focus-visible { outline-color: #fff; }
 .step h3 { font-size: 1.06rem; margin-bottom: 9px; }
 .step p { font-size: 14px; line-height: 1.6; }
 /* ---- the path, one step at a time ---- */
-.path { background: var(--ink); border-radius: 24px; color: #fff; position: relative; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) 42%; }
-.path-main { position: relative; z-index: 1; padding: 36px 38px 40px; }
-/* a picture for each step fills the card's right side and fades into it on the left */
-.path-media { position: relative; min-height: 300px; }
-.path-media figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .6s var(--ease); }
-.path-media figure.is-on { opacity: 1; }
-.path-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.path-media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgba(17,17,19,.6) 18%, rgba(17,17,19,0) 52%); pointer-events: none; }
-@media (prefers-reduced-motion: reduce) { .path-media figure { transition: none; } }
+.path { background: var(--ink); border-radius: 24px; padding: 36px 38px 40px; color: #fff; position: relative; overflow: hidden; }
 .path::before { content: ""; position: absolute; top: -220px; right: -160px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.22) 0%, rgba(254,80,0,0) 70%); pointer-events: none; }
 .path-rail { display: flex; gap: 4px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 5px; width: max-content; max-width: 100%; position: relative; }
 .path-rail [role="tab"] { border: 0; background: transparent; color: rgba(255,255,255,.72); font: inherit; font-weight: 700; font-size: 14px; padding: 9px 18px 9px 10px; border-radius: 999px; cursor: pointer; display: flex; align-items: center; gap: 9px; transition: background .25s var(--ease), color .25s var(--ease); }
@@ -346,18 +338,8 @@ footer :focus-visible { outline-color: #fff; }
 .path-k { font-size: 12px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #FFA477; margin-bottom: 9px; }
 .path-pane h3 { color: #fff; font-size: 1.3rem; margin-bottom: 10px; }
 .path-pane p { color: rgba(255,255,255,.72); font-size: 15.5px; line-height: 1.65; max-width: 62ch; }
-@media (max-width: 900px) {
-  /* on smaller screens the picture sits on top as a banner and fades into the card below it */
-  .path { grid-template-columns: minmax(0, 1fr); }
-  .path::before { display: none; }
-  .path-media { order: -1; min-height: 0; aspect-ratio: 2 / 1; }
-  .path-media::after { background: linear-gradient(180deg, rgba(17,17,19,0) 40%, var(--ink) 100%); }
-  .path-main { padding-top: 18px; }
-}
-@media (max-width: 560px) { .path-media { aspect-ratio: 16 / 9; } }
 @media (max-width: 760px) {
-  .path { border-radius: 20px; }
-  .path-main { padding: 14px 20px 28px; }
+  .path { padding: 24px 20px 28px; border-radius: 20px; }
   .path-rail { width: 100%; display: grid; grid-template-columns: 1fr 1fr; border-radius: 18px; }
   .path-rail [role="tab"] { border-radius: 13px; padding: 9px 12px; }
   .path-pane.is-on { flex-direction: column; gap: 18px; }
@@ -1209,7 +1191,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
           "name": "How much will we save?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Typically up to 50% on every unit the system supplies, for example 16c against a 32c day rate. We confirm your exact rate after a free site assessment, side by side with what you pay now."
+            "text": "Typically up to 50% on every unit the system supplies, for example 16c against a 32c day rate. We confirm your exact rate after a free site survey, side by side with what you pay now."
           }
         },
         {
@@ -1456,7 +1438,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <a href="#quote" class="btn btn-primary btn-lg">See your PPA rate <svg class="ic"><use href="#i-arrow"/></svg></a>
         <a href="#models" class="btn btn-ghost btn-lg">Compare PPA and capex</a>
       </div>
-      <p class="cta-note">Free site assessment. Response within one business day. No obligation.</p>
+      <p class="cta-note">Free quote within one business day. No obligation.</p>
     </div>
     <div class="hero-cap">
       <span class="hero-cap-t"><svg class="ic"><use href="#i-panel-sun"/></svg> Industrial Unit, Co. Dublin</span>
@@ -1557,7 +1539,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
           <tr><th>What you pay</th><td class="hl">A fixed rate per kWh, below grid</td><td>Nothing per kWh: the power is free</td></tr>
           <tr><th>Maintenance &amp; insurance</th><td class="hl">Included, our responsibility</td><td>Yours (or our maintenance package)</td></tr>
           <tr><th>Performance risk</th><td class="hl">Ours. You only pay for power produced</td><td>Yours</td></tr>
-          <tr><th>Balance sheet impact</th><td class="hl">None, off balance sheet</td><td>A capital asset, depreciated over time</td></tr>
+          <tr><th>Capital tied up</th><td class="hl">None: Aura owns the system</td><td>The system cost, less any grant</td></tr>
           <tr><th>End of term</th><td class="hl">System transfers to you</td><td>Not applicable</td></tr>
           <tr><th>Best for</th><td class="hl">Preserving capital, instant savings</td><td>Maximising lifetime return</td></tr>
         </tbody>
@@ -1577,7 +1559,6 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
       <p class="lead">We handle everything: survey, design, funding, grid paperwork and installation. Most sites go live in 6 to 10 weeks. On a PPA, you don't pay a cent until the system is generating, and from then on you pay less per unit.</p>
     </div>
     <div class="path reveal" id="pathWay">
-      <div class="path-main">
       <div class="path-rail" role="tablist" aria-label="The four steps" id="pathRail">
         <button type="button" role="tab" id="pathTab0" aria-selected="true" aria-controls="pathPane0"><span class="pr-n">1</span>Survey</button>
         <button type="button" role="tab" id="pathTab1" aria-selected="false" tabindex="-1" aria-controls="pathPane1"><span class="pr-n">2</span>Design</button>
@@ -1589,7 +1570,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
           <div class="icon-tile"><svg class="ic"><use href="#i-survey"/></svg></div>
           <div>
             <div class="path-k">Step 1 of 4 · Week 1</div>
-            <h3>Free site &amp; bill assessment</h3>
+            <h3>Free site survey and bill review</h3>
             <p>We assess your roof, your electricity usage and your grid connection, and show you exactly what solar would save you. No cost, no obligation.</p>
           </div>
         </div>
@@ -1617,35 +1598,6 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
             <p>From the moment we energise, every kWh from your roof costs less than the grid. Live monitoring shows your generation and savings in real time.</p>
           </div>
         </div>
-      </div>
-      </div>
-      <!-- One picture per step, shown with its step. They are decoration, so screen readers skip them.
-           Three were made with AI and say so; the second is the site's own 3D roof model. -->
-      <div class="path-media" id="pathMedia" aria-hidden="true">
-          <figure class="is-on">
-            <picture>
-              <source type="image/webp" srcset="assets/how-survey-640.webp 640w, assets/how-survey-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 480px">
-              <img src="assets/how-survey-1000.jpg" width="1000" height="600" loading="lazy" decoding="async" alt="">
-            </picture>
-          </figure>
-          <figure>
-            <picture>
-              <source type="image/webp" srcset="assets/how-design-640.webp 640w, assets/how-design-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 480px">
-              <img src="assets/how-design-1000.jpg" width="1000" height="600" loading="lazy" decoding="async" alt="">
-            </picture>
-          </figure>
-          <figure>
-            <picture>
-              <source type="image/webp" srcset="assets/how-fit-640.webp 640w, assets/how-fit-1000.webp 1000w" sizes="(max-width: 900px) 92vw, 480px">
-              <img src="assets/how-fit-1000.jpg" width="1000" height="600" loading="lazy" decoding="async" alt="">
-            </picture>
-          </figure>
-          <figure>
-            <picture>
-              <source type="image/webp" srcset="assets/how-save-640.webp 640w, assets/how-save-922.webp 922w" sizes="(max-width: 900px) 92vw, 480px">
-              <img src="assets/how-save-922.jpg" width="922" height="553" loading="lazy" decoding="async" alt="">
-            </picture>
-          </figure>
       </div>
     </div>
   </div>
@@ -1753,7 +1705,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <label class="sr-only" for="estEmail">Work email for the full estimate</label>
         <input type="email" name="email" id="estEmail" placeholder="you@company.ie" required autocomplete="email">
         <button class="btn btn-primary" type="submit">Email my estimate</button>
-        <a href="#quote" class="btn btn-ghost">Book a free site survey</a>
+        <a href="book-a-visit.html" class="btn btn-ghost">Book a free site survey</a>
         <p class="form-error" role="alert" hidden></p>
       </form>
       <p class="est-note">Estimate ±15%. Yield modelled at 950 kWh per kWp per year, adjusted for roof type, with 5.5 m² of usable roof per kWp. Savings count self-consumed units only, at your day rate less the Aura PPA rate of €0.16/kWh, held flat for the term. A free site survey replaces every figure here.</p>
@@ -1907,7 +1859,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <div class="icon-tile"><svg class="ic"><use href="#i-survey"/></svg></div>
         <div class="project-cta-txt">
           <h3>Your premises next</h3>
-          <p>Book a free site assessment and see what your roof could be earning.</p>
+          <p>Get a free quote and see what your roof could be earning.</p>
         </div>
         <a href="#quote" class="btn btn-primary">Get your free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
@@ -2025,7 +1977,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
           <a class="cov-link" href="#calculator">Model your roof <svg class="ic"><use href="#i-arrow"/></svg></a>
           <p class="cov-small">Indicative regional averages. The dark map is the Republic's 26 counties; for Northern Ireland, talk to us.</p>
         </div>
-        <a href="#quote" class="btn btn-primary btn-lg cov-cta reveal">Book your free site assessment <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a href="book-a-visit.html" class="btn btn-primary btn-lg cov-cta reveal">Book a free site survey <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="cov-map reveal" id="covMap">
         <svg viewBox="0 0 520 680.9" role="img" aria-label="Map of Ireland. The 26 counties we serve are shown dark, with a marker on each county." focusable="false">
@@ -2052,7 +2004,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
       </details>
       <details class="faq reveal">
         <summary>How much will we save? <span class="fx"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">Typically up to 50% on every unit the system supplies, for example 16c against a 32c day rate. We confirm your exact rate after a free site assessment, side by side with what you pay now.</div>
+        <div class="faq-body">Typically up to 50% on every unit the system supplies, for example 16c against a 32c day rate. We confirm your exact rate after a free site survey, side by side with what you pay now.</div>
       </details>
       <details class="faq reveal">
         <summary>Who looks after the system, and what if it underperforms? <span class="fx"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
@@ -2085,7 +2037,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
     <div class="quote-aside reveal">
       <div class="kicker">Get your quote</div>
       <h2 style="margin-bottom:16px">Let's look at your site</h2>
-      <p class="lead">Tell us about your site and energy use. We'll come back within one business day with a free assessment: your indicative PPA rate and a capex price, side by side.</p>
+      <p class="lead">Tell us about your site and energy use. We'll come back within one business day with your free quote: your indicative PPA rate and a capex price, side by side.</p>
       <div class="contact-card">
         <a class="contact-row" href="mailto:info@auraenergy.ie">
           <div class="icon-tile"><svg class="ic"><use href="#i-mail"/></svg></div>
@@ -2284,7 +2236,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
     <div class="foot-cta">
       <div>
         <h2>Ready to pay less for power?</h2>
-        <p>Get a free site assessment and see your PPA rate and a capex price side by side, within one business day. Most sites go from survey to switch-on in 6 to 10 weeks, so the sooner we look, the sooner you save.</p>
+        <p>Get a free quote and see your PPA rate and a capex price side by side, within one business day. Most sites go from survey to switch-on in 6 to 10 weeks, so the sooner we look, the sooner you save.</p>
       </div>
       <div class="foot-cta-btns">
         <a href="#quote" class="btn btn-primary btn-lg">Get your free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
@@ -2309,7 +2261,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
         <a href="#why">Why solar</a>
         <a href="#faq">FAQ</a>
         <a href="#quote">Get a quote</a>
-        <a href="book-a-visit.html">Book a site visit</a>
+        <a href="book-a-visit.html">Book a site survey</a>
         <a href="assets/aura-energy-brochure.pdf" download="Aura-Energy-Solar-as-a-Service-Brochure.pdf">Brochure (PDF)</a>
         <a href="investors.html">Investors</a>
       </div>
@@ -2424,13 +2376,12 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   const tabs = [...rail.querySelectorAll('[role="tab"]')];
   const panes = tabs.map(t => document.getElementById(t.getAttribute('aria-controls')));
   const body = document.getElementById('pathBody');
-  const shots = [...document.querySelectorAll('#pathMedia figure')];   // one picture per step
   let cur = 0, timer = null, manual = false, busy = false;
   const show = i => {
     cur = (i + tabs.length) % tabs.length;
     tabs.forEach((t, k) => { const on = k === cur;
       t.setAttribute('aria-selected', on); if (on) t.removeAttribute('tabindex'); else t.tabIndex = -1;
-      panes[k].classList.toggle('is-on', on); if (shots[k]) shots[k].classList.toggle('is-on', on); });
+      panes[k].classList.toggle('is-on', on); });
   };
   const stop = () => { manual = true; if (timer) { clearInterval(timer); timer = null; } };
   tabs.forEach((t, k) => t.addEventListener('click', () => { stop(); show(k); }));
@@ -2972,7 +2923,7 @@ sendEnquiry(document.getElementById('quoteForm'), form => {
   form.innerHTML =
     '<div class="form-success"><svg class="ic"><use href="#i-check"/></svg><div>' +
     '<h3 tabindex="-1">Request received</h3>' +
-    '<p>Thanks, your details are with the team. We will come back within one business day with your free assessment, including your indicative PPA rate and a capex price side by side.</p>' +
+    '<p>Thanks, your details are with the team. We will come back within one business day with your free quote, including your indicative PPA rate and a capex price side by side.</p>' +
     '<p style="margin-top:10px">Need us sooner? <a href="tel:+353833945937">Give us a call</a>.</p>' +
     '</div></div>';
   form.querySelector('h3').focus();

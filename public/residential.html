@@ -706,7 +706,7 @@ footer :focus-visible { outline-color: #fff; }
 .wa-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17,17,19,.22); }
 .wa-btn:focus-visible, .hero-wa:focus-visible, .wa-fab:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
 .wa-qr { display: flex; align-items: center; gap: 12px; padding-left: 20px; border-left: 1px solid var(--line); font-size: 12px; font-weight: 700; color: var(--muted); line-height: 1.35; }
-.wa-qr svg { width: 72px; height: 72px; display: block; flex: none; }
+.wa-qr svg { width: 84px; height: 84px; padding: 6px; background: #fff; border-radius: 8px; display: block; flex: none; }   /* white margin so phone cameras read it first time */
 .wa-fab { position: fixed; right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 130; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: none; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,0,0,.22); opacity: 0; transform: scale(.6) translateY(10px); pointer-events: none; transition: opacity .25s, transform .3s var(--ease); }
 .wa-fab .wa-ic { width: 30px; height: 30px; fill: #fff; }
 .wa-fab { visibility: hidden; transition: opacity .25s, transform .3s var(--ease), visibility 0s .3s; }

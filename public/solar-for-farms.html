@@ -393,14 +393,14 @@ footer :focus-visible { outline-color: #fff; }
   .tl .tl-fill, .tl .tl-node, .tl .tl-body { transition: none !important; }
 }
 /* ---------------- farm hero: the farm photo behind the heading, darkened and softened, with the numbers below */
-.fh { position: relative; isolation: isolate; overflow: hidden; background: #0E0E10; color: #fff; min-height: min(88svh, 740px); display: flex; align-items: center; padding: 150px 0 96px; }
+.fh { position: relative; isolation: isolate; overflow: hidden; background: #0E0E10; color: #fff; min-height: min(92svh, 820px); display: flex; flex-direction: column; }
 .fh-bg { position: absolute; inset: 0; z-index: -1; }
 .fh-bg picture, .fh-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .fh-bg img { object-fit: cover; object-position: 60% 50%; filter: saturate(.72) contrast(.96) brightness(.92); }
 .fh-scrim { position: absolute; inset: 0; background:
   linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.78) 34%, rgba(10,10,12,.52) 62%, rgba(10,10,12,.40) 100%),
   linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 26%, rgba(10,10,12,0) 64%, rgba(10,10,12,.55) 100%); }
-.fh-in { width: 100%; }
+.fh-in { width: 100%; flex: 1; display: flex; align-items: center; padding-top: 150px; padding-bottom: 72px; }
 .fh-copy { max-width: 620px; }
 .fh .kicker { color: #FFA477; }
 .fh h1 { color: #fff; font-size: clamp(2.2rem, 4.8vw, 3.6rem); margin-bottom: 20px; text-wrap: balance; text-shadow: 0 2px 28px rgba(0,0,0,.3); }
@@ -412,26 +412,32 @@ footer :focus-visible { outline-color: #fff; }
 .fh .ticks { border-top-color: rgba(255,255,255,.18); }
 .fh .ticks li { color: #fff; }
 .fh .ticks .ic { background: rgba(254,80,0,.22); color: #FFA477; }
-.fh-numbers { background: #fff; border-bottom: 1px solid var(--line); }
-.fh-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; }
-.fh-stats > div { padding: 34px 24px 38px; border-left: 1px solid var(--line); }
-.fh-stats > div:first-child { border-left: 0; padding-left: 0; }
-.fh-stats dt { font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 900; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
-.fh-stats dt span { color: var(--orange); }
-.fh-stats dd { margin: 10px 0 0; font-size: 14px; color: var(--muted); line-height: 1.5; max-width: 22ch; }
+/* the farm in numbers: a glass strip along the bottom of the photo, as on the main page */
+.fh-strip { position: relative; background: rgba(12,12,14,.62); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid rgba(255,255,255,.14); }
+.fh-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 0; }
+.fh-stat { display: flex; align-items: center; gap: 14px; padding: 22px 22px; border-left: 1px solid rgba(255,255,255,.12); }
+.fh-stat:first-child { border-left: 0; padding-left: 0; }
+.fh-stat .hs-ic { width: 44px; height: 44px; border-radius: 13px; flex: none; background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 14px rgba(254,80,0,.28), inset 0 1px 0 rgba(255,255,255,.28); }
+.fh-stat .hs-ic .ic { width: 20px; height: 20px; }
+.fh-stat b { display: block; font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; color: #fff; line-height: 1.2; }
+.fh-stat span.lbl { display: block; font-size: 13px; color: rgba(255,255,255,.72); font-weight: 500; margin-top: 1px; line-height: 1.4; }
 @media (max-width: 1024px) {
   .fh-stats { grid-template-columns: 1fr 1fr; }
-  .fh-stats > div:nth-child(3) { border-left: 0; padding-left: 0; }
-  .fh-stats > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .fh-stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .fh-stat:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.12); }
 }
 @media (max-width: 760px) {
-  .fh { min-height: 0; padding: 116px 0 64px; }
+  .fh { min-height: 0; }
+  .fh-in { padding-top: 116px; padding-bottom: 48px; }
   .fh-bg img { object-position: 70% 50%; }
   .fh-scrim { background: linear-gradient(180deg, rgba(10,10,12,.70) 0%, rgba(10,10,12,.78) 55%, rgba(10,10,12,.88) 100%); }
 }
 @media (max-width: 560px) {
-  .fh-stats > div { padding: 24px 14px 26px; }
-  .fh-stats dd { font-size: 13px; }
+  .fh-stat { padding: 16px 12px; gap: 11px; }
+  .fh-stat:nth-child(even) { padding-right: 0; }
+  .fh-stat .hs-ic { width: 38px; height: 38px; border-radius: 11px; }
+  .fh-stat b { font-size: 1.12rem; }
+  .fh-stat span.lbl { font-size: 12.5px; }
   .fh .pick-path .btn { flex: 1 1 100%; }
 }
 @media (max-width: 1024px) {
@@ -573,18 +579,18 @@ footer::before { display: none; }
         </ul>
       </div>
   </div>
-</section>
-
-<section class="fh-numbers" aria-label="Farm solar in numbers">
-  <div class="container">
-    <dl class="fh-stats">
-      <div><dt>60<span>%</span></dt><dd>TAMS grant on approved costs</dd></div>
-      <div><dt>€54<span>k</span></dt><dd>The most a farm can get in TAMS solar grant</dd></div>
-      <div><dt>950</dt><dd>kWh a year from each kWp of panels</dd></div>
-      <div><dt>100<span>%</span></dt><dd>Tax write-off in year one (ACA)</dd></div>
-    </dl>
+  <div class="fh-strip">
+    <div class="container">
+      <ul class="fh-stats" aria-label="Farm solar in numbers">
+        <li class="fh-stat"><span class="hs-ic" aria-hidden="true"><svg class="ic"><use href="#i-euro-down"/></svg></span><span><b>60%</b><span class="lbl">TAMS grant on approved costs</span></span></li>
+        <li class="fh-stat"><span class="hs-ic" aria-hidden="true"><svg class="ic"><use href="#i-file"/></svg></span><span><b>€54,000</b><span class="lbl">The most TAMS solar grant per farm</span></span></li>
+        <li class="fh-stat"><span class="hs-ic" aria-hidden="true"><svg class="ic"><use href="#i-panel-sun"/></svg></span><span><b>950 kWh</b><span class="lbl">A year from each kWp of panels</span></span></li>
+        <li class="fh-stat"><span class="hs-ic" aria-hidden="true"><svg class="ic"><use href="#i-calendar"/></svg></span><span><b>100%</b><span class="lbl">Tax write-off in year one (ACA)</span></span></li>
+      </ul>
+    </div>
   </div>
 </section>
+
 
 <section class="section tint" id="where">
   <div class="container">
@@ -836,6 +842,101 @@ footer::before { display: none; }
   </div>
 </section>
 
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "@id": "https://auraenergy.ie/solar-for-farms#service",
+   "name": "Solar panels for farms",
+   "serviceType": "Farm solar PV design and installation",
+   "url": "https://auraenergy.ie/solar-for-farms",
+   "description": "Rooftop solar for Irish farms, sized to the farm, with the TAMS 3 or SEAI grant handled, bought outright or on a Solar PPA.",
+   "provider": {
+    "@type": "Organization",
+    "name": "Aura Energy",
+    "legalName": "Aura Energy Limited",
+    "url": "https://auraenergy.ie/"
+   },
+   "areaServed": {
+    "@type": "Country",
+    "name": "Ireland"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://auraenergy.ie/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solar for farms",
+     "item": "https://auraenergy.ie/solar-for-farms"
+    }
+   ]
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is my shed roof strong enough?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We check the roof structure at the survey before anything else. Many steel-framed sheds take panels without changes; where a roof needs work first, we tell you before you commit to anything."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What about old fibre cement roofs?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Older fibre cement sheeting can contain asbestos, so we check what the roof is made of before any work and never drill or cut it without the right assessment. Sometimes the best answer is a different roof, or re-roofing first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I use TAMS and the SEAI grant together?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Not on the same system. Only one grant can go on any one system, so we work out which route pays more for your farm and apply for that one."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Will the work get in the way of the farm?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "We plan the install around your routine, keep machinery and livestock clear of the work area, and agree access and timings with you before we start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What happens to power I don't use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Power you don't use on the farm goes to the grid, and your electricity supplier pays you for it. Because using it yourself saves you more, we size the system to your own use first."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Do I need planning permission?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Many rooftop systems on farm buildings don't, within set limits, but it depends on the building and the site. We check this for you at the survey."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 </main>
 
 <footer>

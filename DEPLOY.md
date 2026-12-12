@@ -108,13 +108,11 @@ privacy.html.
 
 Before pointing auraenergy.ie at the site:
 
-1. The company particulars are on the site: Aura Energy Limited, registered in Ireland,
-   registered office 136 Capel Street, Dublin, Ireland (every page's footer, and the privacy
-   and terms pages). When the CRO issues the company number, add " · Company number NNNNNN"
-   after "Registered in Ireland" in every footer (a comment marks each spot). Irish company
-   law requires the name, legal form, place of registration, number and registered office on
-   the website. Never use another business's number (for example a sole trader or
-   business-name registration) for the limited company.
+1. Done: the company particulars are on every page's footer and in the privacy and terms
+   pages: Aura Energy Limited, registered in Ireland, company number 832793, registered
+   office 136 Capel Street, Dublin, Ireland. Irish company law requires the name, legal form,
+   place of registration, number and registered office on the website. If any of them change,
+   search the site for "Company number" and update every page.
 2. Delete the `noindex` robots line near the top of the four legal pages (each has a TODO
    comment marking it) so they can be indexed.
 3. Set the `ENQUIRY_TO` secret, then activate FormSubmit (section 6).

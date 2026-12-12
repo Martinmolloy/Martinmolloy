@@ -547,7 +547,7 @@ footer :focus-visible { outline-color: #fff; }
   <div class="container lp-grid">
     <div class="lp-copy">
       <div class="lp-chips">
-        <span class="lp-chip"><b>SEAI grant</b>Up to €1,800</span>
+        <span class="lp-chip"><b id="lpGrantT">SEAI grants</b><span id="lpGrantV">Up to €2,400</span></span>
         <span class="lp-chip loc" id="lpLoc" hidden><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span></span></span>
       </div>
       <h1><span id="lpH1">Get your free home solar quote.</span> <span class="accent">See your numbers in 30 seconds.</span></h1>
@@ -631,12 +631,12 @@ footer :focus-visible { outline-color: #fff; }
 
       <details class="faq">
         <summary>How much is the SEAI grant, and do I qualify?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">Up to €1,800 for solar panels, if your home was built and lived in before 2025. The grant must be approved before any work starts, and your home needs a BER once the panels are fitted. We'll walk you through it.</div>
+        <div class="faq-body">Up to €1,800 for solar panels, plus €600 for a battery of 5 kWh or more, so up to €2,400 for both. Your home needs to have been built and lived in before 2025. The grant must be approved before any work starts, and your home needs a BER once the panels are fitted. We'll walk you through it.</div>
       </details>
 
       <details class="faq">
         <summary>Is a battery worth it?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
-        <div class="faq-body">A battery stores the spare power your panels make during the day, so you can use it in the evening when you need it most. It can also charge on cheaper night rates. A new €600 SEAI battery grant may also apply, and we'll confirm it at your survey.</div>
+        <div class="faq-body">A battery stores the spare power your panels make during the day, so you can use it in the evening when you need it most. It can also charge on cheaper night rates. SEAI also gives a €600 grant towards a battery of 5 kWh or more.</div>
       </details>
 
       <details class="faq">
@@ -718,6 +718,7 @@ footer :focus-visible { outline-color: #fff; }
   const findCounty = s => { s = String(s || '').toLowerCase(); return COUNTIES.find(c => new RegExp('(^|[^a-z])' + c.toLowerCase() + '([^a-z]|$)').test(s)) || ''; };
   const COUNTY = findCounty(u.get('county')) || (/county|co\.?\s/i.test(u.get('utm_campaign') || '') ? findCounty(u.get('utm_campaign')) : '');
   if (PRODUCT === 'both') $('lpH1').textContent = 'Get your free solar and battery quote.';
+  if (PRODUCT === 'solar') { $('lpGrantT').textContent = 'SEAI grant'; $('lpGrantV').textContent = 'Up to €1,800'; }   // panels only: no battery grant
   if (COUNTY) { const c = $('lpLoc'); c.lastElementChild.textContent = 'Now serving County ' + COUNTY; c.hidden = false; }
   const source = () => {
     const tag = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id'].map(k => u.get(k)).filter(Boolean).join(' / ');
@@ -733,7 +734,8 @@ footer :focus-visible { outline-color: #fff; }
     yield: 840, shade: 0.88,            // the roof isn't asked about here, so: direction unknown, some shade
     selfUse: 0.36, battery: 0.25,       // share of the power used as it is made; a battery adds to it
     bill: { b1: 120, b2: 200, b3: 320, b4: 480 },
-    grant: { first: 700, next: 200, max: 1800 },    // SEAI home solar grant (checked November 2026)
+    // SEAI home solar grant: up to €1,800 for panels, and since 6 October 2026 a further €600 for a battery of 5 kWh or more (checked December 2026)
+    grant: { first: 700, next: 200, max: 1800, battery: 600 },
   };
   const PHONE_TEL = 'tel:+353833945937';
   const WA_LINK = 'https://wa.me/353833945937?text=' + encodeURIComponent("Hi Aura, I've just done the quote quiz. Here's a photo of my electricity bill:");
@@ -838,9 +840,12 @@ footer :focus-visible { outline-color: #fff; }
       '<div class="qz-tile"><b>Your system</b><strong>' + r.panels + ' panels</strong><span>' + r.kwp.toLocaleString('en-IE') + ' kWp' + (A.product === 'both' ? ', with a battery' : '') + '</span></div>' +
       '<div class="qz-tile"><b>Power a year</b><strong>' + r.gen.toLocaleString('en-IE') + ' kWh</strong><span>Made on your roof</span></div>' +
       '<div class="qz-tile hl"><b>Saving a year</b><strong>' + eur(r.lo) + ' to ' + eur(r.hi) + '</strong><span>At today’s electricity prices</span></div>' +
-      '<div class="qz-tile hl"><b>SEAI grant</b><strong>Up to ' + eur(r.grant) + '</strong><span>If your home qualifies</span></div></div>';
-    const note = A.product === 'both' && A.home !== 'apartment'
-      ? '<p class="qz-note"><strong>Adding a battery?</strong> A new SEAI battery grant of €600 may also apply. We’ll confirm it at your survey.</p>' : '';
+      (A.product === 'both'
+        ? '<div class="qz-tile hl"><b>SEAI grants</b><strong>Up to ' + eur(r.grant + MODEL.grant.battery) + '</strong><span>' + eur(r.grant) + ' for panels, ' + eur(MODEL.grant.battery) + ' for the battery</span></div>'
+        : '<div class="qz-tile hl"><b>SEAI grant</b><strong>Up to ' + eur(r.grant) + '</strong><span>If your home qualifies</span></div>') + '</div>';
+    const note = A.home === 'apartment' ? ''
+      : A.product === 'both' ? '<p class="qz-note"><strong>Battery grant.</strong> The €600 is for a battery of 5 kWh or more, if your home qualifies. We’ll confirm it at your survey.</p>'
+      : A.product === 'unsure' ? '<p class="qz-note"><strong>Thinking about a battery?</strong> SEAI gives a further €600 towards a battery of 5 kWh or more.</p>' : '';
     stage.style.minHeight = '0';
     stage.innerHTML = '<div class="qz-step qz-res' + (reduce ? '' : ' qz-in') + '">' +
       '<h2 class="qz-q" id="qzQ" tabindex="-1">' + head + '</h2><p class="qz-res-p">' + text + '</p>' + tiles + note +
@@ -893,7 +898,7 @@ footer :focus-visible { outline-color: #fff; }
       grade: gr, county: COUNTY, source: source().slice(0, 280),
       estimate: A.home === 'apartment' ? 'Apartment: check the building first'
         : r.panels + ' panels (' + r.kwp + ' kWp)' + (A.product === 'both' ? ' with a battery' : '') + ', about ' + r.gen.toLocaleString('en-IE') + ' kWh a year, saves about ' +
-          eur(r.lo) + ' to ' + eur(r.hi) + ' a year, SEAI grant up to ' + eur(r.grant) + ' (roof direction and shade not asked)',
+          eur(r.lo) + ' to ' + eur(r.hi) + ' a year, SEAI grant up to ' + eur(r.grant) + (A.product === 'both' ? ' plus ' + eur(MODEL.grant.battery) + ' battery grant' : '') + ' (roof direction and shade not asked)',
     };
     Object.entries(vals).forEach(([k, v]) => { f[k].value = v; });
     f.eircode.value = f.eircode.value.trim().toUpperCase();

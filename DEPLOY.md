@@ -133,10 +133,17 @@ Before pointing auraenergy.ie at the site:
 menu, a short tap-through quiz, an instant estimate, and the lead emailed on as the "quiz" form.
 It is kept out of search results on purpose.
 
-- **Address.** It works at `https://auraenergy.ie/quiz` straight away. To use
-  `https://quiz.auraenergy.ie/` as well: Pages project, Custom domains, add `quiz.auraenergy.ie`.
-  `functions/_middleware.js` then shows the quiz page at that subdomain's front door, and
-  `public/_routes.json` keeps that function off every other address.
+- **Address, today.** `https://quiz.auraenergy.ie/` is live now, served by its own small Worker,
+  `aura-quiz` (source: `workers/quiz-subdomain/worker.js`). It takes `quiz.html` and the few files
+  it needs from this public repository at one pinned commit (the Worker's `REV` setting) and keeps
+  a copy in the `aura-quiz-files` KV namespace. **To publish a newer quiz page there, redeploy the
+  Worker with `REV` set to the new commit.** Uploading a zip does not change the subdomain.
+  Leads go straight to FormSubmit from the browser, as on the uploaded site.
+- **Address, after the move to Pages.** Once the whole site is a Pages project (below), remove
+  the `aura-quiz` Worker's custom domain and add `quiz.auraenergy.ie` to the Pages project's Custom
+  domains instead. `functions/_middleware.js` then shows the quiz page at that subdomain's front
+  door, `public/_routes.json` keeps that function off every other address, and leads go through
+  the private `/api/enquiry`. The page also answers at `https://auraenergy.ie/quiz`.
 - **Links for adverts.** Add to the address:
   `?product=solar` or `?product=solar-battery` sets the heading and skips that question;
   `&county=Dublin` shows "Now serving County Dublin" (only a real county name is ever shown);

@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="UTF-8" />
+<meta name="robots" content="noindex, follow" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get Your Free Home Solar Quote | Aura Home Energy</title>
+<meta name="description" content="Answer a few quick questions and see the solar system that suits your home, what it could save and your SEAI grant. Free, with no obligation." />
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="canonical" href="https://auraenergy.ie/quiz" />
+<meta name="theme-color" content="#FE5000" />
+<meta property="og:site_name" content="Aura Home Energy" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://auraenergy.ie/quiz" />
+<meta property="og:title" content="Get Your Free Home Solar Quote" />
+<meta property="og:description" content="Answer a few quick questions and see the solar system that suits your home, what it could save and your SEAI grant. Free, with no obligation." />
+<meta property="og:image" content="https://auraenergy.ie/assets/seam-roof.jpg" />
+<style>
+/* A cut-down copy of the main page's design system (public/index.html) */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+:root {
+  --orange: #FE5000; --orange-deep: #E54800; --orange-soft: #FFEDE3; --orange-mist: #F6F6F7;
+  --orange-line: #FFD2BC; --orange-text: #B83A0A; --ink: #111113; --muted: #5C5D60;
+  --line: #E9E9E7; --radius: 20px; --radius-sm: 14px;
+  --shadow: 0 6px 30px rgba(15,15,16,0.06); --shadow-lg: 0 20px 60px rgba(15,15,16,0.10);
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+body { font-family: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif; background: #fff; color: var(--ink); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+button { font: inherit; cursor: pointer; }
+img, svg { display: block; }
+a { text-decoration: none; color: inherit; }
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 96px 0; }
+h1, h2, h3 { line-height: 1.12; font-weight: 800; letter-spacing: -0.02em; }
+h1 { font-size: clamp(2.3rem, 5vw, 3.6rem); font-weight: 900; }
+h2 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); }
+h3 { font-size: 1.2rem; }
+p { color: var(--muted); }
+.lead { font-size: 1.15rem; max-width: 640px; }
+.kicker { display: inline-flex; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 18px; }
+.section-head { max-width: 720px; margin-bottom: 52px; }
+.section-head h2 { margin-bottom: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 15px 30px; border-radius: 999px; font-size: 15.5px; font-weight: 700; border: none; transition: all .22s var(--ease); white-space: nowrap; cursor: pointer; }
+.btn svg { width: 17px; height: 17px; }
+.btn-primary { background: var(--orange); color: #0E0E0F; box-shadow: 0 6px 20px rgba(254,80,0,.30); }
+.btn-primary:hover { background: var(--orange-deep); transform: translateY(-2px); }
+.btn-ghost { background: transparent; color: var(--ink); border: 2px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); }
+.ic { width: 26px; height: 26px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icon-tile {
+  width: 54px; height: 54px; border-radius: 16px; flex: none;
+  background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 18px rgba(254,80,0,.26), inset 0 1px 0 rgba(255,255,255,.28);
+}
+
+
+
+
+/* ---------------- header and footer: the main site's (public/index.html) */
+[id] { scroll-margin-top: 92px; }
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 100;
+  background: rgba(255,255,255,.92); backdrop-filter: blur(14px);
+  border-bottom: 1px solid transparent; transition: border-color .3s, box-shadow .3s;
+}
+.nav.scrolled { border-bottom-color: var(--line); box-shadow: 0 4px 24px rgba(15,15,16,.05); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 0; }
+.logo { display: flex; align-items: center; color: var(--ink); }
+.logo-mark { display: block; width: 135px; height: 21px; flex: none; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a:not(.btn) { font-size: 14.5px; font-weight: 600; color: var(--ink); opacity: .82; transition: .2s; }
+.nav-links a { white-space: nowrap; }
+.nav-links a:not(.btn):hover, .nav-links a[aria-current="page"] { opacity: 1; color: var(--orange-text); }
+.nav-phone { display: inline-flex; align-items: center; gap: 7px; font-weight: 700 !important; }
+.nav-phone svg { width: 15px; height: 15px; color: var(--orange); }
+.nav .btn { padding: 11px 22px; font-size: 14px; }
+.nav-small { display: none; align-items: center; gap: 8px; }
+.nav-call { display: flex; width: 42px; height: 42px; border-radius: 12px; background: var(--orange-soft); color: var(--orange-text); align-items: center; justify-content: center; }
+.nav-call svg { width: 19px; height: 19px; }
+.nav-burger { display: flex; background: none; border: none; width: 42px; height: 42px; border-radius: 10px; align-items: center; justify-content: center; cursor: pointer; }
+.nav-burger svg { width: 26px; height: 26px; stroke: var(--ink); stroke-width: 2; fill: none; stroke-linecap: round; }
+.mobile-menu {
+  display: none; position: fixed; top: 76px; left: 0; right: 0; z-index: 99;
+  background: #fff; border-bottom: 1px solid var(--line); padding: 18px 24px 28px; box-shadow: var(--shadow-lg);
+}
+.mobile-menu.open { display: block; }
+.mobile-menu a { display: block; padding: 13px 4px; font-weight: 600; border-bottom: 1px solid var(--line); }
+.mobile-menu a[aria-current="page"] { color: var(--orange-text); }
+.mobile-menu .btn { display: flex; justify-content: center; margin-top: 18px; width: 100%; padding: 15px 24px; border-bottom: none; }
+
+/* ---------------- footer (the main site's) */
+footer { background: var(--ink); color: #fff; padding: 84px 0 36px; position: relative; overflow: hidden; }
+footer::before {
+  content: ""; position: absolute; top: -280px; right: -220px; width: 600px; height: 600px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(254,80,0,.20) 0%, rgba(254,80,0,0) 68%); pointer-events: none;
+}
+footer :focus-visible { outline-color: #fff; }
+.foot-cta {
+  display: flex; justify-content: space-between; align-items: center; gap: 36px; flex-wrap: wrap;
+  padding-bottom: 56px; margin-bottom: 56px; border-bottom: 1px solid rgba(255,255,255,.12); position: relative;
+}
+.foot-cta h2 { color: #fff; margin-bottom: 10px; }
+.foot-cta p { color: rgba(255,255,255,.65); font-size: 15.5px; max-width: 460px; }
+.foot-cta-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+.btn-outline-light { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+.btn-outline-light:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.foot-grid { display: grid; grid-template-columns: 1fr 1fr 1.3fr 1fr; gap: 48px; margin-bottom: 64px; position: relative; }
+.foot-col h3 { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); margin-bottom: 20px; }
+.foot-col a { display: flex; align-items: center; gap: 8px; color: rgba(255,255,255,.78); font-size: 14.5px; padding: 7px 0; font-weight: 500; transition: color .2s, transform .2s; }
+.foot-col a:hover { color: #FFA477; transform: translateX(3px); }
+.foot-contact a { gap: 12px; }
+.foot-contact a:hover { transform: none; color: #fff; }
+.foot-contact .f-ic { width: 38px; height: 38px; border-radius: 11px; flex: none; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); transition: background .2s, border-color .2s; display: flex; align-items: center; justify-content: center; }
+.foot-contact .f-ic svg { width: 16px; height: 16px; color: #fff; }
+.foot-contact a:hover .f-ic { background: var(--orange); border-color: var(--orange); }
+.social-row { display: flex; align-items: center; gap: 12px; }
+.social-row + .social-row { margin-top: 10px; }
+.social { display: inline-flex; width: 42px; height: 42px; border-radius: 12px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); align-items: center; justify-content: center; transition: all .2s var(--ease); }
+.social:hover { background: var(--orange); border-color: var(--orange); transform: translateY(-2px); }
+.social svg { width: 18px; height: 18px; fill: #fff; stroke: none; }
+.social .social-x { width: 16px; height: 16px; }
+.foot-follow a.social { padding: 0; justify-content: center; flex: none; }
+.foot-follow a.social-lbl { padding: 0; font-size: 14.5px; font-weight: 500; color: rgba(255,255,255,.78); }
+.foot-follow a.social-lbl:hover { color: #FFA477; transform: none; }
+
+/* the big brand mark, as on the main site */
+.foot-mark { display: block; width: min(100%, 500px); color: #fff; margin-bottom: 44px; position: relative; border-radius: 6px; }
+.foot-mark svg { display: block; width: 100%; height: auto; }
+.foot-mark .fm-s > *, .foot-mark .fm-l > * { transition: transform 1s cubic-bezier(.2,.75,.15,1); }
+.foot-mark .fm-s > * { transition-delay: calc(var(--i) * 110ms); }
+.foot-mark .fm-l > * { transition-delay: calc(330ms + var(--i) * 90ms); }
+.foot-mark.armed:not(.in) .fm-s > * { transform: translate(-47px, 106px); }
+.foot-mark.armed:not(.in) .fm-l > * { transform: translateY(106px); }
+
+.foot-bottom { border-top: 1px solid rgba(255,255,255,.12); padding-top: 28px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px 16px; flex-wrap: wrap; font-size: 13px; color: rgba(255,255,255,.55); }
+.foot-fine { display: grid; gap: 7px; }
+.foot-legal { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot-legal a { color: rgba(255,255,255,.78); font-weight: 600; transition: color .2s; }
+.foot-legal a:hover { color: #fff; }
+.foot-reg { font-size: 12px; color: rgba(255,255,255,.45); }
+.foot-badges { display: flex; gap: 10px; flex-wrap: wrap; }
+.foot-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-size: 12px; font-weight: 600; color: rgba(255,255,255,.6);
+  border: 1px solid rgba(255,255,255,.14); border-radius: 999px; padding: 6px 14px;
+}
+.foot-badge svg { width: 14px; height: 14px; color: #FFA477; }
+.btn-lg { padding: 18px 36px; font-size: 16.5px; }
+.pick-path { display: flex; gap: 14px; flex-wrap: wrap; }
+
+@media (max-width: 1179px) {
+  .nav-links { display: none; }
+  .nav-small { display: flex; }
+}
+@media (min-width: 1180px) { .mobile-menu.open { display: none; } }
+@media (max-width: 1024px) {
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .foot-grid { grid-template-columns: 1fr; gap: 32px; }
+  .foot-cta .btn { width: 100%; }
+  .pick-path .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .foot-mark .fm-s > *, .foot-mark .fm-l > * { transition: none; transform: none !important; }
+}
+/* text for screen readers only */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+
+/* ---------------- new pages: shared parts */
+.p-hero {
+  position: relative; overflow: hidden; padding: 132px 0 64px;
+  background: radial-gradient(560px 560px at 94% -6%, rgba(254,80,0,.10), rgba(254,80,0,0) 70%),
+              radial-gradient(560px 440px at -6% 80%, rgba(254,80,0,.06), rgba(254,80,0,0) 70%), #fff;
+}
+.p-hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; gap: 64px; align-items: center; }
+.p-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.4rem); margin-bottom: 20px; text-wrap: balance; }
+.p-hero h1 span { display: block; color: var(--orange); }
+.p-hero .lead { margin-bottom: 32px; }
+.p-media { position: relative; }
+.p-media img { width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 24px; box-shadow: var(--shadow-lg); }
+.p-media-tag {
+  position: absolute; left: -22px; bottom: -22px; display: flex; align-items: center; gap: 12px;
+  background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 20px 12px 14px; box-shadow: 0 18px 44px rgba(15,15,16,.14);
+}
+.p-media-tag .icon-tile { width: 40px; height: 40px; border-radius: 12px; }
+.p-media-tag .icon-tile svg { width: 20px; height: 20px; }
+.p-media-tag b { display: block; font-size: 14.5px; color: var(--ink); line-height: 1.25; }
+.p-media-tag small { display: block; font-size: 12.5px; color: var(--muted); }
+.ticks { display: flex; flex-wrap: wrap; gap: 10px 22px; list-style: none; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line); }
+.ticks li { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.ticks .ic { width: 22px; height: 22px; flex: none; padding: 4px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); stroke-width: 3; }
+.tint { background: var(--orange-mist); border-block: 1px solid var(--line); }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.cards.three { grid-template-columns: repeat(3, 1fr); }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; transition: transform .25s var(--ease), box-shadow .25s var(--ease), border-color .25s; }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+.card .icon-tile { margin-bottom: 20px; }
+.card h3 { font-size: 1.12rem; margin-bottom: 9px; }
+.card p { font-size: 14.5px; }
+.card ul { list-style: none; display: grid; gap: 8px; margin-top: 14px; }
+.card li { display: flex; gap: 9px; font-size: 13.5px; color: var(--ink); line-height: 1.5; }
+.card li svg { width: 17px; height: 17px; color: var(--orange); flex: none; margin-top: 2px; }
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; counter-reset: st; }
+.step { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 30px 26px; }
+.step-n { display: inline-flex; width: 34px; height: 34px; border-radius: 50%; align-items: center; justify-content: center; background: var(--ink); color: #fff; font-weight: 800; font-size: 14px; margin-bottom: 18px; }
+.step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+.step p { font-size: 14.5px; }
+.step a { color: var(--orange-text); font-weight: 700; }
+.cta-band { background: var(--ink); color: #fff; border-radius: 26px; padding: 48px 52px; display: flex; align-items: center; justify-content: space-between; gap: 28px 40px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.cta-band::after { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.28), rgba(254,80,0,0) 70%); pointer-events: none; }
+.cta-band > * { position: relative; z-index: 1; }
+.cta-band h2 { color: #fff; font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 8px; }
+.cta-band p { color: rgba(255,255,255,.72); max-width: 520px; }
+.cta-band .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.cta-band :focus-visible { outline-color: #fff; }
+.mock-note { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.mock-note p { margin-top: 88px; margin-bottom: -60px; font-size: 12.5px; color: var(--orange-text); font-weight: 700; }
+@media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, 1fr); } .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 1024px) {
+  .p-hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .p-media { max-width: 640px; order: -1; margin-bottom: 18px; }
+  .p-media-tag { left: 16px; bottom: -22px; }
+  .cards.three { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .p-hero { padding: 100px 0 40px; }
+  .cards, .steps { grid-template-columns: 1fr; }
+  .cta-band { padding: 36px 26px; }
+  .cta-band .btns .btn { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.faq-wrap { max-width: 820px; margin: 0 auto; }
+.faq { border: 1px solid var(--line); border-radius: var(--radius-sm); margin-bottom: 14px; background: #fff; overflow: hidden; transition: border-color .25s, box-shadow .25s; }
+.faq[open], .faq:hover { border-color: var(--orange-line); }
+.faq[open] { box-shadow: var(--shadow); }
+.faq summary {
+  list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 18px;
+  padding: 22px 26px; font-weight: 700; font-size: 15.5px; cursor: pointer;
+}
+.faq summary::-webkit-details-marker { display: none; }
+/* the keyboard focus ring sits inside the question row: outside it, the card would clip it to a line across the answer */
+.faq summary:focus-visible { outline-offset: -3px; border-radius: var(--radius-sm); }
+.faq summary .fx {
+  flex: none; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--orange-soft); color: var(--orange);
+  display: flex; align-items: center; justify-content: center; transition: transform .3s var(--ease);
+}
+.faq summary .fx svg { width: 15px; height: 15px; stroke-width: 2.4; }
+.faq[open] summary .fx { transform: rotate(45deg); background: var(--orange); color: #fff; }
+.faq .faq-body { padding: 0 26px 24px; font-size: 14.5px; color: var(--muted); max-width: 700px; }
+.faq .faq-body a { color: var(--orange-text); font-weight: 700; }
+/* ---------------- the adverts' landing page: a quiz, and nothing to click away to */
+.skip-link { position: fixed; top: 10px; left: 10px; z-index: 300; background: var(--ink); color: #fff; font-size: 14px; font-weight: 700; padding: 12px 22px; border-radius: 999px; box-shadow: var(--shadow-lg); transform: translateY(calc(-100% - 20px)); }
+.skip-link:focus { transform: none; }
+.wa { width: 20px; height: 20px; fill: #25D366; flex: none; }
+
+/* a header with the logo and one way to call, no menu */
+.lp-nav { position: absolute; inset: 0 0 auto 0; z-index: 20; padding: 18px 0; }
+.lp-nav .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.lp-nav .logo { color: #fff; display: flex; padding-block: 8px; margin-block: -8px; }
+.lp-nav .logo-mark { display: block; width: 135px; height: 21px; }
+.lp-call { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.28); color: #fff; font-size: 14.5px; font-weight: 700; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); transition: background .2s, border-color .2s; }
+.lp-call:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); }
+.lp-call .ic { width: 17px; height: 17px; color: #FFA477; }
+.lp-nav :focus-visible, .lp-hero .lp-copy :focus-visible { outline-color: #fff; }
+
+/* the first screen: the offer on the left, the quiz on the right */
+.lp-hero { position: relative; isolation: isolate; overflow: hidden; background: #0E0E10; color: #fff; padding: 118px 0 84px; }
+.lp-bg { position: absolute; inset: 0; z-index: -1; }
+.lp-bg picture, .lp-bg img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lp-bg img { object-fit: cover; object-position: 40% 18%; }
+.lp-scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,12,.92) 0%, rgba(10,10,12,.82) 40%, rgba(10,10,12,.62) 100%), linear-gradient(180deg, rgba(10,10,12,.3) 0%, rgba(10,10,12,0) 30%, rgba(10,10,12,.5) 100%); }
+.lp-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 540px); gap: 56px; align-items: center; }
+.lp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.lp-chip { display: inline-flex; align-items: center; gap: 9px; min-height: 36px; padding: 4px 14px 4px 5px; border-radius: 999px; background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.24); font-size: 14px; font-weight: 700; color: #fff; }
+.lp-chip b { display: inline-flex; align-items: center; gap: 7px; padding: 5px 11px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.lp-chip b::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #1E8E3E; }
+.lp-chip.loc { padding-left: 12px; }
+.lp-chip.loc .ic { width: 15px; height: 15px; color: #FFA477; }
+.lp-chip[hidden] { display: none; }
+.lp-hero h1 { color: #fff; font-size: clamp(2.05rem, 4.6vw, 3.5rem); line-height: 1.06; letter-spacing: -0.03em; margin-bottom: 18px; text-wrap: balance; }
+.lp-hero h1 .accent { display: block; color: var(--orange); }
+.lp-hero .lead { color: rgba(255,255,255,.86); max-width: 520px; font-size: 1.1rem; }
+.lp-ticks { list-style: none; display: grid; gap: 10px; margin-top: 26px; }
+.lp-ticks li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; color: #fff; }
+.lp-ticks .ic { width: 22px; height: 22px; flex: none; padding: 4px; border-radius: 50%; background: rgba(254,80,0,.24); color: #FFA477; stroke-width: 3; }
+
+/* the quiz card */
+.qz { background: #fff; color: var(--ink); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.35); padding: 22px 26px 26px; scroll-margin-top: 16px; }
+.qz-top { display: flex; align-items: center; justify-content: space-between; min-height: 36px; }
+.qz-back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; font-size: 14.5px; font-weight: 700; color: var(--ink); padding: 8px 12px 8px 2px; border-radius: 999px; }
+.qz-back .ic { width: 17px; height: 17px; transform: rotate(180deg); }
+.qz-back:hover { color: var(--orange-text); }
+.qz-back[hidden] { display: none; }
+.qz-count { margin-left: auto; font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.qz-bar { height: 6px; margin-top: 8px; background: var(--orange-mist); border-radius: 999px; overflow: hidden; }
+.qz-bar span { display: block; height: 100%; width: 8%; background: linear-gradient(90deg, #FF7A42, var(--orange)); border-radius: inherit; transition: width .45s var(--ease); }
+.qz-stage { min-height: 268px; }
+.qz-step { padding-top: 22px; }
+.qz-step.qz-in { animation: qzIn .38s var(--ease); }
+@keyframes qzIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.qz-q { font-size: clamp(1.3rem, 2.2vw, 1.55rem); font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 4px; }
+.qz-q:focus { outline: none; }
+.qz-hint { color: var(--muted); font-size: 14.5px; }
+.qz-opts { display: grid; gap: 10px; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
+.qz-opts.rows { grid-template-columns: minmax(0, 1fr); }
+.qz-opt { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 4px; padding: 18px 10px 14px; background: #fff; border: 1.5px solid var(--line); border-radius: 16px; color: var(--ink); transition: border-color .2s, box-shadow .2s, transform .2s var(--ease); }
+.qz-opt:hover { border-color: var(--ink); }
+.qz-opt:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.qz-opt[aria-pressed="true"] { border-color: var(--orange); background: #FFF7F2; box-shadow: 0 0 0 3px rgba(254,80,0,.2); }
+.qz-opt.t { flex-direction: row; align-items: center; text-align: left; gap: 12px; padding: 14px 44px 14px 16px; min-height: 60px; }
+.qz-opt.t .qz-txt { display: grid; gap: 1px; }
+.qz-ic svg { display: block; width: 50px; height: 50px; fill: none; stroke: #2B2B30; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.qz-l { font-weight: 800; font-size: 15px; line-height: 1.3; }
+.qz-s { font-size: 13px; color: var(--muted); line-height: 1.4; }
+.qz-tick { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; border-radius: 50%; background: var(--orange); display: grid; place-items: center; opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s var(--ease); }
+.qz-opt.t .qz-tick { top: 50%; right: 14px; margin-top: -11px; }
+.qz-tick svg { width: 13px; height: 13px; fill: none; stroke: #0E0E0F; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.qz-opt[aria-pressed="true"] .qz-tick { opacity: 1; transform: none; }
+
+/* your details */
+.qz-form { padding-top: 16px; }
+.qz-form[hidden] { display: none; }
+.qz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+.qz-fields label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.qz-fields input { width: 100%; font-size: 16px; font-weight: 500; color: var(--ink); padding: 13px 15px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.qz-fields input::placeholder { color: #9A9B9E; }
+.qz-fields input:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(254,80,0,.14); }
+.qz-fields input[aria-invalid="true"] { border-color: #B3261E; }
+.qz-form .btn { width: 100%; margin-top: 16px; padding: 17px 30px; font-size: 16px; }
+.qz-legal { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; text-wrap: balance; }
+.qz-legal .ic { display: inline-block; width: 13px; height: 13px; vertical-align: -2px; margin-right: 5px; }
+.qz-legal a { color: var(--orange-text); font-weight: 700; }
+.form-error { margin: 12px 0 0; padding: 11px 14px; border-radius: 12px; background: #FFF1EC; border: 1px solid var(--orange-line); color: var(--ink); font-size: 14px; }
+.form-error[hidden] { display: none; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.qz-noscript { padding: 22px 0 6px; font-size: 15.5px; color: var(--ink); }
+.qz-noscript a { color: var(--orange-text); font-weight: 700; }
+
+/* your estimate */
+.qz-res-p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+.qz-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 18px; background: rgba(255,255,255,.12); border-radius: 18px; overflow: hidden; border: 1px solid var(--ink); }
+.qz-tile { background: var(--ink); color: #fff; padding: 16px 16px 14px; }
+.qz-tile b { display: block; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #FFA477; margin-bottom: 7px; }
+.qz-tile strong { display: block; font-size: 1.3rem; font-weight: 900; letter-spacing: -0.02em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.qz-tile span { display: block; margin-top: 4px; font-size: 12.5px; color: rgba(255,255,255,.7); line-height: 1.35; }
+.qz-tile.hl strong { color: var(--orange); }
+.qz-note { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--orange-soft); color: var(--ink); font-size: 14px; }
+.qz-status { display: flex; gap: 11px; align-items: flex-start; margin-top: 14px; padding: 14px 16px; border-radius: 14px; background: var(--orange-mist); font-size: 14.5px; font-weight: 600; color: var(--ink); }
+.qz-status .dot { flex: none; width: 10px; height: 10px; margin-top: 6px; border-radius: 50%; background: var(--orange); }
+.qz-status.ok .dot { background: #1E8E3E; }
+.qz-status.bad { color: #B3261E; }
+.qz-status.bad .dot { background: #B3261E; }
+.qz-status a { color: inherit; text-decoration: underline; }
+.qz-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.qz-acts .btn { padding: 13px 14px; font-size: 14.5px; }
+.btn-ink { background: var(--ink); color: #fff; }
+.btn-ink:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(17,17,19,.22); }
+.qz-fine { margin-top: 12px; font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* the rest of the page: short, and it all points back to the quiz */
+.lp-sec { padding: 84px 0; }
+.lp-sec.tint { background: var(--orange-mist); border-block: 1px solid var(--line); }
+.lp-head { max-width: 640px; margin: 0 auto 44px; text-align: center; }
+.lp-head h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 12px; }
+.lp-steps { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.lp-steps li { position: relative; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 24px 24px; }
+.lp-st-ic { width: 48px; height: 48px; border-radius: 15px; background: linear-gradient(135deg, #FF7A42 0%, var(--orange) 58%, #E54800 100%); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 20px rgba(254,80,0,.24); margin-bottom: 16px; }
+.lp-st-ic .ic { width: 22px; height: 22px; }
+.lp-steps em { display: block; font-style: normal; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--orange-text); margin-bottom: 5px; }
+.lp-steps h3 { font-size: 1.12rem; margin-bottom: 7px; }
+.lp-steps p { font-size: 14.5px; }
+.lp-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.lp-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 22px; }
+.lp-card .icon-tile { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 16px; }
+.lp-card .icon-tile .ic { width: 22px; height: 22px; }
+.lp-card h3 { font-size: 1.05rem; margin-bottom: 6px; }
+.lp-card p { font-size: 14px; }
+.lp-faq .faq-wrap { max-width: 760px; }
+.lp-cta { background: var(--ink); color: #fff; border-radius: 26px; padding: 44px 48px; display: flex; align-items: center; justify-content: space-between; gap: 24px 40px; flex-wrap: wrap; position: relative; overflow: hidden; }
+.lp-cta::after { content: ""; position: absolute; right: -120px; top: -160px; width: 420px; height: 420px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.28), rgba(254,80,0,0) 70%); pointer-events: none; }
+.lp-cta > * { position: relative; z-index: 1; }
+.lp-cta h2 { color: #fff; font-size: clamp(1.5rem, 2.8vw, 2rem); margin-bottom: 6px; }
+.lp-cta p { color: rgba(255,255,255,.72); }
+.lp-cta .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.lp-cta .btn-wa { background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,.3); }
+.lp-cta .btn-wa:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+.lp-cta :focus-visible { outline-color: #fff; }
+
+/* a small footer: who we are and the legal links */
+.lp-foot { background: var(--ink); color: rgba(255,255,255,.62); padding: 34px 0 40px; font-size: 13px; }
+.lp-foot .container { display: grid; gap: 14px; }
+.lp-foot-top { display: flex; align-items: center; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; }
+.lp-foot .logo { color: #fff; display: flex; padding-block: 8px; margin-block: -8px; }
+.lp-foot .logo-mark { display: block; width: 118px; height: 18px; }
+.lp-foot nav { display: flex; gap: 6px 20px; flex-wrap: wrap; }
+.lp-foot nav a, .lp-foot .ck-link { color: rgba(255,255,255,.8); font-weight: 600; padding-block: 4px; }
+.lp-foot nav a:hover, .lp-foot .ck-link:hover { color: #fff; }
+.lp-foot .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.8); font-weight: 600; padding-block: 4px; }
+.lp-foot .ck-link:focus-visible, .lp-foot a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+.lp-foot p { font-size: 12.5px; line-height: 1.6; color: rgba(255,255,255,.66); }
+
+/* phones: a bar that brings people back to the quiz once it is out of sight */
+.lp-bar { display: none; }
+@media (max-width: 1024px) {
+  .lp-hero { padding: 92px 0 56px; }
+  .lp-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .lp-hero .lead { max-width: none; }
+  .lp-ticks { display: none; }
+  .qz { max-width: 620px; width: 100%; margin: 0 auto; }
+  .lp-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .lp-nav { padding: 14px 0; }
+  .lp-nav .logo-mark { width: 112px; height: 18px; }
+  .lp-call span { display: none; }
+  .lp-call { width: 42px; padding: 0; justify-content: center; }
+  .lp-hero { padding: 80px 0 40px; }
+  .lp-chips { margin-bottom: 14px; }
+  .lp-hero h1 { font-size: clamp(1.85rem, 8.4vw, 2.3rem); }
+  .lp-hero .lead { display: none; }   /* on a phone the quiz itself is the next thing they see */
+  .lp-hero h1 { margin-bottom: 20px; }
+  .lp-scrim { background: linear-gradient(180deg, rgba(10,10,12,.78) 0%, rgba(10,10,12,.86) 40%, rgba(10,10,12,.94) 100%); }
+  .qz { padding: 16px 16px 20px; border-radius: 20px; }
+  .qz-stage { min-height: 0; }
+  .qz-step { padding-top: 16px; }
+  .qz-opts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+  .qz-opts.rows { grid-template-columns: minmax(0, 1fr); }
+  /* the home types become short rows: picture on the left, name beside it */
+  .qz-opt:not(.t) { flex-direction: row; text-align: left; gap: 8px; padding: 9px 30px 9px 8px; min-height: 60px; }
+  .qz-opt:not(.t) .qz-tick { top: 50%; right: 8px; margin-top: -10px; width: 20px; height: 20px; }
+  .qz-ic svg { width: 40px; height: 40px; }
+  .qz-l { font-size: 14.5px; }
+  .qz-fields { grid-template-columns: minmax(0, 1fr); }
+  .qz-acts { grid-template-columns: minmax(0, 1fr); }
+  .lp-sec { padding: 60px 0; }
+  .lp-head { margin-bottom: 30px; }
+  .lp-steps { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .lp-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .lp-cta { padding: 32px 24px; }
+  .lp-cta .btns, .lp-cta .btns .btn { width: 100%; }
+  .lp-foot { padding-bottom: 104px; }
+  .lp-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 120; display: flex; gap: 10px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform .3s var(--ease), visibility 0s .3s; }
+  .lp-bar.on { transform: none; visibility: visible; transition-delay: 0s; }
+  .lp-bar .btn { flex: 1; padding: 15px 18px; }
+  .lp-bar .lp-bar-wa { flex: none; width: 52px; padding: 0; background: #E9FAF0; border-radius: 50%; }
+  .lp-bar .lp-bar-wa .wa { width: 26px; height: 26px; }
+  html { scroll-padding-bottom: 96px; }
+}
+@media (max-width: 360px) { .qz-l { font-size: 13.5px; } .qz-ic svg { width: 34px; height: 34px; } }
+/* on a phone the cookie choice is a slim bar here, so it doesn't sit on top of the quiz */
+@media (max-width: 720px) {
+  #ckBar { left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: auto; padding: 14px 14px 12px; border-radius: 16px; }
+  #ckBar #ckMain .ck-t { display: none; }
+  #ckBar #ckMain p { font-size: 13px; line-height: 1.45; margin-bottom: 10px; }
+  #ckBar #ckMain .ck-btns { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+  #ckBar #ckMain .ck-btns button { min-height: 44px; padding: 0 10px; font-size: 14.5px; }
+  #ckBar #ckMain #ckSet { grid-column: 1 / -1; order: 3; justify-self: center; min-height: 30px; margin-bottom: -4px; background: transparent; box-shadow: none; padding: 0 10px; font-size: 13px; text-decoration: underline; text-underline-offset: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .qz-step.qz-in { animation: none; } .qz-bar span, .lp-bar { transition: none; } }
+</style>
+<body>
+<a class="skip-link" href="#quiz">Skip to the quote quiz</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="aura-logo" viewBox="-4 -1 662 103">
+      <path fill="#FE5000" d="M0 100 L44.44 0 L61.11 0 L16.67 100 Z M38.89 100 L83.33 0 L100 0 L55.56 100 Z M77.78 100 L122.22 0 L138.89 0 L94.45 100 Z"/>
+      <g transform="translate(186.89 0)" fill="currentColor">
+        <path fill-rule="evenodd" d="M0 100 L44.44 0 L62.44 0 L106.89 100 L83.89 100 L74.56 79 L32.33 79 L23 100 Z M39.44 63 L53.44 31.5 L67.44 63 Z M130.89 0 L150.89 0 L150.89 59 A22 22 0 0 0 194.89 59 L194.89 0 L214.89 0 L214.89 59 A42 42 0 0 1 130.89 59 Z M363.89 100 L408.33 0 L426.33 0 L470.78 100 L447.78 100 L438.45 79 L396.22 79 L386.89 100 Z M403.33 63 L417.33 31.5 L431.33 63 Z"/>
+        <path d="M250.89 0 L270.89 0 L270.89 100 L250.89 100 Z M281.33 50 L304.33 50 L326.56 100 L303.56 100 Z"/>
+        <path fill-rule="evenodd" d="M260.89 0 L306.89 0 A29 29 0 0 1 306.89 58 L260.89 58 Z M270.89 18 L306.89 18 A11 11 0 0 1 306.89 40 L270.89 40 Z"/>
+      </g>
+    </symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13.5 5.5L20 12l-6.5 6.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.8l4.6 4.6L19.5 6.6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 7.9-7 9.8-4.1-1.9-7-5.3-7-9.8V5.8z"/><path d="M8.9 12.1l2.2 2.2 4-4.4"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24"><path d="M11 17l2 2a1 1 0 103-3"/><path d="M14 14l2.5 2.5a1 1 0 103-3l-3.88-3.88a3 3 0 00-4.24 0l-.88.88a1 1 0 11-3-3l2.81-2.81a5.79 5.79 0 017.06-.87l.47.28a2 2 0 001.42.25L21 4"/><path d="M21 3l1 11h-2M3 3L2 14l6.5 6.5a1 1 0 103-3M3 4h8"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4M6.8 12.2l2.6-3.2 2.2 2 3.4-4.2 2.2 2.6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4.5 4.5 0 00-5.9 5.9L3 18l3 3 5.8-5.8a4.5 4.5 0 005.9-5.9L14.5 12 12 9.5z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 24 24"><path d="M9 20H5.5A1.5 1.5 0 014 18.5V5.5A1.5 1.5 0 015.5 4h9A1.5 1.5 0 0116 5.5V9"/><path d="M7.5 8h5M7.5 11.5h3"/><circle cx="15.5" cy="15.5" r="4"/><path d="M18.5 18.5L21 21"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5.5 4h4l1.5 4.5-2.2 1.7a12.5 12.5 0 005 5l1.7-2.2L20 14.5v4a2 2 0 01-2.2 2A16.5 16.5 0 013.5 6.2 2 2 0 015.5 4z" fill="currentColor" opacity=".12" stroke="none"/><path d="M5.5 4h4l1.5 4.5-2.2 1.7a12.5 12.5 0 005 5l1.7-2.2L20 14.5v4a2 2 0 01-2.2 2A16.5 16.5 0 013.5 6.2 2 2 0 015.5 4z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z" fill="currentColor" opacity=".12" stroke="none"/><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4.98 3.5a2.49 2.49 0 11-.02 4.98 2.49 2.49 0 01.02-4.98zM3 9h4v12H3zM9.5 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.9 2.6 4.9 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21h-4z"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <path d="M8.5 21L12 7l3.5 14M9.5 16.8h5M6.5 7h11M9 3.5h6M10.3 7L9 3.5M13.7 7L15 3.5"/>
+    </symbol>
+    <symbol id="i-euro-down" viewBox="0 0 24 24">
+      <circle cx="10.3" cy="10.3" r="7.1" fill="currentColor" opacity=".12" stroke="none"/>
+      <path d="M14.4 6.6a5.4 5.4 0 10-.3 7.6"/>
+      <path d="M5.2 9.2h6.3M5.2 11.8h5.3"/>
+      <path d="M14.6 14.6L19 19M19.2 15.2v4h-4"/>
+    </symbol>
+    <symbol id="i-install" viewBox="0 0 24 24">
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94z" fill="currentColor" opacity=".12" stroke="none"/>
+      <path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-panel-sun" viewBox="0 0 24 24">
+      <path d="M5 13.5h14l1.7 6.5H3.3z" fill="currentColor" opacity=".14" stroke="none"/>
+      <path d="M5 13.5h14l1.7 6.5H3.3z"/>
+      <path d="M9.7 13.5L9 20M14.3 13.5l.7 6.5M4.2 16.7h15.6"/>
+      <circle cx="12" cy="7.2" r="2.5"/>
+      <path d="M12 2.6v1.3M16.2 4.4l-.9.9M7.8 4.4l.9.9"/>
+    </symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.6"/><path d="M12 3.2v2M12 18.8v2M3.2 12h2M18.8 12h2M5.8 5.8L7.2 7.2M16.8 16.8l1.4 1.4M18.2 5.8l-1.4 1.4M7.2 16.8l-1.4 1.4"/></symbol>
+    <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M6.5 16.5a5.5 5.5 0 0111 0M3 16.5h18M6 20h12M12 4.5V8M5.2 8.7l1.8 1.8M18.8 8.7L17 10.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 017 0v2.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h2.5M13.5 14H16M8 17.2h2.5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.2s6 6.6 6 11a6 6 0 01-12 0c0-4.4 6-11 6-11z"/></symbol>
+    <symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><path d="M12 10.2c0-3.6.8-6.7 3.4-6.7 2.4 0 2.6 3.6-3.4 6.7zM13.8 12c3.6 0 6.7.8 6.7 3.4 0 2.4-3.6 2.6-6.7-3.4zM12 13.8c0 3.6-.8 6.7-3.4 6.7-2.4 0-2.6-3.6 3.4-6.7zM10.2 12c-3.6 0-6.7-.8-6.7-3.4 0-2.4 3.6-2.6 6.7 3.4z"/></symbol>
+    <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2.5v19M4 7l16 10M4 17L20 7M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 01-1 1h-11a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M13.5 3v5h5M9 13h6M9 16.5h6"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  </defs>
+</svg>
+
+<header class="lp-nav">
+  <div class="container">
+    <a href="#top" class="logo" aria-label="Aura Home Energy, back to top"><svg class="logo-mark" viewBox="0 0 662 103" aria-hidden="true"><use href="#aura-logo"/></svg></a>
+    <a href="tel:+353833945937" class="lp-call" aria-label="Call Aura Home Energy"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>Call us</span></a>
+  </div>
+</header>
+<main id="top">
+
+<section class="lp-hero">
+  <div class="lp-bg" aria-hidden="true">
+    <picture>
+      <source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="100vw">
+      <img src="assets/home/homes-owners-1800.jpg" width="1800" height="1000" fetchpriority="high" decoding="async" alt="">
+    </picture>
+    <div class="lp-scrim"></div>
+  </div>
+  <div class="container lp-grid">
+    <div class="lp-copy">
+      <div class="lp-chips">
+        <span class="lp-chip"><b>SEAI grant</b>Up to €1,800</span>
+        <span class="lp-chip loc" id="lpLoc" hidden><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span></span></span>
+      </div>
+      <h1><span id="lpH1">Get your free home solar quote.</span> <span class="accent">See your numbers in 30 seconds.</span></h1>
+      <p class="lead">A few quick taps. You'll see the system that suits your home, what it could save and your grant, then we call to book a free survey.</p>
+      <ul class="lp-ticks">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free, with no obligation</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>SEAI registered partner installers</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A fixed written price after your free survey</li>
+      </ul>
+    </div>
+
+    <div class="qz" id="quiz">
+      <div class="qz-top">
+        <button type="button" class="qz-back" id="qzBack" hidden><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Back</button>
+        <span class="qz-count" id="qzCount" aria-live="polite">Step 1 of 5</span>
+      </div>
+      <div class="qz-bar" aria-hidden="true"><span id="qzBar"></span></div>
+      <div class="qz-stage" id="qzStage">
+        <noscript><p class="qz-noscript">The quiz needs JavaScript switched on. <a href="tel:+353833945937">Call us</a>, <a href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20a%20solar%20quote%20for%20my%20home.%0A%0AEircode%3A%0AElectricity%20bill%20every%20two%20months%3A%20%E2%82%AC">message us on WhatsApp</a> or email <a href="mailto:info@auraenergy.ie">info@auraenergy.ie</a> and we'll work out your quote with you.</p></noscript>
+      </div>
+      <!-- Sent by functions/api/enquiry.js as the "quiz" form, which emails the team (see DEPLOY.md, ENQUIRY_TO). -->
+      <form class="qz-form" id="quizForm" action="/api/enquiry" method="POST" novalidate hidden>
+        <input type="hidden" name="form" value="quiz">
+        <input type="hidden" name="product"><input type="hidden" name="home"><input type="hidden" name="owner"><input type="hidden" name="bill">
+        <input type="hidden" name="estimate"><input type="hidden" name="grade"><input type="hidden" name="county"><input type="hidden" name="source">
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+        <div class="qz-fields">
+          <label>Name <input type="text" name="name" id="qfName" autocomplete="name" required></label>
+          <label>Phone <input type="tel" name="phone" id="qfPhone" autocomplete="tel" inputmode="tel" required></label>
+          <label>Email <input type="email" name="email" id="qfEmail" autocomplete="email" inputmode="email" autocapitalize="off" required></label>
+          <label>Eircode <input type="text" name="eircode" id="qfEir" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. D15 X2Y3" required></label>
+        </div>
+        <p class="form-error" id="qfErr" role="alert" hidden></p>
+        <button type="submit" class="btn btn-primary">See my estimate <svg class="ic"><use href="#i-arrow"/></svg></button>
+        <p class="qz-legal"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>We only use your details to send your estimate and arrange your free survey. <a href="privacy.html">Privacy notice</a></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" id="next">
+  <div class="container">
+    <div class="lp-head">
+      <div class="kicker">What happens next</div>
+      <h2>From this page to panels on your roof</h2>
+    </div>
+    <ol class="lp-steps">
+      <li><span class="lp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><em>Today</em><h3>See your estimate</h3><p>Answer a few questions and your numbers appear straight away: the system, the saving and the grant.</p></li>
+      <li><span class="lp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><em>Within one working day</em><h3>We call to book a free survey</h3><p>We check your roof, your fuse board and how you use power, at a time that suits you.</p></li>
+      <li><span class="lp-st-ic"><svg class="ic" aria-hidden="true"><use href="#i-install"/></svg></span><em>After the survey</em><h3>A fixed price, then we fit it</h3><p>You get a fixed written price and we handle the SEAI grant paperwork. Fitting usually takes about a day.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lp-sec tint" id="why">
+  <div class="container">
+    <div class="lp-head">
+      <div class="kicker">Why go solar</div>
+      <h2>What solar does for your home</h2>
+    </div>
+    <div class="lp-cards">
+      <article class="lp-card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-euro-down"/></svg></div><h3>Smaller bills</h3><p>Every unit your roof makes is one you don't buy. A battery or diverter lets you use more of it yourself.</p></article>
+      <article class="lp-card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>A price that doesn't rise</h3><p>The power from your roof costs the same in year ten as it does on day one, whatever happens to energy prices.</p></article>
+      <article class="lp-card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>A better BER</h3><p>Solar lifts your home's Building Energy Rating, which buyers look at and green mortgages are based on.</p></article>
+      <article class="lp-card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg></div><h3>Paid for what you export</h3><p>Spare power flows to the grid, and your electricity supplier pays you for it under the Clean Export Guarantee.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec lp-faq" id="faq">
+  <div class="container">
+    <div class="lp-head">
+      <div class="kicker">Common questions</div>
+      <h2>Quick answers before you go solar</h2>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq">
+        <summary>How much does solar cost for my home?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">It depends on your roof, how many panels suit it and whether you add a battery. Your estimate here gives you a guide in about 30 seconds, and the free survey gives you a fixed written price.</div>
+      </details>
+
+      <details class="faq">
+        <summary>How much is the SEAI grant, and do I qualify?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Up to €1,800 for solar panels, if your home was built and lived in before 2025. The grant must be approved before any work starts, and your home needs a BER once the panels are fitted. We'll walk you through it.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Is a battery worth it?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">A battery stores the spare power your panels make during the day, so you can use it in the evening when you need it most. It can also charge on cheaper night rates. A new €600 SEAI battery grant may also apply, and we'll confirm it at your survey.</div>
+      </details>
+
+      <details class="faq">
+        <summary>Does solar work in Irish weather?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Yes. Panels run on daylight, not heat, so they keep working on cloudy days. They make most of their power from April to September and less in winter, and your estimate allows for that.</div>
+      </details>
+
+      <details class="faq">
+        <summary>How long does fitting take?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Fitting usually takes about a day. After that there's very little to do: rain keeps the panels clean, and they're built to last 25 years or more.</div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="lp-sec" style="padding-top:0">
+  <div class="container">
+    <div class="lp-cta">
+      <div><h2>See what your roof could do</h2><p>It takes about 30 seconds, and it's free.</p></div>
+      <div class="btns">
+        <a class="btn btn-primary btn-lg" href="#quiz" data-to-quiz>Get my free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-wa btn-lg" href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20a%20solar%20quote%20for%20my%20home.%0A%0AEircode%3A%0AElectricity%20bill%20every%20two%20months%3A%20%E2%82%AC" target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp us</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="lp-foot">
+  <div class="container">
+    <div class="lp-foot-top">
+      <a href="#top" class="logo" aria-label="Aura Home Energy, back to top"><svg class="logo-mark" viewBox="0 0 662 103" aria-hidden="true"><use href="#aura-logo"/></svg></a>
+      <nav aria-label="Legal">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of use</a>
+        <button type="button" class="ck-link" data-cookie-settings>Cookie settings</button>
+      </nav>
+    </div>
+    <!-- Company number: once the CRO issues it, add " · Company number NNNNNN" after "Registered in Ireland" on this line, on every page. Never use another business's number. -->
+    <p>© <span class="yr">2026</span> Aura Home Energy is part of Aura Energy Limited · Registered in Ireland · Registered office: 136 Capel Street, Dublin, Ireland</p>
+  </div>
+</footer>
+<div class="lp-bar" id="lpBar">
+  <a class="btn btn-primary" href="#quiz" data-to-quiz>Get my free quote <svg class="ic"><use href="#i-arrow"/></svg></a>
+  <a class="btn lp-bar-wa" href="https://wa.me/353833945937?text=Hi%20Aura%2C%20I%27d%20like%20a%20solar%20quote%20for%20my%20home.%0A%0AEircode%3A%0AElectricity%20bill%20every%20two%20months%3A%20%E2%82%AC" target="_blank" rel="noopener" aria-label="Message Aura on WhatsApp"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg></a>
+</div>
+<script>
+// ---- the adverts' quiz: a few taps, your details, then the numbers ----
+// Sends to /api/enquiry as the "quiz" form (functions/api/enquiry.js). Until the site deploys with its
+// functions, it falls back to FormSubmit straight from the browser, like the rest of the site.
+(() => {
+  const qz = document.getElementById('quiz');
+  if (!qz) return;
+  const $ = id => document.getElementById(id);
+
+  // The Meta (Facebook) Pixel. Paste the Pixel ID between the quotes to switch it on, for example '123456789012345'.
+  // It only ever loads after the visitor accepts cookies. When you add an ID, also add the Meta Pixel to the
+  // "Cookies and tracking" part of privacy.html.
+  const META_PIXEL_ID = '';
+  window.auraLoadPixel = () => {
+    if (!META_PIXEL_ID || window.fbq) return;
+    !function(f,b,e,v,n,t,s){n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', META_PIXEL_ID); fbq('track', 'PageView');
+  };
+  const track = (name, data) => { if (window.fbq) fbq('track', name, data || {}); };
+  if (META_PIXEL_ID) addEventListener('DOMContentLoaded', () => { const d = $('ckAnD'); if (d) d.textContent = 'Leadfeeder shows us which companies visit, and the Meta Pixel shows us which adverts work.'; });
+
+  // ---- what the advert's link tells us ----
+  const u = new URLSearchParams(location.search);
+  const raw = (u.get('product') || u.get('ps_product') || '').toLowerCase();
+  const solar = /solar|panel|pv/.test(raw), batt = /batter/.test(raw);
+  const PRODUCT = solar && batt ? 'both' : solar ? 'solar' : '';          // '' means we ask
+  const PRODUCTS = { solar: 'Solar panels', both: 'Solar panels and a battery', unsure: 'Not sure yet' };
+  const COUNTIES = ['Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny', 'Laois', 'Leitrim', 'Limerick',
+    'Longford', 'Louth', 'Mayo', 'Meath', 'Monaghan', 'Offaly', 'Roscommon', 'Sligo', 'Tipperary', 'Waterford', 'Westmeath', 'Wexford', 'Wicklow'];
+  // only a real county name is ever shown, whatever the link says
+  const findCounty = s => { s = String(s || '').toLowerCase(); return COUNTIES.find(c => new RegExp('(^|[^a-z])' + c.toLowerCase() + '([^a-z]|$)').test(s)) || ''; };
+  const COUNTY = findCounty(u.get('county')) || (/county|co\.?\s/i.test(u.get('utm_campaign') || '') ? findCounty(u.get('utm_campaign')) : '');
+  if (PRODUCT === 'both') $('lpH1').textContent = 'Get your free solar and battery quote.';
+  if (COUNTY) { const c = $('lpLoc'); c.lastElementChild.textContent = 'Now serving County ' + COUNTY; c.hidden = false; }
+  const source = () => {
+    const tag = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_id'].map(k => u.get(k)).filter(Boolean).join(' / ');
+    if (tag) return tag;
+    try { const r = document.referrer && new URL(document.referrer).hostname; if (r && r !== location.hostname) return r; } catch { /* no referrer */ }
+    return 'Direct';
+  };
+
+  // The estimate model: the same typical Irish figures as the Homes page (residential.html). Change both together.
+  const MODEL = {
+    unit: 0.36, exportRate: 0.16, standing: 300, panelKw: 0.44, minPanels: 6,
+    maxPanels: { semi: 10, detached: 14, terrace: 8, bungalow: 14, apartment: 6 },
+    yield: 840, shade: 0.88,            // the roof isn't asked about here, so: direction unknown, some shade
+    selfUse: 0.36, battery: 0.25,       // share of the power used as it is made; a battery adds to it
+    bill: { b1: 120, b2: 200, b3: 320, b4: 480 },
+    grant: { first: 700, next: 200, max: 1800 },    // SEAI home solar grant (checked November 2026)
+  };
+  const PHONE_TEL = 'tel:+353833945937';
+  const WA_LINK = 'https://wa.me/353833945937?text=' + encodeURIComponent("Hi Aura, I've just done the quote quiz. Here's a photo of my electricity bill:");
+
+  const ICON = {
+    semi: '<path d="M28 23.5 L39 14.5 L50 23.5 V44 H28 Z" fill="#FFE1D2"/><path d="M6 24 L17 15 L28 24 L39 15 L50 24"/><path d="M8 22.4 V44 H48 V22.4 M28 23.5 V44"/><path d="M14 44 V36 H19 V44"/><path d="M36.5 44 V36 H41.5 V44" stroke="#FE5000"/><path d="M12 28.5 h6 M38 28.5 h6"/>',
+    detached: '<path d="M14 26 L28 14 L42 26 V44 H14 Z" fill="#FFE1D2"/><path d="M11 28 L28 13 L45 28"/><path d="M14 26 V44 H42 V26"/><path d="M25 44 V35 H31 V44" stroke="#FE5000"/><path d="M18.5 31 h5 M32.5 31 h5"/><circle cx="6.5" cy="37" r="3.5"/><circle cx="49.5" cy="37" r="3.5"/><path d="M6.5 40.5 V44 M49.5 40.5 V44"/>',
+    terrace: '<path d="M19.5 24.5 L28 17.5 L36.5 24.5 V44 H19.5 Z" fill="#FFE1D2"/><path d="M3 25 L11.5 18 L19.5 24.5 L28 17.5 L36.5 24.5 L44.5 18 L53 25"/><path d="M4.4 23.8 V44 H51.6 V23.8 M19.5 24.5 V44 M36.5 24.5 V44"/><path d="M25.5 44 V37 H30.5 V44" stroke="#FE5000"/><path d="M9 30 h5 M42 30 h5"/>',
+    bungalow: '<path d="M8 29 H48 V44 H8 Z" fill="#FFE1D2"/><path d="M4 30 L14 20 H42 L52 30"/><path d="M8 29 V44 H48 V29"/><path d="M25 44 V36 H31 V44" stroke="#FE5000"/><path d="M13.5 35 h6 M36.5 35 h6"/>',
+    apartment: '<rect x="15" y="8" width="26" height="36" rx="2" fill="#FFE1D2"/><path d="M20.5 15 h4 M31.5 15 h4 M20.5 22 h4 M31.5 22 h4 M20.5 29 h4 M31.5 29 h4"/><path d="M25.5 44 V37 H30.5 V44" stroke="#FE5000"/><path d="M8 44 H48"/>',
+  };
+  const TICK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  // [value, label, sub-label, icon]
+  const Q = [
+    { key: 'home', q: 'Which best describes your home?', opts: [
+      ['semi', 'Semi-detached', '', 'semi'], ['detached', 'Detached', '', 'detached'], ['terrace', 'Terraced', '', 'terrace'],
+      ['bungalow', 'Bungalow', '', 'bungalow'], ['apartment', 'Apartment', '', 'apartment']] },
+    { key: 'owner', q: 'Do you own your home?', opts: [
+      ['own', 'Yes, I own it', 'Including with a mortgage'], ['landlord', "I'm a landlord", "It's a home I rent out"], ['rent', "I'm renting", 'Someone else owns it']] },
+    { key: 'bill', q: 'How much is your electricity bill every two months?', hint: 'A rough figure is fine.', opts: [
+      ['b1', 'Under €150', ''], ['b2', '€150 to €250', ''], ['b3', '€250 to €400', ''], ['b4', 'Over €400', '']] },
+  ];
+  if (!PRODUCT) Q.push({ key: 'product', q: 'What are you looking for?', opts: [
+    ['solar', 'Solar panels', 'Make your own power'], ['both', 'Solar panels and a battery', 'Use your solar in the evening too'], ['unsure', 'Not sure yet', "We'll advise you at the survey"]] });
+  const TOTAL = Q.length + 1;                    // the questions, then your details
+  const A = PRODUCT ? { product: PRODUCT } : {};
+  const label = (k, v) => (Q.find(q => q.key === k).opts.find(o => o[0] === v) || [])[1] || '';
+  const stage = $('qzStage'), form = $('quizForm'), back = $('qzBack'), count = $('qzCount'), bar = $('qzBar');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let step = 0, lock = false, started = false;
+
+  const keepInView = () => {
+    const top = qz.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * 0.55) qz.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  };
+  const progress = () => {
+    count.textContent = step >= TOTAL ? 'Your estimate' : 'Step ' + (step + 1) + ' of ' + TOTAL;
+    bar.style.width = (step >= TOTAL ? 100 : Math.max(8, step / TOTAL * 100)) + '%';
+    back.hidden = step === 0 || step >= TOTAL;
+  };
+  const optHtml = (q, o) => {
+    const [v, l, s, ic] = o;
+    return '<button type="button" class="qz-opt' + (ic ? '' : ' t') + '" data-v="' + v + '" aria-pressed="' + (A[q.key] === v) + '">' +
+      (ic ? '<span class="qz-ic" aria-hidden="true"><svg viewBox="0 0 56 56">' + ICON[ic] + '</svg></span><span class="qz-l">' + l + '</span>'
+          : '<span class="qz-txt"><span class="qz-l">' + l + '</span>' + (s ? '<span class="qz-s">' + s + '</span>' : '') + '</span>') +
+      '<span class="qz-tick" aria-hidden="true">' + TICK + '</span></button>';
+  };
+  const render = focus => {
+    progress();
+    if (step === Q.length) {                     // your details
+      stage.innerHTML = '<div class="qz-step' + (reduce ? '' : ' qz-in') + '"><h2 class="qz-q" id="qzQ" tabindex="-1">Where should we send your estimate?</h2>' +
+        '<p class="qz-hint">Your numbers appear straight away. We’ll call you within one working day to book a free survey.</p></div>';
+      stage.style.minHeight = '0';
+      form.hidden = false;
+      if (focus) $('qzQ').focus({ preventScroll: true });
+      return;
+    }
+    form.hidden = true; stage.style.minHeight = '';
+    const q = Q[step];
+    stage.innerHTML = '<div class="qz-step' + (reduce || !focus ? '' : ' qz-in') + '"><h2 class="qz-q" id="qzQ" tabindex="-1">' + q.q + '</h2>' +
+      (q.hint ? '<p class="qz-hint">' + q.hint + '</p>' : '') +
+      '<div class="qz-opts' + (q.opts[0][3] ? '' : ' rows') + '" role="group" aria-labelledby="qzQ">' + q.opts.map(o => optHtml(q, o)).join('') + '</div></div>';
+    stage.querySelectorAll('.qz-opt').forEach(b => b.addEventListener('click', () => choose(q, b)));
+    if (focus) $('qzQ').focus({ preventScroll: true });
+  };
+  const choose = (q, b) => {
+    if (lock) return;
+    A[q.key] = b.dataset.v;
+    if (!started) { started = true; track('ViewContent', { content_name: 'Home solar quiz' }); }
+    stage.querySelectorAll('.qz-opt').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    lock = true;
+    setTimeout(() => { lock = false; go(1); }, reduce ? 0 : 240);
+  };
+  const go = d => { step = Math.max(0, Math.min(TOTAL, step + d)); render(true); keepInView(); };
+  back.addEventListener('click', () => go(-1));
+
+  // ---- the numbers ----
+  const eur = n => '€' + Math.round(n).toLocaleString('en-IE');
+  const calc = () => {
+    const use = Math.max(1800, (6 * MODEL.bill[A.bill] - MODEL.standing) / MODEL.unit);
+    const panels = Math.max(MODEL.minPanels, Math.min(MODEL.maxPanels[A.home], Math.round(use / 1000 / MODEL.panelKw)));
+    const kwp = Math.round(panels * MODEL.panelKw * 10) / 10;
+    const gen = kwp * MODEL.yield * MODEL.shade;
+    const self = Math.min(gen * Math.min(0.9, MODEL.selfUse + (A.product === 'both' ? MODEL.battery : 0)), use * 0.9);
+    const save = self * MODEL.unit + (gen - self) * MODEL.exportRate;
+    const g = MODEL.grant;
+    const grant = Math.min(g.max, Math.round((g.first * Math.min(kwp, 2) + g.next * Math.max(0, Math.min(kwp, 4) - 2)) / 10) * 10);
+    return { panels, kwp, gen: Math.round(gen / 50) * 50, lo: Math.round(save * 0.85 / 10) * 10, hi: Math.round(save * 1.1 / 10) * 10, grant };
+  };
+  // A: owns a house with a bill worth cutting. B: owns, small bill. C: renting or an apartment.
+  const grade = () => (A.home === 'apartment' || A.owner === 'rent') ? 'C' : (A.bill === 'b1' ? 'B' : 'A');
+  const homeWords = { semi: 'semi-detached home', detached: 'detached home', terrace: 'terraced home', bungalow: 'bungalow', apartment: 'apartment' };
+
+  const showResult = r => {
+    step = TOTAL; progress(); form.hidden = true;
+    let head = 'Your home looks like a great fit for solar';
+    let text = 'For a ' + homeWords[A.home] + ' with a bill of about ' + eur(MODEL.bill[A.bill]) + ' every two months, this is the system we would start with.';
+    if (A.home === 'apartment') { head = 'Apartments need a closer look'; text = "Most apartments share a roof, so solar needs the management company to agree. We'll look at your building and tell you what's possible."; }
+    else if (A.owner === 'rent') { head = "A good fit, with your landlord's OK"; text = 'Solar is fitted for the owner, so your landlord would need to agree. These numbers can help start that conversation.'; }
+    const tiles = A.home === 'apartment' ? '' : '<div class="qz-tiles">' +
+      '<div class="qz-tile"><b>Your system</b><strong>' + r.panels + ' panels</strong><span>' + r.kwp.toLocaleString('en-IE') + ' kWp' + (A.product === 'both' ? ', with a battery' : '') + '</span></div>' +
+      '<div class="qz-tile"><b>Power a year</b><strong>' + r.gen.toLocaleString('en-IE') + ' kWh</strong><span>Made on your roof</span></div>' +
+      '<div class="qz-tile hl"><b>Saving a year</b><strong>' + eur(r.lo) + ' to ' + eur(r.hi) + '</strong><span>At today’s electricity prices</span></div>' +
+      '<div class="qz-tile hl"><b>SEAI grant</b><strong>Up to ' + eur(r.grant) + '</strong><span>If your home qualifies</span></div></div>';
+    const note = A.product === 'both' && A.home !== 'apartment'
+      ? '<p class="qz-note"><strong>Adding a battery?</strong> A new SEAI battery grant of €600 may also apply. We’ll confirm it at your survey.</p>' : '';
+    stage.style.minHeight = '0';
+    stage.innerHTML = '<div class="qz-step qz-res' + (reduce ? '' : ' qz-in') + '">' +
+      '<h2 class="qz-q" id="qzQ" tabindex="-1">' + head + '</h2><p class="qz-res-p">' + text + '</p>' + tiles + note +
+      '<p class="qz-status" id="qzStatus"><span class="dot" aria-hidden="true"></span><span>Sending your details…</span></p>' +
+      '<div class="qz-acts"><a class="btn btn-ink" href="' + WA_LINK + '" target="_blank" rel="noopener"><svg class="wa" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp your bill</a>' +
+      '<a class="btn btn-ghost" href="' + PHONE_TEL + '"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call us</a></div>' +
+      '<p class="qz-fine">Indicative only, from your answers and a typical Irish roof, with electricity at about 36c a unit and exports paid at about 16c. ' +
+      'A free survey replaces every figure here with exact numbers and a fixed price. The SEAI grant is for homes built and lived in before 2025, and approval must be in place before any work starts.</p></div>';
+    $('qzQ').focus({ preventScroll: true });
+    keepInView();
+  };
+  const status = (cls, html) => { const s = $('qzStatus'); if (!s) return; s.className = 'qz-status ' + cls; s.lastElementChild.innerHTML = html; };
+
+  // ---- sending ----
+  const LIVE = location.protocol.startsWith('http');   // any real web address; only the Claude preview isn't one
+  // Delete QUIZ_DIRECT at launch with the main site's ENQUIRY_DIRECT (see DEPLOY.md).
+  const QUIZ_DIRECT = 'https://formsubmit.co/ajax/martin@swarmsolar.co.uk';
+  const LABELS = { product: 'Interested in', name: 'Name', phone: 'Phone', email: 'Email', eircode: 'Eircode', home: 'Home type', owner: 'Ownership',
+    bill: 'Bill every two months', estimate: 'Estimate', grade: 'Lead grade', county: 'Advert county', source: 'Advert' };
+  const sendDirect = async fd => {
+    if (fd.get('_honey')) return { ok: true };
+    const g = String(fd.get('grade') || '');
+    const msg = { _subject: 'New home quote request (ad quiz)' + (/^[ABC]$/.test(g) ? ', Grade ' + g : '') + ' | auraenergy.ie',
+      _template: 'table', _captcha: 'false', _replyto: String(fd.get('email') || '').trim() };
+    for (const [k, l] of Object.entries(LABELS)) { const v = String(fd.get(k) || '').trim(); if (v) msg[l] = v; }
+    try {
+      const body = new FormData(); Object.entries(msg).forEach(([k, v]) => body.append(k, v));
+      const res = await fetch(QUIZ_DIRECT, { method: 'POST', headers: { Accept: 'application/json' }, body });
+      const out = await res.json();
+      return String(out.success) === 'true' ? { ok: true } : null;
+    } catch { return null; }
+  };
+  const EIRCODE = /^[A-Za-z]\d[\dWw]\s?[0-9A-Za-z]{4}$/;
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const err = $('qfErr'), f = form.elements;
+    const checks = [[f.name, v => v.length > 1, 'your name'], [f.phone, v => v.replace(/\D/g, '').length >= 7, 'a phone number we can call'],
+      [f.email, v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v), 'a valid email'], [f.eircode, v => EIRCODE.test(v), 'your Eircode (like D15 X2Y3)']];
+    const missing = [];
+    checks.forEach(([el, ok, what]) => { const good = ok(el.value.trim()); el.setAttribute('aria-invalid', String(!good)); if (!good) missing.push(what); });
+    if (missing.length) {
+      err.textContent = 'Please add ' + missing.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.';
+      err.hidden = false; checks.find(([el]) => el.getAttribute('aria-invalid') === 'true')[0].focus();
+      return;
+    }
+    err.hidden = true;
+    const r = calc(), gr = grade();
+    const vals = {
+      product: PRODUCTS[A.product] || '', home: label('home', A.home), owner: label('owner', A.owner), bill: label('bill', A.bill),
+      grade: gr, county: COUNTY, source: source().slice(0, 280),
+      estimate: A.home === 'apartment' ? 'Apartment: check the building first'
+        : r.panels + ' panels (' + r.kwp + ' kWp)' + (A.product === 'both' ? ' with a battery' : '') + ', about ' + r.gen.toLocaleString('en-IE') + ' kWh a year, saves about ' +
+          eur(r.lo) + ' to ' + eur(r.hi) + ' a year, SEAI grant up to ' + eur(r.grant) + ' (roof direction and shade not asked)',
+    };
+    Object.entries(vals).forEach(([k, v]) => { f[k].value = v; });
+    f.eircode.value = f.eircode.value.trim().toUpperCase();
+    const fd = new FormData(form);
+    const first = f.name.value.trim().split(/\s+/)[0].replace(/[<>&"]/g, '');
+    showResult(r);
+    let data = null;
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new URLSearchParams(fd) });
+      data = await res.json();
+    } catch { /* no server behind the page yet */ }
+    if (!data && QUIZ_DIRECT && LIVE) data = await sendDirect(fd);
+    if (data && data.ok) {
+      status('ok', 'Thanks, ' + first + ". We've got your details and will call you within one working day to book your free survey.");
+      track('Lead', { content_name: PRODUCTS[A.product] || 'Home solar', content_category: 'Grade ' + gr });
+    }
+    else if (location.protocol === 'file:') status('bad', 'This page was opened as a file, so nothing was sent. Open it from its web address instead.');
+    else if (!LIVE && !data) status('bad', 'This is a preview of the website, so nothing was sent. On the live site your details go straight to the team.');
+    else status('bad', 'Your details did not send. Please <a href="' + PHONE_TEL + '">call us</a>, <a href="' + WA_LINK + '">message us on WhatsApp</a> or email <a href="mailto:info@auraenergy.ie">info@auraenergy.ie</a>.');
+  });
+
+  render(false);
+
+  // links and the phone bar that bring people back to the quiz
+  document.querySelectorAll('[data-to-quiz]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault(); qz.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    const q = $('qzQ'); if (q) setTimeout(() => q.focus({ preventScroll: true }), reduce ? 0 : 450);
+  }));
+  const barEl = $('lpBar');
+  if (barEl && 'IntersectionObserver' in window) {
+    const seen = {};
+    const update = () => barEl.classList.toggle('on', seen.quiz === false && !seen.foot);
+    new IntersectionObserver(([e]) => { seen.quiz = e.isIntersecting; update(); }).observe(qz);
+    new IntersectionObserver(([e]) => { seen.foot = e.isIntersecting; update(); }).observe(document.querySelector('.lp-foot'));
+  }
+})();
+</script>
+<!-- ============================================================ COOKIE CHOICE
+     Leadfeeder (company-level visitor identification) loads only after consent. Three choices:
+     Cookie settings, Essential only, Yes, I accept. The choice is remembered in this browser, and
+     "Cookie settings" in the footer reopens the settings. -->
+<div class="ck" id="ckBar" role="region" aria-label="Cookie choice" hidden>
+  <div id="ckMain">
+    <p class="ck-t">Your cookie settings</p>
+    <p>By clicking 'Yes, I accept', you agree to our use of cookies for analytics and marketing. Please read our <a href="privacy.html#cookies">Privacy Notice</a>.</p>
+    <div class="ck-btns">
+      <button type="button" class="ck-ghost" id="ckSet">Cookie settings</button>
+      <button type="button" class="ck-light" id="ckNo">Essential only</button>
+      <button type="button" class="ck-go" id="ckYes">Yes, I accept</button>
+    </div>
+  </div>
+  <div id="ckPrefs" hidden>
+    <p class="ck-t" id="ckPrefsT" tabindex="-1">Cookie settings</p>
+    <div class="ck-row">
+      <div><b>Essential</b><span class="ck-d">Keeps the site working and remembers your choice here.</span></div>
+      <span class="ck-on">Always on</span>
+    </div>
+    <label class="ck-row" for="ckAn">
+      <span><b id="ckAnL">Analytics and marketing</b><span class="ck-d" id="ckAnD">Leadfeeder shows us which companies visit our site.</span></span>
+      <input type="checkbox" role="switch" id="ckAn" class="ck-sw" aria-labelledby="ckAnL" aria-describedby="ckAnD">
+    </label>
+    <div class="ck-btns ck-two">
+      <button type="button" class="ck-light" id="ckSave">Save my choices</button>
+      <button type="button" class="ck-go" id="ckAll">Accept all</button>
+    </div>
+  </div>
+</div>
+<style>
+.ck { position: fixed; z-index: 140; left: max(16px, env(safe-area-inset-left, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: min(540px, calc(100% - 32px)); box-sizing: border-box; padding: 20px 22px; border-radius: 18px;
+  background: #121214; color: rgba(255,255,255,.82); box-shadow: 0 18px 50px rgba(0,0,0,.28); border: 1px solid rgba(255,255,255,.1);
+  font-size: 14px; line-height: 1.55; }
+.ck[hidden], .ck [hidden] { display: none; }
+.ck p { margin: 0 0 14px; color: rgba(255,255,255,.82); font-size: 14px; line-height: 1.55; }
+.ck .ck-t { margin: 0 0 6px; color: #fff; font-weight: 800; font-size: 15px; letter-spacing: -0.01em; outline: none; }
+.ck a { color: #FFA477; font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+.ck-btns { display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; }
+.ck-btns.ck-two { grid-template-columns: 1fr 1fr; margin-top: 16px; }
+.ck-btns button { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 0; font: inherit; font-weight: 700; font-size: 14.5px; cursor: pointer; white-space: nowrap; transition: filter .2s, box-shadow .2s, background .2s; }
+.ck-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.34); }
+.ck-ghost:hover { background: rgba(255,255,255,.06); box-shadow: inset 0 0 0 1.5px #fff; }
+.ck-light { background: #fff; color: #121214; }
+.ck-go { background: #FE5000; color: #121214; }
+.ck-light:hover, .ck-go:hover { filter: brightness(.94); }
+.ck-btns button:focus-visible, .ck a:focus-visible, .ck-sw:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ck-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.1); }
+label.ck-row { cursor: pointer; }
+.ck-row b { display: block; color: #fff; font-size: 14px; font-weight: 700; }
+.ck-d { display: block; margin-top: 2px; font-size: 13px; color: rgba(255,255,255,.66); }
+.ck-on { flex: none; font-size: 12px; font-weight: 700; color: #FFA477; }
+.ck-sw { -webkit-appearance: none; appearance: none; flex: none; position: relative; width: 46px; height: 28px; margin: 0; border-radius: 999px;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.5); cursor: pointer; transition: background .2s, box-shadow .2s; }
+.ck-sw::before { content: ""; position: absolute; top: 4px; left: 4px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.ck-sw:checked { background: #FE5000; box-shadow: none; }
+.ck-sw:checked::before { transform: translateX(18px); }
+@media (max-width: 560px) {
+  .ck-btns { grid-template-columns: 1fr 1fr; }
+  #ckSet { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-sw, .ck-sw::before { transition: none; } }
+footer .ck-link { all: unset; cursor: pointer; color: rgba(255,255,255,.75); font-weight: 600; padding-block: 4px; }
+footer .ck-link:hover { color: #fff; }
+footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; border-radius: 4px; }
+</style>
+<script>
+(() => {
+  const KEY = 'aura-cookies', bar = document.getElementById('ckBar');
+  const main = document.getElementById('ckMain'), prefs = document.getElementById('ckPrefs'), sw = document.getElementById('ckAn');
+  const get = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
+  const set = v => { try { localStorage.setItem(KEY, v); } catch {} };
+  let loaded = false;
+  const load = () => {
+    if (loaded) return; loaded = true;
+    if (window.auraLoadPixel) window.auraLoadPixel();   // the Meta Pixel, only if this page has an ID for it
+    // Leadfeeder's tracking code, as supplied
+    (function(ss,ex){ window.ldfdr=window.ldfdr||function(){(ldfdr._q=ldfdr._q||[]).push([].slice.call(arguments));}; (function(d,s){ fs=d.getElementsByTagName(s)[0]; function ce(src){ var cs=d.createElement(s); cs.src=src; cs.async=1; fs.parentNode.insertBefore(cs,fs); }; ce('https://sc.lfeeder.com/lftracker_v1_'+ss+(ex?'_'+ex:'')+'.js'); })(document,'script'); })('bElvO73nrmb8ZMqj');
+  };
+  const forget = () => {   // withdrawing consent: remove Leadfeeder's cookies, then start clean
+    const host = location.hostname, parts = host.split('.');
+    document.cookie.split(';').map(c => c.split('=')[0].trim()).filter(n => /^(_lf|_fbp|_fbc)/.test(n)).forEach(n => {
+      for (let i = 0; i < parts.length - 1; i++) document.cookie = n + '=; Max-Age=0; path=/; domain=.' + parts.slice(i).join('.');
+      document.cookie = n + '=; Max-Age=0; path=/';
+    });
+    location.reload();
+  };
+  const choose = v => { const was = get(); set(v); bar.hidden = true; if (v === 'yes') load(); else if (was === 'yes' && loaded) forget(); };
+  // the first view gives three choices; the settings view has the analytics switch
+  const open = settings => {
+    main.hidden = settings; prefs.hidden = !settings; bar.hidden = false;
+    if (settings) { sw.checked = get() === 'yes'; document.getElementById('ckPrefsT').focus(); }
+  };
+  document.getElementById('ckYes').addEventListener('click', () => choose('yes'));
+  document.getElementById('ckNo').addEventListener('click', () => choose('no'));
+  document.getElementById('ckAll').addEventListener('click', () => choose('yes'));
+  document.getElementById('ckSave').addEventListener('click', () => choose(sw.checked ? 'yes' : 'no'));
+  document.getElementById('ckSet').addEventListener('click', () => open(true));
+  document.addEventListener('click', e => { if (e.target.closest('[data-cookie-settings]')) open(true); });
+  const c = get();
+  if (c === 'yes') load(); else if (c !== 'no') open(false);
+})();
+</script>
+<script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
+</body>
+</html>

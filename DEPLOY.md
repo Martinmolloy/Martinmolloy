@@ -14,12 +14,14 @@ Pages, Upload assets). In that mode:
 - Every page works. Aura AI shows its offline message, because the chat function isn't uploaded.
 - The forms still email martin@swarmsolar.co.uk: with no `/api/enquiry` behind them, they send
   straight to FormSubmit from the browser (`ENQUIRY_DIRECT` in `public/index.html`,
-  `public/investors.html`, `public/book-a-visit.html` and `public/contact.html`). This means the address is visible in the page source until launch.
+  `public/investors.html`, `public/book-a-visit.html` and `public/contact.html`; `QUIZ_DIRECT` in
+  `public/quiz.html`). This means the address is visible in the page source until launch.
 - The first enquiry triggers FormSubmit's one-time "Activate Form" email; click it, and every
   enquiry after that arrives.
 
 At launch, after the Git setup below: delete the `ENQUIRY_DIRECT` line in all four files (and
-`HOME_DIRECT` in `public/residential.html`, which sends the home estimate the same way), so the
+`HOME_DIRECT` in `public/residential.html` and `QUIZ_DIRECT` in `public/quiz.html`, which send the home
+estimate and the ad quiz the same way), so the
 address leaves the page source and enquiries go through the private function only.
 
 ## 1. Get a Claude API key
@@ -126,6 +128,30 @@ Before pointing auraenergy.ie at the site:
    is a registered installer; only say that once it is.
 7. A trademark search for "Aura Energy" is sensible before spending more on the brand; Aura
    Power, an established solar developer, is active in Ireland and the UK.
+
+## The adverts' landing page (quiz)
+
+`public/quiz.html` is the page home solar adverts (Facebook, Instagram) send people to: no site
+menu, a short tap-through quiz, an instant estimate, and the lead emailed on as the "quiz" form.
+It is kept out of search results on purpose.
+
+- **Address.** It works at `https://auraenergy.ie/quiz` straight away. To use
+  `https://quiz.auraenergy.ie/` as well: Pages project, Custom domains, add `quiz.auraenergy.ie`.
+  `functions/_middleware.js` then shows the quiz page at that subdomain's front door, and
+  `public/_routes.json` keeps that function off every other address.
+- **Links for adverts.** Add to the address:
+  `?product=solar` or `?product=solar-battery` sets the heading and skips that question;
+  `&county=Dublin` shows "Now serving County Dublin" (only a real county name is ever shown);
+  and the usual `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` and `utm_id` are emailed
+  on with the lead as "Advert". An Activ8-style link (`ps_product=Solar+%26+Battery`, a campaign
+  named "We're in County Dublin") works as it is.
+- **Meta Pixel.** Off until an ID is set: paste the Pixel ID into `META_PIXEL_ID` near the top of
+  the script in `public/quiz.html`. It loads only after the visitor accepts cookies, sends
+  PageView, ViewContent when the quiz is started and Lead when a request is sent. When you
+  switch it on, add the Meta Pixel to "Cookies and tracking" in `public/privacy.html`.
+- **Numbers.** The estimate uses the same model as `public/residential.html`; change both together.
+- **WhatsApp and phone** point at Martin's mobile, as on the Homes page (search for `wa.me`
+  and `tel:`).
 
 ## WhatsApp on the Homes page
 

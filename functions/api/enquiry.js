@@ -1,4 +1,4 @@
-// POST /api/enquiry: the quote, roof estimate, investor, home estimate, site visit and contact forms (Cloudflare Pages Function).
+// POST /api/enquiry: the quote, roof estimate, investor, home estimate, site visit, contact and ad quiz forms (Cloudflare Pages Function).
 //
 // The forms post here rather than straight to an email service, so the address enquiries go
 // to never appears in the page or in this repository: it comes from the ENQUIRY_TO setting.
@@ -73,6 +73,18 @@ const FORMS = {
       mprn: 'MPRN', message: 'Notes', source: 'Came from',
     },
     files: true,   // up to three bills (PDF or photos), emailed on in a second message
+  },
+  // The adverts' landing page (/quiz, and quiz.auraenergy.ie): a short home quiz. The lead grade goes in the
+  // subject, and "Advert" carries the campaign the visitor came from.
+  quiz: {
+    subject: (v) => `New home quote request (ad quiz)${/^[ABC]$/.test(v.grade) ? `, Grade ${v.grade}` : ''} | auraenergy.ie`,
+    back: '/quiz',
+    required: ['name', 'email', 'phone', 'eircode'],
+    fields: {
+      product: 'Interested in', name: 'Name', phone: 'Phone', email: 'Email', eircode: 'Eircode', home: 'Home type',
+      owner: 'Ownership', bill: 'Bill every two months', estimate: 'Estimate', grade: 'Lead grade',
+      county: 'Advert county', source: 'Advert',
+    },
   },
   // The contact page: a short quote request for a business or a home, whichever the visitor chose.
   contact: {

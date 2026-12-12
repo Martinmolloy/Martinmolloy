@@ -151,6 +151,26 @@ test('bills uploaded with a site visit go in a separate email, and bad files are
   assert.equal(calls.length, 0);
 });
 
+test('the ad quiz form carries its grade in the subject and the advert it came from', async () => {
+  fakeFormSubmit();
+  const lead = { form: 'quiz', product: 'Solar panels and a battery', name: 'Niamh Doyle', phone: '087 123 4567', email: 'niamh@example.ie', eircode: 'D15 X2Y3',
+    home: 'Semi-detached', owner: 'Yes, I own it', bill: '€250 to €400', grade: 'A', county: 'Dublin',
+    source: "Meta / Video / We're in County Dublin / Full Funnel", estimate: '10 panels (4.4 kWp) with a battery' };
+  const res = await onRequestPost({ request: post(lead), env: ENV });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ok: true, form: 'quiz' });
+  const sent = JSON.parse(calls[0].init.body);
+  assert.equal(sent._subject, 'New home quote request (ad quiz), Grade A | auraenergy.ie');
+  assert.equal(sent._replyto, 'niamh@example.ie');
+  assert.equal(sent.Advert, "Meta / Video / We're in County Dublin / Full Funnel");
+  assert.equal(sent['Advert county'], 'Dublin');
+  assert.equal(sent['Interested in'], 'Solar panels and a battery');
+  const noPhone = await onRequestPost({ request: post({ ...lead, phone: '' }), env: ENV });
+  assert.equal(noPhone.status, 400);
+  assert.deepEqual((await noPhone.json()).fields, ['phone']);
+  assert.equal(calls.length, 1);
+});
+
 test('the contact page form says business or home in the subject', async () => {
   fakeFormSubmit();
   const home = await onRequestPost({ request: post({ form: 'contact', audience: 'Home', name: 'Ciara Walsh', email: 'ciara@example.ie', eircode: 'D07 X2Y3', spend: '€250 to €400', message: 'South-facing roof.' }), env: ENV });

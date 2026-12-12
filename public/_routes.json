@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "include": [
+    "/api/*",
+    "/",
+    "/quiz",
+    "/quiz/",
+    "/quiz.html",
+    "/contact",
+    "/contact/"
+  ],
+  "exclude": []
+}

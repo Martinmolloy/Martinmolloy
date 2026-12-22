@@ -160,8 +160,10 @@ It is kept out of search results on purpose.
 
 ## A front page for business and home (draft)
 
-`public/welcome.html` is one front page for both audiences: two doors (business, home), the
-Google reviews, four reasons that hold for both, and one "get a free quote" band.
+`public/welcome.html` is one front page for both audiences. The top of the page is the choice
+itself: two full-height photo doors (business, home) split by a slanted orange seam, each with
+three numbers and its own button, and the whole door opens that side of the site. Under them:
+the Google reviews, four reasons that hold for both, and one "get a free quote" band.
 
 - **Not the front page yet.** `public/index.html` is still the business page and still what
   `auraenergy.ie/` shows. `welcome.html` is not linked from anywhere, is `noindex` and is not in

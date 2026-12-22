@@ -299,66 +299,103 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
 
 /* ---------------- front door: business or home */
-.hp-hero {
-  position: relative; overflow: hidden; padding: 120px 0 76px;
-  background: radial-gradient(640px 540px at 97% -8%, rgba(254,80,0,.10), rgba(254,80,0,0) 70%),
-              radial-gradient(560px 460px at -8% 58%, rgba(254,80,0,.06), rgba(254,80,0,0) 70%), #fff;
-}
-.hp-head { max-width: 880px; margin: 0 auto 42px; text-align: center; }
+.sp-hero { background: #0E0E0F; padding-top: 76px; }
 .stars { display: inline-flex; gap: 2px; color: var(--orange); }
 .stars svg { width: 16px; height: 16px; fill: currentColor; }
+.sp-top { padding: 34px 24px 32px; text-align: center; }
 .hp-stars {
-  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 13px; border-radius: 999px; margin-bottom: 26px;
-  background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow);
-  font-size: 14px; font-weight: 700; line-height: 1.2; color: var(--ink); transition: border-color .2s, transform .2s var(--ease);
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 13px; border-radius: 999px; margin-bottom: 18px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2);
+  font-size: 14px; font-weight: 700; line-height: 1.2; color: #fff; transition: background .2s, border-color .2s;
 }
-.hp-stars:hover { border-color: var(--orange-line); transform: translateY(-1px); }
-.hp-stars .ic { width: 15px; height: 15px; color: var(--muted); transform: rotate(90deg); }
-.hp-head h1 { font-size: clamp(2.25rem, 5.4vw, 4rem); margin-bottom: 20px; text-wrap: balance; }
-.hp-head h1 span { color: var(--orange); }
-.hp-head .lead { margin: 0 auto; max-width: 640px; text-wrap: pretty; }
+.hp-stars:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+.hp-stars .ic { width: 15px; height: 15px; color: rgba(255,255,255,.7); transform: rotate(90deg); }
+.hp-stars:focus-visible { outline-color: #fff; }
+.sp-top h1 { color: #fff; font-size: clamp(1.7rem, 3.7vw, 3.15rem); text-wrap: balance; }
+.sp-top h1 span { color: var(--orange); }
 
-.hp-pick { display: none; }
-
-/* the two doors */
-.hp-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-.hp-door {
-  position: relative; display: flex; flex-direction: column; overflow: hidden; background: #fff;
-  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow);
-  transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s;
+/* the two doors. Each panel is cut on a slant (the words inside stay straight and sharp) */
+.sp-stage {
+  --h: clamp(470px, calc(100vh - 262px), 760px); --sl: calc(var(--h) * .1228); --gut: max(24px, calc((100vw - 1180px) / 2 + 24px));
+  position: relative; display: flex; overflow: hidden; height: var(--h);
 }
-.hp-door:hover, .hp-door:focus-within { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
-.hp-pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #1A1A1C; }
-.hp-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease); }
-.hp-pic .at-home { object-position: 72% 34%; }
-.hp-door:hover .hp-pic img { transform: scale(1.04); }
-.hp-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,15,.06) 0%, rgba(14,14,15,.16) 44%, rgba(14,14,15,.88) 100%); }
-.hp-cap { position: absolute; z-index: 1; left: 28px; right: 28px; bottom: 22px; }
-.hp-tag {
-  display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 10px; border-radius: 999px; margin-bottom: 12px;
-  background: rgba(17,17,19,.55); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff;
-}
-.hp-tag .ic { width: 15px; height: 15px; color: #FF8A52; }
-.hp-cap h2 { color: #fff; font-size: clamp(1.55rem, 2.9vw, 2.15rem); }
-.hp-body { display: flex; flex-direction: column; flex: 1; padding: 26px 28px 28px; }
-.hp-body > p { font-size: 15.5px; margin-bottom: 18px; }
-.hp-list { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; }
-.hp-list li { display: flex; align-items: flex-start; gap: 11px; font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.45; }
-.hp-list .ic { width: 21px; height: 21px; flex: none; padding: 4.5px; margin-top: 1px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); stroke-width: 3; }
-.hp-go { display: flex; align-items: center; justify-content: space-between; gap: 14px 20px; flex-wrap: wrap; margin-top: auto; }
-.hp-go .btn::after { content: ""; position: absolute; inset: 0; }      /* the whole card opens the page */
-.hp-go .btn-primary:hover { transform: none; }                          /* a transform would re-anchor the line above */
-.hp-door:hover .hp-go .btn-primary { background: var(--orange-deep); }
-.hp-go .btn .ic { transition: transform .25s var(--ease); }
-.hp-door:hover .hp-go .btn .ic { transform: translateX(4px); }
-.hp-alt { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 6px 0; font-size: 14.5px; font-weight: 700; color: var(--orange-text); }
-.hp-alt:hover { text-decoration: underline; text-underline-offset: 3px; }
+@supports (height: 100svh) { .sp-stage { --h: clamp(470px, calc(100svh - 262px), 760px); } }
+.sp { position: relative; flex: 1 1 0; min-width: 0; pointer-events: none; transition: flex-grow .75s var(--ease); }
+.sp-home { margin-left: calc(var(--sl) * -1); }
+.sp-clip { position: relative; height: 100%; overflow: hidden; background: #17171A; pointer-events: auto; }
+.sp-biz .sp-clip { clip-path: polygon(0 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); }
+.sp-home .sp-clip { clip-path: polygon(var(--sl) 0, 100% 0, 100% 100%, 0 100%); }
+.sp-bg { position: absolute; inset: 0; }
+.sp-bg picture { display: block; width: 100%; height: 100%; }
+.sp-bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter .6s var(--ease); }
+.sp-home .sp-bg img { object-position: 76% 50%; }
+.sp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.34) 0%, rgba(10,10,11,.18) 26%, rgba(10,10,11,.64) 58%, rgba(10,10,11,.94) 100%); }
+.sp-in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 46px; color: #fff; }
+.sp-biz .sp-in { padding-left: var(--gut); padding-right: calc(var(--sl) * .55); }
+.sp-home .sp-in { padding-left: calc(var(--sl) * .5 + 70px); padding-right: 24px; }
+.sp-in > * { max-width: 520px; }
+.sp-in h2 { color: #fff; font-size: clamp(2.1rem, 3.8vw, 3.5rem); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 12px; }
+.sp-in > p { color: rgba(255,255,255,.88); font-size: 1.06rem; line-height: 1.55; max-width: 430px; margin-bottom: 22px; }
+.sp-home .sp-in > p { max-width: 400px; }
+.sp-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 0; margin-bottom: 28px; }
+.sp-stats li { padding: 0 20px; border-left: 1px solid rgba(255,255,255,.24); }
+.sp-stats li:first-child { padding-left: 0; border-left: 0; }
+.sp-stats li:last-child { padding-right: 0; }
+.sp-stats b { display: block; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+.sp-stats small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.78); white-space: nowrap; }
+.sp-go { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+.sp-go .btn::after { content: ""; position: absolute; inset: 0; }      /* the whole door opens the page */
+.sp-go .btn-primary:hover { transform: none; }                          /* a transform would re-anchor the line above */
+.sp-go .btn .ic { transition: transform .25s var(--ease); }
+.sp-w2 { display: none; }
+.sp-alt { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 8px 0; font-size: 15px; font-weight: 700; color: #fff; }
+.sp-alt .ic { width: 15px; height: 15px; }
+.sp-alt:hover { text-decoration: underline; text-underline-offset: 4px; }
+.sp :focus-visible { outline-color: #fff; }
 
-/* what holds for both */
-.hp-trust { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 36px; margin-top: 42px; }
-.hp-trust li { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 700; color: var(--ink); }
-.hp-trust .ic { width: 19px; height: 19px; flex: none; color: var(--orange-text); }
+/* the seam between them leans like the slashes in the logo, and "or" rides on it */
+.sp-seam { position: absolute; z-index: 3; left: calc(var(--sl) / 2 - 2.5px); top: -6%; bottom: -6%; width: 5px; background: var(--orange); box-shadow: 0 0 26px rgba(254,80,0,.6); transform: skewX(-7deg); pointer-events: none; }
+.sp-or {
+  position: absolute; z-index: 4; left: calc(var(--sl) / 2); top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; pointer-events: none;
+  background: #0E0E0F; border: 2px solid var(--orange); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
+}
+
+/* pointing at a door opens it up */
+@media (hover: hover) and (min-width: 901px) {
+  .sp:hover .sp-bg img, .sp:focus-within .sp-bg img { transform: scale(1.05); }
+  .sp-stage:has(.sp:hover) .sp:not(:hover) .sp-bg img { filter: brightness(.58) saturate(.8); }
+  .sp:hover .sp-go .btn-primary { background: var(--orange-deep); }
+  .sp:hover .sp-go .btn .ic { transform: translateX(5px); }
+}
+@media (hover: hover) and (min-width: 1100px) {
+  .sp-stage:has(.sp:hover) .sp { flex-grow: .93; }
+  .sp-stage:has(.sp:hover) .sp:hover { flex-grow: 1.07; }
+}
+
+/* arriving: the photos settle, the words rise, the seam draws. Each ends exactly where the page rests */
+@media (prefers-reduced-motion: no-preference) {
+  .sp-bg picture { animation: spZoom 1.8s var(--ease) backwards; }
+  .sp-in > * { animation: spUp .8s var(--ease) backwards; }
+  .sp-in > :nth-child(1) { animation-delay: .20s; } .sp-in > :nth-child(2) { animation-delay: .28s; }
+  .sp-in > :nth-child(3) { animation-delay: .36s; } .sp-in > :nth-child(4) { animation-delay: .44s; }
+  .sp-seam { animation: spSeam 1s var(--ease) .1s backwards; }
+  .sp-or { animation: spPop .5s var(--ease) .8s backwards; }
+}
+@keyframes spZoom { from { transform: scale(1.1); } to { transform: none; } }
+@keyframes spUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes spSeam { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes spPop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
+
+/* what holds for both, under the doors */
+.sp-strip { background: #121214; border-top: 1px solid rgba(255,255,255,.1); }
+.sp-strip ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sp-strip li { display: flex; align-items: center; gap: 14px; padding: 22px 22px; border-left: 1px solid rgba(255,255,255,.1); }
+.sp-strip li:first-child { border-left: 0; padding-left: 0; }
+.sp-strip .icon-tile { width: 42px; height: 42px; border-radius: 13px; }
+.sp-strip .icon-tile .ic { width: 20px; height: 20px; }
+.sp-strip b { display: block; font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.25; letter-spacing: -0.01em; }
+.sp-strip small { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.72); }
 
 /* Google reviews */
 .hp-rev {
@@ -384,23 +421,48 @@ footer :focus-visible { outline-color: #fff; }
   .nav-small { display: none; }
   .mobile-menu.open { display: none; }
 }
+@media (max-width: 1099px) and (min-width: 901px) {
+  .sp-biz .sp-in { padding-right: calc(var(--sl) + 20px); }
+  .sp-home .sp-in { padding-left: calc(var(--sl) * .5 + 52px); }
+  .sp-stats li { padding: 0 15px; }
+  .sp-stats b { font-size: 1.2rem; }
+  .sp-go { gap: 10px 18px; }
+  .sp-go .btn { padding: 16px 26px; font-size: 15.5px; }
+}
+/* phones and upright tablets: the doors stack, and the seam between them leans the same way */
 @media (max-width: 900px) {
-  .hp-pick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 420px; margin: 26px auto 0; }
-  .hp-pick a { display: flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 12px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 15.5px; font-weight: 700; }
-  .hp-pick .ic { width: 18px; height: 18px; flex: none; color: #FF8A52; }
-  .hp-pick a:focus-visible { outline-offset: 3px; }
-  .hp-doors { grid-template-columns: 1fr; max-width: 620px; margin-inline: auto; }
+  .sp-top { padding: 24px 20px 24px; }
+  .hp-stars { margin-bottom: 14px; }
+  .sp-stage { --sl: 5.24vw; flex-direction: column; height: auto; }
+  .sp { flex: none; }
+  .sp-home { margin: calc(var(--sl) * -1) 0 0; }
+  .sp-clip { height: auto; }
+  .sp-biz .sp-clip { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--sl)), 0 100%); }
+  .sp-home .sp-clip { clip-path: polygon(0 var(--sl), 100% 0, 100% 100%, 0 100%); }
+  .sp-bg::after { background: linear-gradient(180deg, rgba(10,10,11,.22) 0%, rgba(10,10,11,.34) 24%, rgba(10,10,11,.80) 58%, rgba(10,10,11,.95) 100%); }
+  .sp-in { height: auto; }
+  .sp-biz .sp-in { padding: 104px 24px calc(var(--sl) + 30px); }
+  .sp-home .sp-in { padding: calc(var(--sl) + 104px) 24px 34px; }
+  .sp-in h2 { font-size: clamp(1.9rem, 7.4vw, 2.7rem); margin-bottom: 10px; }
+  .sp-in > p { font-size: 15.5px; margin-bottom: 18px; }
+  .sp-stats { margin-bottom: 20px; }
+  .sp-stats li { padding: 0 14px; }
+  .sp-stats b { font-size: 1.1rem; }
+  .sp-stats small { font-size: 11.5px; }
+  .sp-go { gap: 6px 16px; }
+  .sp-go .btn { padding: 14px 22px; font-size: 15.5px; }
+  .sp-seam { left: -5%; right: -5%; top: calc(var(--sl) / 2 - 2px); bottom: auto; width: auto; height: 4px; transform: skewY(-3deg); }
+  .sp-or { left: 50%; top: calc(var(--sl) / 2); width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 11px; }
+  @keyframes spSeam { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+  .sp-strip ul { grid-template-columns: 1fr 1fr; }
+  .sp-strip li { padding: 18px 0 18px 18px; }
+  .sp-strip li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .sp-strip li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
   .hp-rev { grid-template-columns: minmax(0, 1fr); }
   .hp-score { padding: 36px 28px; }
   .hp-rev-copy { padding: 34px 28px 36px; }
 }
 @media (max-width: 720px) {
-  .hp-hero { padding: 104px 0 52px; }
-  .hp-head { margin-bottom: 34px; }
-  .hp-cap { left: 20px; right: 20px; bottom: 18px; }
-  .hp-body { padding: 22px 20px 24px; }
-  .hp-go .btn { flex: 1 1 auto; }
-  .hp-trust { justify-content: flex-start; gap: 12px 24px; margin-top: 34px; }
   .hp-score .stars svg { width: 28px; height: 28px; }
   .hp-rev-copy .btn { width: 100%; padding-inline: 18px; white-space: normal; text-align: center; }
   .hp-why .section-head { margin-bottom: 34px; }
@@ -410,10 +472,41 @@ footer :focus-visible { outline-color: #fff; }
   .hp-why .card .icon-tile .ic { width: 22px; height: 22px; }
   .hp-why .card h3 { margin-bottom: 5px; }
 }
+@media (max-width: 599px) {
+  .sp-home .sp-bg img { object-position: 30% 50%; }    /* keeps the couple's faces clear of the heading */
+  .sp-in > p { display: none; }
+  .sp-biz .sp-in { padding-top: 92px; }
+  .sp-home .sp-in { padding-top: calc(var(--sl) + 92px); }
+  .sp-stats li { padding: 0 11px; }
+  .sp-stats b { font-size: 1.02rem; }
+  .sp-stats small { font-size: 11px; }
+  .sp-go .btn { padding: 13px 18px; font-size: 15px; }
+  .sp-alt { font-size: 14px; }
+}
+@media (max-width: 389px) {      /* narrow phones: a shorter button label keeps the second link beside it */
+  .sp-w1 { display: none; }
+  .sp-w2 { display: inline; }
+}
+@media (max-width: 420px) {
+  .hp-stars { gap: 8px; font-size: 13px; }
+  .hp-stars .ic { display: none; }
+  .stars svg { width: 14px; height: 14px; }
+  .hp-score .stars svg { width: 28px; height: 28px; }
+  .sp-strip li { gap: 11px; }
+  .sp-strip .icon-tile { width: 36px; height: 36px; border-radius: 11px; }
+  .sp-strip .icon-tile .ic { width: 18px; height: 18px; }
+  .sp-strip b { font-size: 14px; }
+  .sp-strip small { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .sp-stats li { padding: 0 7px; }
+  .sp-stats b { font-size: .92rem; }
+  .sp-stats small { font-size: 10px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .hp-door, .hp-pic img, .hp-stars, .hp-go .btn .ic { transition: none; }
-  .hp-door:hover, .hp-door:focus-within, .hp-stars:hover { transform: none; }
-  .hp-door:hover .hp-pic img, .hp-door:hover .hp-go .btn .ic { transform: none; }
+  .sp, .sp-bg img, .hp-stars, .sp-go .btn .ic { transition: none; }
+  .sp:hover .sp-bg img, .sp:focus-within .sp-bg img, .sp:hover .sp-go .btn .ic { transform: none; }
+  .sp-stage:has(.sp:hover) .sp, .sp-stage:has(.sp:hover) .sp:hover { flex-grow: 1; }
 }
 
 footer::before { display: none; }
@@ -476,8 +569,6 @@ footer::before { display: none; }
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 01-1 1h-11a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M13.5 3v5h5M9 13h6M9 16.5h6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.02 6.65.95-4.82 4.67 1.15 6.6L12 17.5l-5.93 3.14 1.15-6.6L2.4 9.37l6.65-.95z"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 005 6.5v11A1.5 1.5 0 006.5 19h11a1.5 1.5 0 001.5-1.5V14M14 4h6v6M20 4l-9 9"/></symbol>
-    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11.4L12 4l8.5 7.4M5.8 9.6V20h12.4V9.6M10 20v-5.4h4V20"/></symbol>
-    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 20.5V8.5L12 4v16.5M12 10l8 3v7.5M2.5 20.5h19M7.5 11v.01M7.5 14.5v.01M16.2 15.5v.01"/></symbol>
   </defs>
 </svg>
 
@@ -512,76 +603,73 @@ footer::before { display: none; }
 
 <main id="main">
 
-<section class="hp-hero" id="top">
-  <div class="container">
-    <div class="hp-head">
-      <a class="hp-stars" href="#reviews"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>5-star reviews on Google</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <h1>Solar power for Irish <span>businesses and homes.</span></h1>
-      <p class="lead">We design, install and look after rooftop solar across Ireland. Businesses pay nothing upfront on a Solar PPA. Homes get SEAI grants of up to €2,400. Pick your roof.</p>
-      <div class="hp-pick">
-        <a href="./"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>Business</a>
-        <a href="residential.html"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>Home</a>
+<section class="sp-hero" id="top">
+  <div class="sp-top">
+    <a class="hp-stars" href="#reviews"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>5-star reviews on Google</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <h1>Solar power for Irish <span>businesses and homes.</span></h1>
+  </div>
+
+  <div class="sp-stage">
+    <article class="sp sp-biz">
+      <div class="sp-clip">
+        <div class="sp-bg">
+          <picture>
+            <source type="image/webp" srcset="assets/seam-roof-800.webp 800w, assets/seam-roof.webp 1400w" sizes="(max-width: 900px) 100vw, 62vw">
+            <img src="assets/seam-roof.jpg" srcset="assets/seam-roof-800.jpg 800w, assets/seam-roof.jpg 1400w" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Solar arrays on the standing-seam roof of an industrial unit, seen from above">
+          </picture>
+        </div>
+        <div class="sp-in">
+          <h2>For business</h2>
+          <p>We fund, install and operate solar on your roof. You buy the power at a fixed rate below your grid rate.</p>
+          <ul class="sp-stats">
+            <li><b>€0</b><small>upfront on a PPA</small></li>
+            <li><b>Up to 50%</b><small>below grid rates</small></li>
+            <li><b>4+ years</b><small>typical payback</small></li>
+          </ul>
+          <div class="sp-go">
+            <a class="btn btn-primary btn-lg" href="./"><span class="sp-w1">See business solar</span><span class="sp-w2">Business solar</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="sp-alt" href="solar-for-farms.html">Solar for farms <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
       </div>
-    </div>
+    </article>
 
-    <div class="hp-doors">
-      <article class="hp-door">
-        <div class="hp-pic">
+    <article class="sp sp-home">
+      <div class="sp-clip">
+        <div class="sp-bg">
           <picture>
-            <source type="image/webp" srcset="assets/seam-roof-800.webp 800w, assets/seam-roof.webp 1400w" sizes="(max-width: 900px) 92vw, 560px">
-            <img src="assets/seam-roof-800.jpg" srcset="assets/seam-roof-800.jpg 800w, assets/seam-roof.jpg 1400w" sizes="(max-width: 900px) 92vw, 560px" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Solar arrays on the standing-seam roof of an industrial unit, seen from above">
+            <source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 62vw">
+            <img src="assets/home/homes-owners-1800.jpg" width="1800" height="1200" fetchpriority="high" decoding="async" alt="A couple chatting on the lawn in front of their home, which has solar panels on the roof">
           </picture>
-          <div class="hp-cap">
-            <span class="hp-tag"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>For business</span>
-            <h2>Solar for your business</h2>
-          </div>
         </div>
-        <div class="hp-body">
-          <p>We fund, install and operate solar on your roof, and you buy the power at a fixed rate below your grid rate. Prefer to own it? We do capex installs too.</p>
-          <ul class="hp-list">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>€0 upfront on a Solar PPA</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Up to 50% below grid rates from day one</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Or buy the system: 4+ years typical payback</li>
+        <div class="sp-in">
+          <h2>For your home</h2>
+          <p>Panels, batteries and hot water diverters, designed and fitted by Aura Energy.</p>
+          <ul class="sp-stats">
+            <li><b>Up to €2,400</b><small>in SEAI grants</small></li>
+            <li><b>1 minute</b><small>free estimate</small></li>
+            <li><b>1 day</b><small>typical fit</small></li>
           </ul>
-          <div class="hp-go">
-            <a class="btn btn-primary" href="./">See business solar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="hp-alt" href="solar-for-farms.html">Solar for farms <svg class="ic" aria-hidden="true" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
+          <div class="sp-go">
+            <a class="btn btn-primary btn-lg" href="residential.html"><span class="sp-w1">See home solar</span><span class="sp-w2">Home solar</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="sp-alt" href="residential.html#estimate">Get your estimate <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-      </article>
+      </div>
+      <span class="sp-seam" aria-hidden="true"></span>
+      <span class="sp-or" aria-hidden="true">or</span>
+    </article>
+  </div>
 
-      <article class="hp-door">
-        <div class="hp-pic">
-          <picture>
-            <source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 900px) 92vw, 560px">
-            <img class="at-home" src="assets/home/homes-owners-1800.jpg" width="1800" height="1200" decoding="async" alt="A couple chatting on the lawn in front of their home, which has solar panels on the roof">
-          </picture>
-          <div class="hp-cap">
-            <span class="hp-tag"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg>For your home</span>
-            <h2>Solar for your home</h2>
-          </div>
-        </div>
-        <div class="hp-body">
-          <p>Panels, batteries and hot water diverters, designed and fitted by Aura Energy. See what your roof could do in about a minute.</p>
-          <ul class="hp-list">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>SEAI grants of up to €2,400</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A free online estimate in about a minute</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A fixed written price after a free home survey</li>
-          </ul>
-          <div class="hp-go">
-            <a class="btn btn-primary" href="residential.html">See home solar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="hp-alt" href="residential.html#estimate">Get your estimate <svg class="ic" aria-hidden="true" style="width:15px;height:15px"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
-      </article>
+  <div class="sp-strip">
+    <div class="container">
+      <ul aria-label="True of every Aura Energy job">
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div><div><b>100% Irish owned</b><small>Based in Dublin</small></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>SEAI registered</b><small>Partner installers</small></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-panel-sun"/></svg></div><div><b>Tier 1 equipment</b><small>Panels and inverters</small></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div><div><b>Free quote</b><small>No obligation</small></div></li>
+      </ul>
     </div>
-
-    <ul class="hp-trust" aria-label="Why people choose Aura Energy">
-      <li><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg>100% Irish owned</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg>SEAI registered partner installers</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-panel-sun"/></svg>Tier 1 panels and inverters</li>
-      <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Free quote, no obligation</li>
-    </ul>
   </div>
 </section>
 

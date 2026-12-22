@@ -158,6 +158,23 @@ It is kept out of search results on purpose.
 - **WhatsApp and phone** point at Martin's mobile, as on the Homes page (search for `wa.me`
   and `tel:`).
 
+## A front page for business and home (draft)
+
+`public/welcome.html` is one front page for both audiences: two doors (business, home), the
+Google reviews, four reasons that hold for both, and one "get a free quote" band.
+
+- **Not the front page yet.** `public/index.html` is still the business page and still what
+  `auraenergy.ie/` shows. `welcome.html` is not linked from anywhere, is `noindex` and is not in
+  the sitemap. It can be seen at `auraenergy.ie/welcome` once uploaded.
+- **Making it the front page** means: the business page moves to its own address (for example
+  `/business`), `welcome.html` becomes `index.html`, and every "Business" link, the header
+  switch, the sitemap, the page titles for search and the assistant's briefing change with it.
+  Do it in one go, and take the `noindex` off.
+- **Google reviews.** The page says "5-star reviews on Google" and links to Aura's Google
+  profile (`https://maps.app.goo.gl/bnjG6ArLfeoctdyo6`, the same link reviews.auraenergy.ie
+  uses). It shows no score, no count and no quotes; add those only from the real profile.
+- **Phone** points at Martin's mobile, like the rest of the site (search for `tel:`).
+
 ## WhatsApp on the Homes page
 
 `public/residential.html` has a "get a quote on WhatsApp" link in the hero, a WhatsApp card under

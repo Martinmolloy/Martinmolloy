@@ -155,8 +155,9 @@ It is kept out of search results on purpose.
   PageView, ViewContent when the quiz is started and Lead when a request is sent. When you
   switch it on, add the Meta Pixel to "Cookies and tracking" in `public/privacy.html`.
 - **Numbers.** The estimate uses the same model as `public/residential.html`; change both together.
-- **WhatsApp and phone** point at Martin's mobile, as on the Homes page (search for `wa.me`
-  and `tel:`).
+- **Phone** is the business line, 085 244 5933 (`tel:+353852445933`). **WhatsApp** still points
+  at Martin's mobile, as on the Homes page (search for `wa.me`). The live page at
+  quiz.auraenergy.ie keeps the old call number until its Worker is redeployed with a newer `REV`.
 
 ## A front page for business and home (draft)
 
@@ -182,13 +183,14 @@ so **when a grant figure or an answer changes there, change it here too** (searc
 - **Google reviews.** The page says "5-star reviews on Google" and links to Aura's Google
   profile (`https://maps.app.goo.gl/bnjG6ArLfeoctdyo6`, the same link reviews.auraenergy.ie
   uses). It shows no score, no count and no quotes; add those only from the real profile.
-- **Phone** points at Martin's mobile, like the rest of the site (search for `tel:`).
+- **Phone** is the business line, 085 244 5933, like the rest of the site (search for `tel:`).
 
 ## WhatsApp on the Homes page
 
 `public/residential.html` has a "get a quote on WhatsApp" link in the hero, a WhatsApp card under
 the estimate, a link in the FAQ intro and a round button on phones. All four use the same
-`wa.me` link, which for now points at Martin's mobile. When the WhatsApp Business number is set
+`wa.me` link, which for now points at Martin's mobile (the call buttons already use the business
+line, 085 244 5933). When WhatsApp Business is set
 up, replace `353833945937` in each `wa.me` link (search the file for `wa.me`). The privacy
 notice has a WhatsApp section.
 

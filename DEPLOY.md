@@ -138,6 +138,9 @@ It is kept out of search results on purpose.
   it needs from this public repository at one pinned commit (the Worker's `REV` setting) and keeps
   a copy in the `aura-quiz-files` KV namespace. **To publish a newer quiz page there, redeploy the
   Worker with `REV` set to the new commit.** Uploading a zip does not change the subdomain.
+  Changing only the `REV` setting is enough (the code stays as it is). A temporary every-minute
+  schedule makes the Worker copy the files in ahead of visitors and write `status/<REV>` to KV;
+  take the schedule off again once that note is there.
   Leads go straight to FormSubmit from the browser, as on the uploaded site.
 - **Address, after the move to Pages.** Once the whole site is a Pages project (below), remove
   the `aura-quiz` Worker's custom domain and add `quiz.auraenergy.ie` to the Pages project's Custom
@@ -156,8 +159,9 @@ It is kept out of search results on purpose.
   switch it on, add the Meta Pixel to "Cookies and tracking" in `public/privacy.html`.
 - **Numbers.** The estimate uses the same model as `public/residential.html`; change both together.
 - **Phone and WhatsApp** are the business line, 085 244 5933 (`tel:+353852445933` and
-  `wa.me/353852445933`). The live page at quiz.auraenergy.ie keeps the old number on both until
-  its Worker is redeployed with a newer `REV`.
+  `wa.me/353852445933`). The live page at quiz.auraenergy.ie has them too: on 27 December 2026 its
+  Worker's `REV` was moved to commit `04ae88f`, and the eleven files it serves were checked in KV
+  against the files here, byte for byte.
 
 ## A front page for business and home (draft)
 

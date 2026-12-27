@@ -162,8 +162,15 @@ It is kept out of search results on purpose.
 
 `public/welcome.html` is one front page for both audiences. The top of the page is the choice
 itself: two full-height photo doors (business, home) split by a slanted orange seam, each with
-three numbers and its own button, and the whole door opens that side of the site. Under them:
-the Google reviews, four reasons that hold for both, and one "get a free quote" band.
+three numbers and its own button, and the whole door opens that side of the site. Under them,
+in order: four photo tiles ("Four ways to go solar": Solar PPA, buy the system, farms, homes),
+the four steps, the grants for homes, businesses and farms, the Google reviews, an About block
+with the four rules, seven common questions (also in the page as FAQ structured data) and one
+"get a free quote" band.
+
+Every figure and answer on it is taken from the business page, the Homes page or the farm page,
+so **when a grant figure or an answer changes there, change it here too** (search
+`public/welcome.html` for the old figure).
 
 - **Not the front page yet.** `public/index.html` is still the business page and still what
   `auraenergy.ie/` shows. `welcome.html` is not linked from anywhere, is `noindex` and is not in

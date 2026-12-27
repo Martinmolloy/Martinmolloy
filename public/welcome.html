@@ -412,14 +412,119 @@ footer :focus-visible { outline-color: #fff; }
 .hp-rev-copy .lead { margin-bottom: 26px; font-size: 1.08rem; }
 .hp-rev-copy .btn .ic { width: 16px; height: 16px; }
 
-.hp-why .section-head { margin-inline: auto; text-align: center; }
-.hp-why .card h3 { text-wrap: balance; }
+/* ---------------- the sections under the doors */
+.hp-head { max-width: 760px; margin: 0 auto 52px; text-align: center; }
+.kicker:has(.sl3) { align-items: center; gap: 10px; }
+.sl3 { width: 21px; height: 15px; flex: none; margin-right: 0; fill: var(--orange); }
+@supports not selector(:has(a)) { .sl3 { margin-right: 10px; } }
+.hp-head h2 { margin-bottom: 16px; text-wrap: balance; }
+.hp-head .lead { margin-inline: auto; text-wrap: pretty; }
+.hp-head .lead a { color: var(--orange-text); font-weight: 700; }
+.hp-head .lead a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* four ways to go solar: photo tiles, each one a link */
+.sol-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.sol {
+  position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 450px; padding: 20px 22px 22px;
+  border-radius: 24px; overflow: hidden; background: #17171A; color: #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+}
+.sol picture { position: absolute; inset: 0; z-index: -2; }
+.sol img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
+.sol .at-home { object-position: 82% 50%; }
+.sol .at-crew { object-position: 80% 50%; }
+.sol .at-roof { object-position: 42% 50%; }
+.sol picture.zoom { transform: scale(1.4); transform-origin: 42% 100%; }
+.sol::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,11,.16) 0%, rgba(10,10,11,.14) 34%, rgba(10,10,11,.84) 68%, rgba(10,10,11,.96) 100%); }
+.sol::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+.sol-who {
+  align-self: flex-start; margin-bottom: auto; padding: 6px 12px; border-radius: 999px;
+  background: rgba(17,17,19,.6); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.3;
+}
+.sol h3 { color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
+.sol p { color: rgba(255,255,255,.86); font-size: 14.5px; line-height: 1.5; margin-bottom: 18px; }
+.sol-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; }
+.sol-go i { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
+.sol-go .ic { width: 16px; height: 16px; }
+.sol:focus-visible { outline-offset: 4px; }
+@media (hover: hover) {
+  .sol:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(15,15,16,.24); }
+  .sol:hover img { transform: scale(1.06); }
+  .sol:hover::after { transform: scaleX(1); }
+  .sol:hover .sol-go i { background: var(--orange); border-color: var(--orange); color: #0E0E0F; transform: translateX(4px); }
+}
+
+/* how it works: four steps on a dark band */
+.how { position: relative; overflow: hidden; background: #0E0E0F; }
+.how::before { content: ""; position: absolute; right: -180px; top: -220px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.2), rgba(254,80,0,0) 68%); pointer-events: none; }
+.how .container { position: relative; }
+.how .kicker { color: #FF8A52; }
+.how h2 { color: #fff; }
+.how .lead { color: rgba(255,255,255,.76); }
+.how-grid { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.how-n { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.how-n b { font-size: 2.9rem; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: var(--orange); }
+.how-n::after { content: ""; flex: 1; height: 2px; margin-right: 16px; background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,.08)); }
+.how-step:last-child .how-n::after { background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0)); }
+.how-step h3 { color: #fff; font-size: 1.22rem; margin-bottom: 9px; padding-right: 26px; }
+.how-step p { color: rgba(255,255,255,.76); font-size: 14.5px; padding-right: 28px; }
+.how-tag { display: inline-flex; margin-top: 16px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); font-size: 12px; font-weight: 700; color: rgba(255,255,255,.9); }
+
+/* grants: one big number each */
+.gr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.gr { position: relative; display: flex; flex-direction: column; padding: 28px 28px 26px; border-radius: 24px; border: 1px solid var(--line); background: #fff; box-shadow: var(--shadow); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.gr.dark { background: var(--ink); border-color: var(--ink); }
+.gr-for { align-self: flex-start; margin-bottom: 28px; padding: 6px 12px; border-radius: 999px; background: var(--orange-soft); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--orange-text); }
+.gr.dark .gr-for { background: rgba(254,80,0,.18); color: #FF9A6A; }
+.gr-pre { font-size: 14px; font-weight: 700; color: var(--muted); }
+.gr.dark .gr-pre { color: rgba(255,255,255,.72); }
+.gr-n { margin: 2px 0 18px; font-size: clamp(2.6rem, 4.5vw, 3.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: 1.02; color: var(--orange); }
+.gr h3 { font-size: 1.14rem; margin-bottom: 8px; }
+.gr.dark h3 { color: #fff; }
+.gr p { font-size: 14.5px; margin-bottom: 22px; }
+.gr.dark p { color: rgba(255,255,255,.76); }
+.gr-link { margin-top: auto; display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 700; color: var(--orange-text); }
+.gr.dark .gr-link { color: #FF9A6A; }
+.gr-link .ic { width: 15px; height: 15px; transition: transform .25s var(--ease); }
+.gr-link::after { content: ""; position: absolute; inset: 0; border-radius: 24px; }      /* the whole card is the link */
+.gr.dark :focus-visible { outline-color: #fff; }
+@media (hover: hover) {
+  .gr:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+  .gr.dark:hover { border-color: var(--ink); }
+  .gr:hover .gr-link .ic { transform: translateX(4px); }
+}
+.gr-note { max-width: 780px; margin: 28px auto 0; text-align: center; font-size: 13px; color: var(--muted); text-wrap: pretty; }
+
+.hp-cta { padding: 76px 0 96px; }
+
+/* about: the van, and the four rules */
+.ab { display: grid; grid-template-columns: 1.02fr .98fr; gap: 72px; align-items: center; }
+.ab .p-media img { aspect-ratio: 4 / 3; }
+.ab h2 { margin-bottom: 16px; text-wrap: balance; }
+.ab-rules { list-style: none; display: grid; gap: 16px; margin: 26px 0 30px; }
+.ab-rules li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 14px; align-items: start; }
+.ab-rules .ic { width: 26px; height: 26px; padding: 6px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); stroke-width: 3; }
+.ab-rules b { display: block; font-size: 15.5px; line-height: 1.35; }
+.ab-rules span { display: block; font-size: 14.5px; color: var(--muted); line-height: 1.5; }
+
+/* sections ease in as they come into view; the script takes the classes off again afterwards */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-on .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+  .rv-on .rv.in { opacity: 1; transform: none; }
+}
 
 /* this page has no Business / Home switch, so the menu fits sooner */
 @media (min-width: 1000px) and (max-width: 1179px) {
   .nav-links { display: flex; gap: 24px; }
   .nav-small { display: none; }
   .mobile-menu.open { display: none; }
+}
+@media (max-width: 1099px) {
+  .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sol { min-height: 360px; }
+  .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
+  .how-step:nth-child(2) .how-n::after { background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0)); }
+  .ab { gap: 48px; }
 }
 @media (max-width: 1099px) and (min-width: 901px) {
   .sp-biz .sp-in { padding-right: calc(var(--sl) + 20px); }
@@ -458,6 +563,12 @@ footer :focus-visible { outline-color: #fff; }
   .sp-strip li { padding: 18px 0 18px 18px; }
   .sp-strip li:nth-child(odd) { border-left: 0; padding-left: 0; }
   .sp-strip li:nth-child(n+3) { border-top: 1px solid rgba(255,255,255,.1); }
+  .hp-head { margin-bottom: 38px; }
+  .hp-cta { padding: 56px 0 72px; }
+  .gr-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+  .gr-for { margin-bottom: 20px; }
+  .ab { grid-template-columns: minmax(0, 1fr); gap: 52px; }
+  .ab .p-media { max-width: 620px; }
   .hp-rev { grid-template-columns: minmax(0, 1fr); }
   .hp-score { padding: 36px 28px; }
   .hp-rev-copy { padding: 34px 28px 36px; }
@@ -465,14 +576,22 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 720px) {
   .hp-score .stars svg { width: 28px; height: 28px; }
   .hp-rev-copy .btn { width: 100%; padding-inline: 18px; white-space: normal; text-align: center; }
-  .hp-why .section-head { margin-bottom: 34px; }
-  .hp-why .cards { gap: 12px; }
-  .hp-why .card { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 16px; align-items: start; padding: 20px 18px; }
-  .hp-why .card .icon-tile { grid-row: 1 / span 2; width: 46px; height: 46px; border-radius: 14px; margin-bottom: 0; }
-  .hp-why .card .icon-tile .ic { width: 22px; height: 22px; }
-  .hp-why .card h3 { margin-bottom: 5px; }
 }
 @media (max-width: 599px) {
+  .sol-grid { gap: 12px; }
+  .sol { min-height: 216px; padding: 14px 14px 14px; border-radius: 20px; }
+  .sol p, .sol-go span { display: none; }
+  .sol h3 { font-size: 1.12rem; margin-bottom: 0; padding-right: 44px; }
+  .sol-who { font-size: 10px; padding: 5px 10px; }
+  .sol-go { position: absolute; right: 12px; bottom: 12px; }
+  .sol-go i { width: 32px; height: 32px; }
+  .how-grid { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
+  .how-n { margin-bottom: 14px; }
+  .how-n b { font-size: 2.4rem; }
+  .how-step:nth-child(n) .how-n::after { background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0)); margin-right: 0; }
+  .how-step h3, .how-step p { padding-right: 0; }
+  .gr { padding: 24px 22px 22px; }
+  .ab .p-media-tag { left: 12px; }
   .sp-home .sp-bg img { object-position: 30% 50%; }    /* keeps the couple's faces clear of the heading */
   .sp-in > p { display: none; }
   .sp-biz .sp-in { padding-top: 92px; }
@@ -568,6 +687,7 @@ footer::before { display: none; }
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 004 0"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 3h7.5l4.5 4.5V20a1 1 0 01-1 1h-11a1 1 0 01-1-1V4a1 1 0 011-1z"/><path d="M13.5 3v5h5M9 13h6M9 16.5h6"/></symbol>
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.02 6.65.95-4.82 4.67 1.15 6.6L12 17.5l-5.93 3.14 1.15-6.6L2.4 9.37l6.65-.95z"/></symbol>
+    <symbol id="i-slashes" viewBox="0 0 139 100"><path d="M0 100L44.44 0H61.11L16.67 100zM38.89 100L83.33 0H100L55.56 100zM77.78 100L122.22 0H138.89L94.45 100z"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 005 6.5v11A1.5 1.5 0 006.5 19h11a1.5 1.5 0 001.5-1.5V14M14 4h6v6M20 4l-9 9"/></symbol>
   </defs>
 </svg>
@@ -596,6 +716,7 @@ footer::before { display: none; }
   <a href="residential.html">Solar for your home</a>
   <a href="solar-for-farms.html">Solar for farms</a>
   <a href="about.html">About</a>
+  <a href="#grants">Grants</a>
   <a href="#reviews">Reviews</a>
   <a href="tel:+353833945937">Call now</a>
   <a href="contact.html" class="btn btn-primary">Get a quote</a>
@@ -673,6 +794,119 @@ footer::before { display: none; }
   </div>
 </section>
 
+<section class="section" id="solutions">
+  <div class="container">
+    <div class="hp-head rv">
+      <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>What we do</div>
+      <h2>Four ways to go solar</h2>
+      <p class="lead">Pick the one that fits your roof and how you would like to pay.</p>
+    </div>
+    <div class="sol-grid">
+      <a class="sol rv" style="--d:0" href="./#models">
+        <picture class="zoom"><source type="image/webp" srcset="assets/why-roof-640.webp 640w, assets/why-roof-1000.webp 1000w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-roof" src="assets/why-roof-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt=""></picture>
+        <span class="sol-who">Business</span>
+        <h3>Solar PPA</h3>
+        <p>We fund, install and run it. You buy the power at a fixed rate below your grid rate.</p>
+        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+      </a>
+      <a class="sol rv" style="--d:1" href="./#models">
+        <picture><source type="image/webp" srcset="assets/jobs-crew-640.webp 640w, assets/jobs-crew-960.webp 960w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-crew" src="assets/jobs-crew-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt=""></picture>
+        <span class="sol-who">Business</span>
+        <h3>Buy the system</h3>
+        <p>Own it outright, with grants and tax relief. 4+ years typical payback.</p>
+        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+      </a>
+      <a class="sol rv" style="--d:2" href="solar-for-farms.html">
+        <picture><source type="image/webp" srcset="assets/farm-bg-900.webp 900w, assets/farm-bg-1800.webp 1800w" sizes="(max-width: 1099px) 46vw, 280px"><img src="assets/farm-bg-1800.jpg" width="1800" height="1066" loading="lazy" decoding="async" alt=""></picture>
+        <span class="sol-who">Farms</span>
+        <h3>Solar for farms</h3>
+        <p>Sized to the farm, with TAMS grants paying 60% of approved costs.</p>
+        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+      </a>
+      <a class="sol rv" style="--d:3" href="residential.html">
+        <picture><source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-home" src="assets/home/homes-owners-1800.jpg" width="1800" height="1000" loading="lazy" decoding="async" alt=""></picture>
+        <span class="sol-who">Homes</span>
+        <h3>Home solar</h3>
+        <p>Panels, batteries and hot water diverters, with SEAI grants of up to €2,400.</p>
+        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section how" id="how">
+  <div class="container">
+    <div class="hp-head rv">
+      <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>How it works</div>
+      <h2>Four steps from first call to first savings</h2>
+      <p class="lead">The same four steps, for a warehouse or a family home.</p>
+    </div>
+    <ol class="how-grid">
+      <li class="how-step rv" style="--d:0">
+        <div class="how-n"><b>01</b></div>
+        <h3>Tell us about your roof</h3>
+        <p>Ask for a business quote, or get a home estimate online in about a minute.</p>
+        <span class="how-tag">Free</span>
+      </li>
+      <li class="how-step rv" style="--d:1">
+        <div class="how-n"><b>02</b></div>
+        <h3>A free survey</h3>
+        <p>We check your roof, your electricity use and your connection, then give you real numbers to decide on.</p>
+        <span class="how-tag">No obligation</span>
+      </li>
+      <li class="how-step rv" style="--d:2">
+        <div class="how-n"><b>03</b></div>
+        <h3>Designed and installed</h3>
+        <p>A system sized to how you use power, fitted by certified electricians and notified to ESB Networks.</p>
+        <span class="how-tag">1 to 3 days on site</span>
+      </li>
+      <li class="how-step rv" style="--d:3">
+        <div class="how-n"><b>04</b></div>
+        <h3>Switch on and save</h3>
+        <p>Your building uses its own solar first. Live monitoring shows what your roof makes and what it saves.</p>
+        <span class="how-tag">From switch-on</span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="grants">
+  <div class="container">
+    <div class="hp-head rv">
+      <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>Grants and incentives</div>
+      <h2>The State pays for part of the roof</h2>
+      <p class="lead">There is public funding for homes, businesses and farms. We help with the applications, and approval has to be in place before any work starts.</p>
+    </div>
+    <div class="gr-grid">
+      <article class="gr rv" style="--d:0">
+        <span class="gr-for">Homes</span>
+        <div class="gr-pre">Up to</div>
+        <div class="gr-n">€2,400</div>
+        <h3>SEAI home solar grant</h3>
+        <p>Up to €1,800 for solar panels, plus €600 for a battery of 5 kWh or more. For homes built and lived in before 2025.</p>
+        <a class="gr-link" href="residential.html#faq">Home grants <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="gr rv dark" style="--d:1">
+        <span class="gr-for">Businesses</span>
+        <div class="gr-pre">Up to</div>
+        <div class="gr-n">€325,200</div>
+        <h3>SEAI Non-Domestic Microgen</h3>
+        <p>The main business scheme, paid per kWp on a sliding scale for systems up to 1,000 kWp. Businesses can also write off the full cost against tax in year one.</p>
+        <a class="gr-link" href="./#grants">Business grants <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+      <article class="gr rv" style="--d:2">
+        <span class="gr-for">Farms</span>
+        <div class="gr-pre">A grant of</div>
+        <div class="gr-n">60%</div>
+        <h3>TAMS 3 solar</h3>
+        <p>Pays 60% of approved costs, up to €54,000 in grant, for systems sized to the farm&rsquo;s own yearly use.</p>
+        <a class="gr-link" href="solar-for-farms.html">Farm grants <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </article>
+    </div>
+    <p class="gr-note">The business figure is SEAI&rsquo;s enhanced rate for applications made between 6 October 2026 and 6 July 2027. Schemes change, and only one grant can go on any one system, so treat these figures as a guide. We confirm what applies to you before you sign anything.</p>
+  </div>
+</section>
+
 <section class="section tint" id="reviews">
   <div class="container">
     <div class="hp-rev">
@@ -682,7 +916,7 @@ footer::before { display: none; }
         <small>reviews on Google</small>
       </div>
       <div class="hp-rev-copy">
-        <div class="kicker">Google reviews</div>
+        <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>Google reviews</div>
         <h2>Don&rsquo;t take our word for it</h2>
         <p class="lead">Our customers leave us 5-star reviews on Google. Have a read of what they say before you get in touch.</p>
         <a class="btn btn-ghost" href="https://maps.app.goo.gl/bnjG6ArLfeoctdyo6" target="_blank" rel="noopener">Read our Google reviews <svg class="ic" aria-hidden="true"><use href="#i-ext"/></svg><span class="sr-only"> (opens in a new tab)</span></a>
@@ -691,25 +925,75 @@ footer::before { display: none; }
   </div>
 </section>
 
-<section class="section hp-why" id="why">
+<section class="section" id="about">
   <div class="container">
-    <div class="section-head">
-      <div class="kicker">Why Aura</div>
-      <h2>The same care on every roof</h2>
-      <p class="lead" style="margin-inline:auto">Whether it is a factory or a family home, we work to the same standards.</p>
-    </div>
-    <div class="cards">
-      <div class="card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div><h3>Looked after, start to finish</h3><p>We design your system, install it and look after it, and we help with the grant and grid paperwork.</p></div>
-      <div class="card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><h3>Registered and compliant</h3><p>Our partner installers are SEAI registered, and every install is notified to ESB Networks.</p></div>
-      <div class="card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-panel-sun"/></svg></div><h3>Tier 1 equipment</h3><p>Tier 1 panels and inverters from established makers, each backed by the manufacturer&rsquo;s own warranty.</p></div>
-      <div class="card"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></div><h3>See every unit</h3><p>Live monitoring comes as standard, so you can see what your roof is making and what it is saving you.</p></div>
+    <div class="ab">
+      <div class="p-media rv">
+        <picture>
+          <source type="image/webp" srcset="assets/about-van-900.webp 900w, assets/about-van-1800.webp 1800w" sizes="(max-width: 900px) 92vw, 560px">
+          <img src="assets/about-van-1800.jpg" width="1800" height="1200" loading="lazy" decoding="async" alt="An Aura Energy van parked on a Georgian street in Dublin">
+        </picture>
+        <div class="p-media-tag"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-handshake"/></svg></div><div><b>100% Irish owned</b><small>Dublin-based, working nationwide</small></div></div>
+      </div>
+      <div class="rv" style="--d:1">
+        <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>About Aura</div>
+        <h2>Built to put Irish roofs to work</h2>
+        <p class="lead">We design, install and look after the whole system. These are the four rules we don&rsquo;t bend, on every system we build.</p>
+        <ul class="ab-rules">
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Straight numbers</b><span>A free survey replaces every estimate before you sign anything.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Sized to your site</b><span>Designed around the power you use, not how many panels we can fit.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>Built properly</b><span>Tier 1 equipment, vetted crews and a structural check before a single panel goes up.</span></div></li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><div><b>There for the long run</b><span>Solar lasts 25 years and more, so we stay on hand after switch-on.</span></div></li>
+        </ul>
+        <a class="btn btn-ghost" href="about.html">About Aura <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section tint" id="faq">
   <div class="container">
-    <div class="cta-band">
+    <div class="hp-head rv">
+      <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>Common questions</div>
+      <h2>Quick answers before you start</h2>
+      <p class="lead">There is more on each side of the site: <a href="./#faq">business questions</a> and <a href="residential.html#faq">home questions</a>.</p>
+    </div>
+    <div class="faq-wrap">
+      <details class="faq rv">
+        <summary>What is a Solar PPA?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">We fund, install, own and maintain a solar system on your roof. You buy the electricity it produces at a fixed rate per kWh, set below your grid rate, so you save from day one with nothing to pay upfront.</div>
+      </details>
+      <details class="faq rv">
+        <summary>Should a business choose the PPA or buy the system?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Choose the PPA to save without spending capital or carrying maintenance risk. Buy outright if you have the capital and want the biggest lifetime return, helped by SEAI grants and the Accelerated Capital Allowance. We quote both side by side.</div>
+      </details>
+      <details class="faq rv">
+        <summary>How much is the SEAI grant for a home?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Up to €1,800 for solar panels, plus €600 for a battery of 5 kWh or more, so up to €2,400 for both. Your home needs to have been built and lived in before 2025. The grant must be approved before any work starts, and your home needs a BER once the panels are fitted. We&rsquo;ll walk you through it.</div>
+      </details>
+      <details class="faq rv">
+        <summary>Does solar work in Irish weather?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Yes. Panels run on daylight, not heat, so they keep working on cloudy days. They make most of their power from April to September and less in winter, and your estimate allows for that.</div>
+      </details>
+      <details class="faq rv">
+        <summary>How long does it take?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Fitting a home system usually takes about a day. Most business sites go from survey to switch-on in 6 to 10 weeks, with 1 to 3 days on site.</div>
+      </details>
+      <details class="faq rv">
+        <summary>Do I need planning permission?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Most homes don&rsquo;t. Since 2022, solar panels on house roofs are exempt from planning permission in most cases, and most commercial rooftop systems are exempt too. Protected structures, some conservation areas and areas near airports can have limits, and we check this at your survey.</div>
+      </details>
+      <details class="faq rv">
+        <summary>Can I sell the power I don&rsquo;t use?<span class="fx" aria-hidden="true"><svg class="ic"><use href="#i-plus"/></svg></span></summary>
+        <div class="faq-body">Yes. Under the Clean Export Guarantee, your electricity supplier pays you for the power you send to the grid, and rates vary by supplier. We design for using your own power first and exporting second.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section hp-cta">
+  <div class="container">
+    <div class="cta-band rv">
       <div>
         <h2>Tell us about your roof</h2>
         <p>Get a free quote for your business or your home, with no obligation. We reply within one business day.</p>
@@ -721,6 +1005,70 @@ footer::before { display: none; }
     </div>
   </div>
 </section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is a Solar PPA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We fund, install, own and maintain a solar system on your roof. You buy the electricity it produces at a fixed rate per kWh, set below your grid rate, so you save from day one with nothing to pay upfront."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Should a business choose the PPA or buy the system?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Choose the PPA to save without spending capital or carrying maintenance risk. Buy outright if you have the capital and want the biggest lifetime return, helped by SEAI grants and the Accelerated Capital Allowance. We quote both side by side."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much is the SEAI grant for a home?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to €1,800 for solar panels, plus €600 for a battery of 5 kWh or more, so up to €2,400 for both. Your home needs to have been built and lived in before 2025. The grant must be approved before any work starts, and your home needs a BER once the panels are fitted. We’ll walk you through it."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does solar work in Irish weather?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Panels run on daylight, not heat, so they keep working on cloudy days. They make most of their power from April to September and less in winter, and your estimate allows for that."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long does it take?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Fitting a home system usually takes about a day. Most business sites go from survey to switch-on in 6 to 10 weeks, with 1 to 3 days on site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need planning permission?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Most homes don’t. Since 2022, solar panels on house roofs are exempt from planning permission in most cases, and most commercial rooftop systems are exempt too. Protected structures, some conservation areas and areas near airports can have limits, and we check this at your survey."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I sell the power I don’t use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Under the Clean Export Guarantee, your electricity supplier pays you for the power you send to the grid, and rates vary by supplier. We design for using your own power first and exporting second."
+      }
+    }
+  ]
+}
+</script>
 
 </main>
 
@@ -960,5 +1308,21 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
 })();
 </script>
 <script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
+<script>
+/* sections ease in as they scroll into view. Without this script, or with reduced motion, they are simply there */
+(function () {
+  var els = document.querySelectorAll('.rv');
+  if (!els.length || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('rv-on');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target; io.unobserve(el); el.classList.add('in');
+      setTimeout(function () { el.classList.remove('rv', 'in'); }, 1500);     // hand hover effects back to the element
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+  els.forEach(function (el) { io.observe(el); });
+})();
+</script>
 </body>
 </html>

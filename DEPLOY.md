@@ -155,9 +155,9 @@ It is kept out of search results on purpose.
   PageView, ViewContent when the quiz is started and Lead when a request is sent. When you
   switch it on, add the Meta Pixel to "Cookies and tracking" in `public/privacy.html`.
 - **Numbers.** The estimate uses the same model as `public/residential.html`; change both together.
-- **Phone** is the business line, 085 244 5933 (`tel:+353852445933`). **WhatsApp** still points
-  at Martin's mobile, as on the Homes page (search for `wa.me`). The live page at
-  quiz.auraenergy.ie keeps the old call number until its Worker is redeployed with a newer `REV`.
+- **Phone and WhatsApp** are the business line, 085 244 5933 (`tel:+353852445933` and
+  `wa.me/353852445933`). The live page at quiz.auraenergy.ie keeps the old number on both until
+  its Worker is redeployed with a newer `REV`.
 
 ## A front page for business and home (draft)
 
@@ -189,10 +189,11 @@ so **when a grant figure or an answer changes there, change it here too** (searc
 
 `public/residential.html` has a "get a quote on WhatsApp" link in the hero, a WhatsApp card under
 the estimate, a link in the FAQ intro and a round button on phones. All four use the same
-`wa.me` link, which for now points at Martin's mobile (the call buttons already use the business
-line, 085 244 5933). When WhatsApp Business is set
-up, replace `353833945937` in each `wa.me` link (search the file for `wa.me`). The privacy
-notice has a WhatsApp section.
+`wa.me/353852445933` link, the business line (085 244 5933), which needs WhatsApp Business
+set up on that number to work. The QR code in the WhatsApp card has the number built in: it is an
+inline SVG that opens `https://wa.me/353852445933`, so **if the number ever changes, remake the
+QR as well as the links** (any QR generator, error level M, pasted in as the path). The contact
+page and the quiz use the same number. The privacy notice has a WhatsApp section.
 
 ## Working on it
 

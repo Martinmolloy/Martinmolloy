@@ -263,6 +263,55 @@ test('without JavaScript the visitor gets a short page back, never the address',
   assert.match(html, /check the form/);
 });
 
+test('the page sent back without JavaScript is locked down: no scripts, frames or forms', async () => {
+  fakeFormSubmit();
+  const res = await onRequestPost({ request: post(QUOTE, { accept: 'text/html' }), env: ENV });
+  const csp = res.headers.get('content-security-policy');
+  assert.match(csp, /default-src 'none'/);
+  assert.match(csp, /frame-ancestors 'none'/);
+  assert.match(csp, /form-action 'none'/);
+  assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(res.headers.get('x-frame-options'), 'DENY');
+  const html = await res.text();
+  assert.equal(/<script|<iframe|<form|<img/i.test(html), false);
+});
+
+test('a post too big to be a real enquiry is refused without being read or sent', async () => {
+  fakeFormSubmit();
+  // 1. it says how big it is: nothing is read
+  let pulled = 0;
+  const headers = { Accept: 'application/json', Origin: 'https://aura-energy.pages.dev', 'Content-Type': 'application/x-www-form-urlencoded' };
+  let res = await onRequestPost({ env: ENV, request: new Request('https://aura-energy.pages.dev/api/enquiry', {
+    method: 'POST', duplex: 'half',
+    headers: { ...headers, 'CF-Connecting-IP': '198.51.100.201', 'Content-Length': String(40 * 1024 * 1024) },
+    body: new ReadableStream({ pull(c) { pulled++; c.enqueue(new Uint8Array(1024)); c.close(); } }),
+  }) });
+  assert.equal(res.status, 413);
+  assert.deepEqual(await res.json(), { error: 'too_large' });
+  assert.equal(pulled <= 1, true);
+
+  // 2. it does not say: reading stops just past the limit, long before the end
+  let chunks = 0;
+  const chunk = new Uint8Array(1024 * 1024);
+  res = await onRequestPost({ env: ENV, request: new Request('https://aura-energy.pages.dev/api/enquiry', {
+    method: 'POST', duplex: 'half',
+    headers: { ...headers, 'CF-Connecting-IP': '198.51.100.202' },
+    body: new ReadableStream({ pull(c) { if (++chunks > 60) c.close(); else c.enqueue(chunk); } }),
+  }) });
+  assert.equal(res.status, 413);
+  assert.equal(chunks < 20, true, `read ${chunks} MB of a 60 MB post`);
+  assert.equal(calls.length, 0);
+
+  // without JavaScript the visitor gets a page that says so
+  res = await onRequestPost({ env: ENV, request: new Request('https://aura-energy.pages.dev/api/enquiry', {
+    method: 'POST', duplex: 'half',
+    headers: { ...headers, Accept: 'text/html', 'CF-Connecting-IP': '198.51.100.203', 'Content-Length': String(40 * 1024 * 1024) },
+    body: new ReadableStream({ pull(c) { c.close(); } }),
+  }) });
+  assert.equal(res.status, 413);
+  assert.match(await res.text(), /too big to send/);
+});
+
 test('SITE_URL sets the page FormSubmit sees', async () => {
   fakeFormSubmit();
   await onRequestPost({ request: post(QUOTE), env: { ...ENV, SITE_URL: 'https://www.auraenergy.ie/' } });

@@ -18,10 +18,10 @@
 // The page sends each form with fetch and gets JSON back:
 //   { "ok": true, "form": "quote" }
 //   { "error": "invalid", "fields": ["email"] }       a required field is missing or wrong
-//   { "error": "busy" | "forbidden" | "unavailable" }
+//   { "error": "busy" | "forbidden" | "unavailable" | "too_large" }
 // Without JavaScript the browser posts the form normally and gets a short page back.
 
-import { originAllowed, rateLimiter, json } from '../../lib/request-guards.js';
+import { originAllowed, rateLimiter, readCapped, json } from '../../lib/request-guards.js';
 
 const DEFAULT_SITE = 'https://auraenergy.ie/';
 const FORMSUBMIT = 'https://formsubmit.co/ajax/';
@@ -111,6 +111,7 @@ const LONG_FIELDS = new Set(['message', 'estimate']);
 const MAX_FILES = 3;
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const MAX_TOTAL_BYTES = 10 * 1024 * 1024;
+const MAX_BODY_BYTES = MAX_TOTAL_BYTES + 512 * 1024;   // the bills plus the form's text; a bigger post is not read
 const FILE_TYPES = /^(application\/pdf|image\/(jpeg|png|webp|heic|heif))$/;
 const FILE_EXT = /\.(pdf|jpe?g|png|webp|heic|heif)$/i;
 const VISIT_SITES = new Set(['Farm', 'Factory or warehouse', 'Retail', 'Office', 'Hotel or hospitality', 'School or community', 'Other']);
@@ -130,7 +131,8 @@ export async function onRequestPost({ request, env }) {
     return reply({ error: 'busy' }, 429);
   }
 
-  const { data, files } = await readBody(request);
+  const { data, files, tooBig } = await readBody(request);
+  if (tooBig) return reply({ error: 'too_large' }, 413);
   const name = data && Object.hasOwn(FORMS, data.form) ? data.form : null;
   if (!name) return reply({ error: 'invalid', fields: [] }, 400);
   const form = FORMS[name];
@@ -227,14 +229,17 @@ function safeName(name, i) {
 // Form posts (with or without JavaScript) and JSON both work. Text values are kept, and files
 // sent as "bills" are passed back separately; anything else is dropped.
 async function readBody(request) {
+  const bytes = await readCapped(request, MAX_BODY_BYTES);
+  if (!bytes) return { data: null, files: [], tooBig: true };
   try {
-    if ((request.headers.get('Content-Type') || '').includes('application/json')) {
-      const body = await request.json();
+    const type = request.headers.get('Content-Type') || '';
+    if (type.includes('application/json')) {
+      const body = JSON.parse(new TextDecoder().decode(bytes));
       return { data: body && typeof body === 'object' && !Array.isArray(body) ? body : null, files: [] };
     }
     const out = {};
     const files = [];
-    for (const [key, value] of await request.formData()) {
+    for (const [key, value] of await new Response(bytes, { headers: { 'Content-Type': type } }).formData()) {
       if (typeof value === 'string') {
         if (!(key in out)) out[key] = value;
       } else if (key === 'bills' && value && value.size > 0) {
@@ -262,7 +267,9 @@ function page(body, status) {
     ? 'The team will be in touch within one business day.'
     : body && body.error === 'invalid'
       ? 'Some details were missing or not quite right. Please go back and check the form.'
-      : 'Please try again in a few minutes, or email info@auraenergy.ie.';
+      : body && body.error === 'too_large'
+        ? 'That was too big to send. Please go back and attach smaller files, or email them to info@auraenergy.ie.'
+        : 'Please try again in a few minutes, or email info@auraenergy.ie.';
   const html = `<!doctype html>
 <html lang="en-IE">
 <head>
@@ -288,6 +295,14 @@ a { color: #B83A0A; font-weight: 600; }
 </html>`;
   return new Response(html, {
     status,
-    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      // This page has its own styles and one link, nothing else: no scripts, frames or forms.
+      'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'DENY',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+    },
   });
 }

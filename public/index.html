@@ -810,7 +810,7 @@ footer::before {
 .agent__bar { display: flex; align-items: center; gap: 11px; padding: 13px 14px; border-bottom: 1px solid rgba(241,238,231,.1); }
 .agent__ava { width: 34px; height: 34px; border-radius: 50%; flex: none; overflow: hidden; }
 .agent__id b { display: block; font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1.3; }
-.agent__id .agent__tag { display: inline-block; vertical-align: 1px; margin-left: 6px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; color: rgba(241,238,231,.75); border: 1px solid rgba(241,238,231,.25); border-radius: 999px; padding: 0 7px; }
+.agent__id .agent__tag { display: inline-block; vertical-align: 1px; margin-left: 6px; font-size: 11px; font-weight: 700; letter-spacing: .04em; line-height: 1.5; color: rgba(241,238,231,.75); border: 1px solid rgba(241,238,231,.25); border-radius: 999px; padding: 0 7px; }
 .agent__id span { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(241,238,231,.6); line-height: 1.3; }
 .agent__id i { width: 7px; height: 7px; border-radius: 50%; background: #4ADE80; font-style: normal; }
 .agent__stage { padding: clamp(30px,5vw,54px) 24px; text-align: center; }
@@ -2191,7 +2191,7 @@ p.agent__note { font-size: 11.5px; color: rgba(241,238,231,.45); text-align: cen
 </section>
 
 <!-- ============================================================ AURA AI -->
-<section class="section-sm agent-sec" id="assistant">
+<section class="section-sm agent-sec" id="assistant" hidden>
   <div class="container">
     <div class="agentframe">
       <div class="agent" id="agent">
@@ -2951,6 +2951,12 @@ const auraChat = (() => {
         input = $('agentInput'), send = $('agentSend'), mic = $('agentMic'), chips = $('agentChips'),
         status = $('agentStatus'), reset = $('agentReset');
   if (!chat) return null;
+  // The chat box stays out of sight unless the chat can answer here. On Cloudflare Pages the /api/chat function replies
+  // { ready: true } once its key is set up; anywhere else the small file public/api/chat replies { ready: false }.
+  fetch('/api/chat', { headers: { Accept: 'application/json' } })
+    .then(r => (r.ok ? r.json() : null))
+    .then(d => { if (d && d.ready) $('assistant').hidden = false; })
+    .catch(() => {});
   const GREETING = "Hi, I'm Aura AI, Aura Energy's AI assistant. Ask me anything about solar for your business: how the Solar PPA works, what you could save, grants, or how long it takes.";
   const QUOTE = '<a href="#quote">get a free quote</a>';
   const CALL = 'the <a href="tel:+353852445933">Call now</a> button';

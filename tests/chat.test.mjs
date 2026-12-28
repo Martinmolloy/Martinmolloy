@@ -2,7 +2,7 @@
 // run without an API key and cost nothing. Run with: npm test
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequestPost } from '../functions/api/chat.js';
+import { onRequestPost, onRequestGet } from '../functions/api/chat.js';
 import { AURA_SYSTEM_PROMPT } from '../lib/aura-knowledge.js';
 
 const realFetch = globalThis.fetch;
@@ -180,6 +180,37 @@ test('malformed or oversized conversations are rejected before calling the API',
     const res = await onRequestPost({ request: chatRequest(messages), env: ENV });
     assert.equal(res.status, 400, JSON.stringify(messages).slice(0, 60));
   }
+  assert.equal(calls.length, 0);
+});
+
+test('the page can ask whether the chat is switched on, and learns nothing else', async () => {
+  fakeApi(reply(['never']));
+  let res = await onRequestGet({ env: ENV });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { ready: true });
+  res = await onRequestGet({ env: {} });
+  assert.deepEqual(await res.json(), { ready: false });
+  assert.equal(calls.length, 0);
+});
+
+test('a request too big to be a chat is refused without being read', async () => {
+  fakeApi(reply(['never']));
+  const headers = { 'Content-Type': 'application/json', Origin: 'https://aura-energy.pages.dev' };
+  let res = await onRequestPost({ env: ENV, request: new Request('https://aura-energy.pages.dev/api/chat', {
+    method: 'POST', headers: { ...headers, 'CF-Connecting-IP': '203.0.113.201' },
+    body: JSON.stringify({ messages: ask('Hi'), padding: 'x'.repeat(200 * 1024) }),
+  }) });
+  assert.equal(res.status, 413);
+  assert.deepEqual(await res.json(), { error: 'too_long' });
+
+  let chunks = 0;
+  const chunk = new Uint8Array(64 * 1024);
+  res = await onRequestPost({ env: ENV, request: new Request('https://aura-energy.pages.dev/api/chat', {
+    method: 'POST', duplex: 'half', headers: { ...headers, 'CF-Connecting-IP': '203.0.113.202' },
+    body: new ReadableStream({ pull(c) { if (++chunks > 200) c.close(); else c.enqueue(chunk); } }),
+  }) });
+  assert.equal(res.status, 413);
+  assert.equal(chunks < 10, true, `read ${chunks} chunks`);
   assert.equal(calls.length, 0);
 });
 

@@ -14,7 +14,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { AURA_SYSTEM_PROMPT } from '../../lib/aura-knowledge.js';
-import { originAllowed, rateLimiter, json } from '../../lib/request-guards.js';
+import { originAllowed, rateLimiter, readCapped, json } from '../../lib/request-guards.js';
 
 // Override with the AURA_AI_MODEL environment variable (for example claude-haiku-5-5 to cut cost).
 const DEFAULT_MODEL = 'claude-opus-5-5';
@@ -22,6 +22,7 @@ const MAX_TURNS = 16;              // most recent messages kept from the browser
 const MAX_USER_CHARS = 1500;       // per visitor message (the chat box allows 1,000)
 const MAX_ASSISTANT_CHARS = 4000;  // per earlier reply sent back as context
 const MAX_TOTAL_CHARS = 16000;     // across everything sent
+const MAX_BODY_BYTES = 128 * 1024; // a request bigger than this is not read at all
 // Covers the reply and the model's thinking, which counts towards max_tokens.
 // Replies are a few sentences by design; this is a hard cost ceiling for a public endpoint.
 const MAX_TOKENS = 4096;
@@ -30,6 +31,12 @@ const RATE_MAX = 12;               // requests per visitor IP per minute
 
 // Uses a Cloudflare rate limiting binding called CHAT_LIMITER when one is configured.
 const withinRateLimit = rateLimiter({ windowMs: RATE_WINDOW_MS, max: RATE_MAX });
+
+// GET /api/chat: the page asks this before it shows the chat box, so the box only appears where
+// the chat can answer. It says nothing more than whether the chat is switched on.
+export async function onRequestGet({ env }) {
+  return json({ ready: Boolean(env.ANTHROPIC_API_KEY) }, 200);
+}
 
 export async function onRequestPost({ request, env }) {
   if (!originAllowed(request.headers.get('Origin'), request.url, env.ALLOWED_ORIGINS)) {
@@ -44,9 +51,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: 'busy' }, 429);
   }
 
+  const bytes = await readCapped(request, MAX_BODY_BYTES);
+  if (!bytes) return json({ error: 'too_long' }, 413);
   let payload;
   try {
-    payload = await request.json();
+    payload = JSON.parse(new TextDecoder().decode(bytes));
   } catch {
     return json({ error: 'invalid' }, 400);
   }

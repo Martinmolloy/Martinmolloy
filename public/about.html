@@ -343,6 +343,9 @@ footer :focus-visible { outline-color: #fff; }
   linear-gradient(90deg, rgba(10,10,12,.90) 0%, rgba(10,10,12,.76) 36%, rgba(10,10,12,.40) 66%, rgba(10,10,12,.22) 100%),
   linear-gradient(180deg, rgba(10,10,12,.30) 0%, rgba(10,10,12,0) 26%, rgba(10,10,12,0) 66%, rgba(10,10,12,.50) 100%); }
 .about-copy { max-width: 580px; }
+.about-hero .lead { max-width: 520px; }
+/* wide screens: the van sits to the right, so its lettering stays clear of the words */
+@media (min-width: 1025px) { .ab-bg img { object-position: 0% 55%; transform: scale(1.18); transform-origin: 0% 50%; } }
 .about-hero .kicker { color: #FFA477; }
 .about-hero h1 { color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,.3); }
 .about-hero h1 span { color: var(--orange); }
@@ -356,10 +359,13 @@ footer :focus-visible { outline-color: #fff; }
 .about-hero .irish-card { position: static; display: inline-flex; margin-top: 26px; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); box-shadow: none; backdrop-filter: blur(10px); }
 .about-hero .irish-card b { color: #fff; }
 .about-hero .irish-card small { color: rgba(255,255,255,.65); }
-@media (max-width: 720px) {
-  .about-hero { min-height: 0; padding: 112px 0 60px; background: #0E0E10; }
-  .ab-bg img { object-position: 72% 50%; }
-  .ab-scrim { background: linear-gradient(180deg, rgba(10,10,12,.66) 0%, rgba(10,10,12,.78) 55%, rgba(10,10,12,.88) 100%); }
+/* tablets and phones: the van is a picture above the words, not behind them, so nothing on it runs under the text */
+@media (max-width: 1024px) {
+  .about-hero { display: block; min-height: 0; padding: 76px 0 60px; background: #0E0E10; }
+  .ab-bg { position: relative; inset: auto; z-index: 0; height: min(62vw, 400px); overflow: hidden; margin-bottom: 38px; }
+  .ab-bg img { object-position: 78% 62%; filter: saturate(.9); transform: scale(1.32); transform-origin: 74% 52%; }
+  .ab-scrim { background: linear-gradient(180deg, rgba(14,14,16,.10) 0%, rgba(14,14,16,0) 30%, rgba(14,14,16,0) 62%, rgba(14,14,16,.72) 90%, #0E0E10 100%); }
+  .about-hero .lead { max-width: 600px; }
 }
 .foot-legal a, footer .ck-link { padding-block: 4px; }
 .nav .logo { padding-block: 8px; margin-block: -8px; }

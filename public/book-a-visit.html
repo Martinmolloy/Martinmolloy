@@ -172,6 +172,7 @@ footer :focus-visible { outline-color: #fff; }
 /* text for screen readers only */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
+.foot-legal a, footer .ck-link { padding-block: 4px; }
 
 /* ---------------- new pages: shared parts */
 .p-hero {
@@ -380,7 +381,9 @@ button.day[aria-pressed="true"] { background: var(--orange); border-color: var(-
 button.day[aria-pressed="true"] small { color: rgba(14,14,15,.72); }
 button.day:disabled { opacity: .4; cursor: not-allowed; }
 button.day:disabled:hover { border-color: var(--line); }
-.day-off { background: transparent; border-color: transparent; cursor: default; opacity: .42; }
+.day-off { background: transparent; border-color: transparent; cursor: default; }
+.day-off b { color: #6E6F72; font-weight: 700; text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.day-off small { color: #6E6F72; }
 .day-hol { background: transparent; border: 1.5px dashed #D4D4D0; cursor: default; }
 .day-hol b { color: var(--muted); }
 .days-note { margin-top: 10px; font-size: 13.5px; color: var(--muted); }
@@ -472,13 +475,13 @@ button.day:disabled:hover { border-color: var(--line); }
   .cal-head, .days { gap: 5px; }
   .day { min-height: 52px; border-radius: 10px; }
   .day b { font-size: 1.05rem; }
-  .day small { font-size: 10.5px; }
+  .day small { font-size: 11px; }
   .slot span { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; row-gap: 3px; padding: 11px 4px; }
   .slot .ic { grid-row: auto; }
 }
 @media (max-width: 380px) {
   .bk-card-top span { display: none; }
-  .day small { font-size: 9.5px; letter-spacing: -0.01em; }
+  .day small { font-size: 10.5px; letter-spacing: -0.02em; }
 }
 
 footer::before { display: none; }

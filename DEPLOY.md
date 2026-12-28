@@ -11,7 +11,10 @@ Until the Git setup below is done (planned for launch in January), the site can 
 by uploading the contents of `public/` in the Cloudflare dashboard (Workers & Pages, Create,
 Pages, Upload assets). In that mode:
 
-- Every page works. Aura AI shows its offline message, because the chat function isn't uploaded.
+- Every page works. The Aura AI chat box on the main page stays hidden, because the chat function
+  isn't uploaded: the page asks `/api/chat` whether the chat is on, and the small stand-in file
+  `public/api/chat` answers no. Once the Pages setup below is done and the API key is set, the
+  function answers yes and the box appears by itself.
 - The forms still email martin@swarmsolar.co.uk: with no `/api/enquiry` behind them, they send
   straight to FormSubmit from the browser (`ENQUIRY_DIRECT` in `public/index.html`,
   `public/investors.html`, `public/book-a-visit.html` and `public/contact.html`; `QUIZ_DIRECT` in
@@ -69,11 +72,14 @@ Optional variables:
 
 Pages project, Custom domains, add `auraenergy.ie` and `www.auraenergy.ie`.
 
-## 5. Limit abuse of the chat
+## 5. Limit abuse of the chat and the forms
 
-The function already caps message length and history, and counts requests per visitor. For a
-hard limit, add a rate limiting rule: your domain in Cloudflare, Security, WAF, Rate limiting
-rules, match the URI path `/api/chat`, 20 requests per minute per IP, action Block.
+The functions already cap message length and history, refuse a request that is too big before
+reading it (128 KB for the chat, about 10.5 MB for a form with bills attached), and count
+requests per visitor. For a hard limit, add a rate limiting rule: your domain in Cloudflare,
+Security, WAF, Rate limiting rules, match URI paths starting with `/api/`, 20 requests per
+minute per IP, action Block. Also set a monthly spend limit on the Claude API key (section 1),
+so a burst of chat traffic can never cost more than you chose.
 
 ## 6. Activate the forms (one time)
 
@@ -126,6 +132,42 @@ Before pointing auraenergy.ie at the site:
    is a registered installer; only say that once it is.
 7. A trademark search for "Aura Energy" is sensible before spending more on the brand; Aura
    Power, an established solar developer, is active in Ireland and the UK.
+
+## Security: what is in place, and what to do on Cloudflare
+
+Checked on 28 December 2026 (code, forms, headers and the live Cloudflare settings).
+
+In the site files:
+
+- `public/_headers` sends the security headers with every page: no content-type guessing, no
+  framing by other sites, forms may only post to this site, no plug-in content, no `<base>` tricks.
+  `tests/headers.test.mjs` keeps the pages and those rules in step.
+- The form and chat functions check where a request comes from, limit requests per visitor, keep
+  only the fields each form is allowed to send, and refuse oversized posts before reading them.
+- There are no keys or passwords in the repository or its history. The API key and the enquiry
+  address live only in the Cloudflare project's settings.
+
+On Cloudflare, already right: HTTPS is forced, old TLS versions are off, HSTS is on, DNSSEC is
+active, and email has SPF, DKIM and DMARC.
+
+To do on Cloudflare (none of it is done by uploading files):
+
+1. `www.auraenergy.ie` has no DNS record, so that address does not open. Add it when connecting
+   the domain (section 4) and let it redirect to `auraenergy.ie`.
+2. Old copies of the site are still public: the `workers.dev` addresses of the live site's Worker
+   and of the old test Worker, and three old Pages projects (`auraenergy`, `auraenergy1`,
+   `auraenergy123`). After launch, switch the `workers.dev` addresses off and delete the old
+   projects, so nobody lands on an out-of-date copy with the old phone number.
+3. Turn on two-step login for the Cloudflare account (My Profile, Authentication). The account
+   controls the website, the domain and the email records.
+4. Security, Bots: "Manage robots.txt" is on and tells AI training crawlers to stay away. That is a
+   choice, not a fault. To be read by as many AI tools as possible, switch it off and the site's own
+   `robots.txt` (which allows everyone) applies.
+5. The rate limiting rule in section 5, once the functions are live.
+
+Still open, your call: the repository is public, and its history still holds the personal mobile
+number that the pages used before the business line. Making the repository private hides it, but
+the quiz subdomain reads its files from the public repository, so that would need changing first.
 
 ## The adverts' landing page (quiz)
 

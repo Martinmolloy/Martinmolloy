@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="robots" content="noindex, follow" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Aura Energy | Solar for Businesses and Homes in Ireland</title>
-<meta name="description" content="Rooftop solar across Ireland from Aura Energy: a Solar PPA with nothing upfront for businesses, and SEAI grants of up to €2,400 for homes." />
+<title>Aura Energy | Solar for Homes and Businesses in Ireland</title>
+<meta name="description" content="Rooftop solar from Aura Energy for homes, farms and businesses in Ireland. See what your roof could save in under a minute, with SEAI grants of up to €2,400 for homes." />
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -15,7 +15,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://auraenergy.ie/welcome" />
 <meta property="og:title" content="Aura Energy" />
-<meta property="og:description" content="Rooftop solar across Ireland from Aura Energy: a Solar PPA with nothing upfront for businesses, and SEAI grants of up to €2,400 for homes." />
+<meta property="og:description" content="Rooftop solar from Aura Energy for homes, farms and businesses in Ireland. See what your roof could save in under a minute, with SEAI grants of up to €2,400 for homes." />
 <meta property="og:image" content="https://auraenergy.ie/assets/seam-roof.jpg" />
 <style>
 /* A cut-down copy of the main page's design system (public/index.html) */
@@ -299,96 +299,145 @@ footer :focus-visible { outline-color: #fff; }
 @media (max-width: 340px) { .nav-inner { padding-inline: 16px; } }
 @media (prefers-reduced-motion: reduce) { .aud-switch::before, .aud-switch a { transition: none; } }
 
-/* ---------------- front door: business or home */
-.sp-hero { background: #0E0E0F; padding-top: 76px; }
+/* ---------------- front page hero: headline on a photo, savings calculator beside it */
+.hx { position: relative; isolation: isolate; overflow: hidden; background: #0E0E0F; color: #fff; padding-top: 76px;
+  --gut: max(24px, calc((100vw - 1180px) / 2 + 24px)); --seam: calc(50% + 56px); --sl: 84px; }
 .stars { display: inline-flex; gap: 2px; color: var(--orange); }
 .stars svg { width: 16px; height: 16px; fill: currentColor; }
-.sp-top { padding: 34px 24px 32px; text-align: center; }
+.hx-stage { position: relative; display: flex; min-height: clamp(560px, calc(100vh - 166px), 730px); }
+@supports (height: 100svh) { .hx-stage { min-height: clamp(560px, calc(100svh - 166px), 730px); } }
+
+/* left: the photo is cut on a slant, like the slashes in the logo; the words stay straight */
+.hx-copy { position: relative; flex: none; width: var(--seam); display: flex; flex-direction: column; justify-content: flex-end; padding: 34px calc(var(--sl) + 30px) 46px var(--gut); }
+.hx-copy > :not(.hx-photo):not(.hx-seam) { position: relative; z-index: 1; max-width: 540px; }
+.hx-photo { position: absolute; inset: 0; background: #17171A; clip-path: polygon(0 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); }
+.hx-ph { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
+.hx-ph img { width: 100%; height: 100%; object-fit: cover; }
+.hx-ph.is-home img { object-position: 57% 38%; }
+.hx[data-aud="home"] .hx-ph.is-home, .hx[data-aud="biz"] .hx-ph.is-biz { opacity: 1; }
+.hx-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.46) 0%, rgba(10,10,11,.14) 22%, rgba(10,10,11,.62) 52%, rgba(10,10,11,.95) 100%); }
+.hx-seam { position: absolute; inset: 0; pointer-events: none; filter: drop-shadow(0 0 12px rgba(254,80,0,.65)); }
+.hx-seam::before { content: ""; position: absolute; inset: 0; background: var(--orange); clip-path: polygon(calc(100% - 5px) 0, 100% 0, calc(100% - var(--sl)) 100%, calc(100% - var(--sl) - 5px) 100%); }
 .hp-stars {
-  display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 13px; border-radius: 999px; margin-bottom: 18px;
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.2);
+  align-self: flex-start; margin-bottom: auto; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px 8px 13px; border-radius: 999px;
+  background: rgba(17,17,19,.55); border: 1px solid rgba(255,255,255,.24); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
   font-size: 14px; font-weight: 700; line-height: 1.2; color: #fff; transition: background .2s, border-color .2s;
 }
-.hp-stars:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.4); }
+.hp-stars:hover { background: rgba(17,17,19,.75); border-color: rgba(255,255,255,.45); }
 .hp-stars .ic { width: 15px; height: 15px; color: rgba(255,255,255,.7); transform: rotate(90deg); }
-.hp-stars:focus-visible { outline-color: #fff; }
-.sp-top h1 { color: #fff; font-size: clamp(1.7rem, 3.7vw, 3.15rem); text-wrap: balance; }
-.sp-top h1 span { color: var(--orange); }
+.hx :focus-visible { outline-color: #fff; }
+.hx-copy h1 { color: #fff; font-size: clamp(2.1rem, 3.4vw, 3rem); margin: 30px 0 14px; text-wrap: balance; text-shadow: 0 2px 28px rgba(0,0,0,.35); }
+.hx-copy h1 span { color: var(--orange); }
+.hx-copy .lead { color: rgba(255,255,255,.9); font-size: 1.06rem; line-height: 1.55; max-width: 520px; margin-bottom: 24px; }
+.hx-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 0; }
+.hx-stats li { padding: 0 20px; border-left: 1px solid rgba(255,255,255,.26); }
+.hx-stats li:first-child { padding-left: 0; border-left: 0; }
+.hx-stats li:last-child { padding-right: 0; }
+.hx-stats b { display: block; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
+.hx-stats small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.8); white-space: nowrap; }
 
-/* the two doors. Each panel is cut on a slant (the words inside stay straight and sharp) */
-.sp-stage {
-  --h: clamp(470px, calc(100vh - 262px), 760px); --sl: calc(var(--h) * .1228); --gut: max(24px, calc((100vw - 1180px) / 2 + 24px));
-  position: relative; display: flex; overflow: hidden; height: var(--h);
+/* right: the calculator card */
+.hx-side { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: flex-end; padding: 32px var(--gut) 32px 34px; }
+.hx-side::before { content: ""; position: absolute; right: -160px; top: -200px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.2), rgba(254,80,0,0) 68%); pointer-events: none; }
+.hc-card { position: relative; width: 100%; max-width: 452px; background: #fff; color: var(--ink); border-radius: 26px; box-shadow: 0 30px 80px rgba(0,0,0,.5); padding: 24px 26px 22px; }
+.hc-card :focus-visible { outline-color: var(--orange); }
+.hc [hidden] { display: none !important; }
+.hc-head h2 { font-size: 1.3rem; letter-spacing: -0.015em; margin-bottom: 3px; }
+.hc-head p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+.hc-tabs { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: var(--orange-mist); border: 1px solid var(--line); margin-bottom: 16px; }
+.hc-tabs::before { content: ""; position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--ink); box-shadow: 0 2px 8px rgba(17,17,19,.18); transition: transform .28s var(--ease); }
+.hc-tabs:has(input[value="Business"]:checked)::before, .hc[data-aud="biz"] .hc-tabs::before { transform: translateX(100%); }
+.hc-tabs label { position: relative; z-index: 1; }
+.hc-tabs input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hc-tabs span { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; border-radius: 999px; font-size: 14.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: color .2s; }
+.hc-tabs .ic { width: 17px; height: 17px; }
+.hc-tabs input:checked + span { color: #fff; }
+.hc-tabs input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.hc-l { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 7px; }
+.hc-l em { font-style: normal; font-weight: 600; color: var(--muted); }
+.hc-q { display: block; border: 0; min-width: 0; margin-bottom: 14px; }
+.hc-q legend { padding: 0; }
+.hc-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.hc-chips label { position: relative; display: block; }
+.hc-chips input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.hc-chips span { display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 6px 4px; border: 1.5px solid var(--line); border-radius: 12px; font-size: 12.5px; font-weight: 700; line-height: 1.2; text-align: center; white-space: nowrap; color: var(--ink); cursor: pointer; transition: border-color .2s, background .2s; }
+.hc-chips span:hover { border-color: #B9B9B5; }
+.hc-chips input:checked + span { border-color: var(--orange); background: var(--orange-soft); box-shadow: inset 0 0 0 1px var(--orange); }
+.hc-chips input:focus-visible + span { outline: 3px solid var(--orange); outline-offset: 2px; }
+.hc-pair { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: end; margin-bottom: 8px; }
+.hc-num { display: inline-flex; align-items: center; height: 44px; border: 1.5px solid var(--line); border-radius: 12px; }
+.hc-num button { width: 42px; height: 100%; border: 0; background: none; color: var(--ink); display: grid; place-items: center; border-radius: 10px; }
+.hc-num button:disabled { color: #B9B9B5; cursor: default; }
+.hc-num button .ic { width: 16px; height: 16px; stroke-width: 2.6; }
+.hc-num output { min-width: 30px; text-align: center; font-size: 16px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hc-sw { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; font-weight: 700; line-height: 1.3; color: var(--ink); cursor: pointer; }
+.hc-sw input { -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 44px; height: 26px; margin: 0; border-radius: 999px; background: #8F8F8B; cursor: pointer; transition: background .2s; }
+.hc-sw input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s var(--ease); }
+.hc-sw input:checked { background: var(--orange-deep); }
+.hc-sw input:checked::after { transform: translateX(18px); }
+.hc-sw input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.hc select, .hc input[type="text"], .hc input[type="email"], .hc input[type="tel"] {
+  width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff;
+  font: inherit; font-size: 15px; font-weight: 500; color: var(--ink); transition: border-color .2s, box-shadow .2s;
 }
-@supports (height: 100svh) { .sp-stage { --h: clamp(470px, calc(100svh - 262px), 760px); } }
-.sp { position: relative; flex: 1 1 0; min-width: 0; pointer-events: none; transition: flex-grow .75s var(--ease); }
-.sp-home { margin-left: calc(var(--sl) * -1); }
-.sp-clip { position: relative; height: 100%; overflow: hidden; background: #17171A; pointer-events: auto; }
-.sp-biz .sp-clip { clip-path: polygon(0 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); }
-.sp-home .sp-clip { clip-path: polygon(var(--sl) 0, 100% 0, 100% 100%, 0 100%); }
-.sp-bg { position: absolute; inset: 0; }
-.sp-bg picture { display: block; width: 100%; height: 100%; }
-.sp-bg img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease), filter .6s var(--ease); }
-.sp-home .sp-bg img { object-position: 76% 50%; }
-.sp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.34) 0%, rgba(10,10,11,.18) 26%, rgba(10,10,11,.64) 58%, rgba(10,10,11,.94) 100%); }
-.sp-in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 46px; color: #fff; }
-.sp-biz .sp-in { padding-left: var(--gut); padding-right: calc(var(--sl) * .55); }
-.sp-home .sp-in { padding-left: calc(var(--sl) * .5 + 70px); padding-right: 24px; }
-.sp-in > * { max-width: 520px; }
-.sp-in h2 { color: #fff; font-size: clamp(2.1rem, 3.8vw, 3.5rem); font-weight: 900; letter-spacing: -0.03em; margin-bottom: 12px; }
-.sp-in > p { color: rgba(255,255,255,.88); font-size: 1.06rem; line-height: 1.55; max-width: 430px; margin-bottom: 22px; }
-.sp-home .sp-in > p { max-width: 400px; }
-.sp-stats { list-style: none; display: flex; flex-wrap: wrap; gap: 12px 0; margin-bottom: 28px; }
-.sp-stats li { padding: 0 20px; border-left: 1px solid rgba(255,255,255,.24); }
-.sp-stats li:first-child { padding-left: 0; border-left: 0; }
-.sp-stats li:last-child { padding-right: 0; }
-.sp-stats b { display: block; font-size: 1.42rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.2; white-space: nowrap; }
-.sp-stats small { display: block; margin-top: 2px; font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,.78); white-space: nowrap; }
-.sp-go { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
-.sp-go .btn::after { content: ""; position: absolute; inset: 0; }      /* the whole door opens the page */
-.sp-go .btn-primary:hover { transform: none; }                          /* a transform would re-anchor the line above */
-.sp-go .btn .ic { transition: transform .25s var(--ease); }
-.sp-w2 { display: none; }
-.sp-alt { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; padding: 8px 0; font-size: 15px; font-weight: 700; color: #fff; }
-.sp-alt .ic { width: 15px; height: 15px; }
-.sp-alt:hover { text-decoration: underline; text-underline-offset: 4px; }
-.sp :focus-visible { outline-color: #fff; }
+.hc select { appearance: none; -webkit-appearance: none; padding-right: 40px; cursor: pointer; text-overflow: ellipsis;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235C5D60' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center / 16px; }
+.hc input::placeholder { color: #8A8B8E; }
+.hc select:focus, .hc input[type="text"]:focus, .hc input[type="email"]:focus, .hc input[type="tel"]:focus { outline: none; border-color: var(--orange); box-shadow: 0 0 0 4px rgba(254,80,0,.14); }
+.hc-two-up { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+.hc-two-up select { font-size: 14px; padding: 13px 34px 13px 13px; background-position: right 11px center; }
+.hc-hint { margin-top: -4px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
+.hc-area { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.hc-area output { font-size: 14px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.hc-range { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer; }
+.hc-range::-webkit-slider-runnable-track { height: 6px; border-radius: 999px; background: linear-gradient(to right, var(--orange) 0 var(--p, 12%), #DDDDD9 var(--p, 12%) 100%); }
+.hc-range::-moz-range-track { height: 6px; border-radius: 999px; background: #DDDDD9; }
+.hc-range::-moz-range-progress { height: 6px; border-radius: 999px; background: var(--orange); }
+.hc-range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; margin-top: -9px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 2px 8px rgba(17,17,19,.2); }
+.hc-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 3px solid var(--orange); box-shadow: 0 2px 8px rgba(17,17,19,.2); }
+.hc-range:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 8px; }
+/* the home questions and the business questions sit in the same space, so the card is the same height for both */
+.hc-stack { display: grid; }
+.hc-stack > * { grid-area: 1 / 1; min-width: 0; }
+.hc .hc-stack > [hidden] { display: block !important; visibility: hidden; }
+.hc-out { margin: 14px 0 14px; padding: 15px 18px 16px; border-radius: 18px; background: var(--ink); color: #fff; }
+.hc-out small { display: block; font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.72); }
+.hc-big { display: block; margin: 2px 0 10px; font-size: 1.72rem; font-weight: 900; letter-spacing: -0.03em; line-height: 1.15; color: #fff; }
+.hc-big i { font-style: normal; font-size: .92rem; font-weight: 700; letter-spacing: 0; color: rgba(255,255,255,.78); white-space: nowrap; }
+.hc-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.hc-facts li { padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.12); font-size: 12.5px; font-weight: 700; line-height: 1.35; color: #fff; }
+.hc-facts li.hl { background: rgba(254,80,0,.24); color: #FFB48E; }
+.hc .btn { width: 100%; padding: 16px 26px; font-size: 16px; }
+.hc-note { margin-top: 11px; font-size: 12.5px; line-height: 1.5; color: var(--muted); text-align: center; text-wrap: balance; }
+.hc-note a, .hc-fine a { color: var(--orange-text); font-weight: 700; }
+.hc-note a:hover, .hc-fine a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.hc-back { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 12px; padding: 6px 0; border: 0; background: none; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+.hc-back:hover { color: var(--ink); }
+.hc-back .ic { width: 15px; height: 15px; transform: scaleX(-1); }
+.hc-sum { margin-bottom: 16px; padding: 12px 16px; border-radius: 14px; background: var(--orange-soft); font-size: 14px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.hc-sum b { font-weight: 800; }
+.hc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.hc-fields .full { grid-column: 1 / -1; }
+.hc-fields label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.hc-fine { margin-top: 12px; font-size: 12.5px; color: var(--muted); text-align: center; text-wrap: balance; }
+.hc-fine .ic { display: inline-block; width: 14px; height: 14px; vertical-align: -2px; margin-right: 6px; }
+.form-error { margin: 0 0 14px; padding: 12px 16px; border-radius: 12px; background: #FFF1EC; border: 1px solid var(--orange-line); color: var(--ink); font-size: 14px; }
+.form-error a { color: var(--orange-text); font-weight: 700; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.hc-done { text-align: center; padding: 40px 4px 30px; }
+.hc-done .icon-tile { margin: 0 auto 18px; }
+.hc-done h2 { font-size: 1.5rem; margin-bottom: 10px; }
+.hc-done p { max-width: 360px; margin: 0 auto; color: var(--muted); font-size: 15px; }
+.hc-done a { color: var(--orange-text); font-weight: 700; }
+/* with the script running the card shows one step at a time; without it, just the tabs and the contact fields */
+.hc-js-only { display: none; }
+.hc-on .hc-js-only { display: block; }
+.hc-on .hc-back { display: inline-flex; }
+.hc-on .hc[data-step="1"] .hc-two, .hc-on .hc[data-step="2"] .hc-one { display: none; }
+.hc-nojs { margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+.hc-on .hc-nojs { display: none; }
 
-/* the seam between them leans like the slashes in the logo, and "or" rides on it */
-.sp-seam { position: absolute; z-index: 3; left: calc(var(--sl) / 2 - 2.5px); top: -6%; bottom: -6%; width: 5px; background: var(--orange); box-shadow: 0 0 26px rgba(254,80,0,.6); transform: skewX(-7deg); pointer-events: none; }
-.sp-or {
-  position: absolute; z-index: 4; left: calc(var(--sl) / 2); top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; pointer-events: none;
-  background: #0E0E0F; border: 2px solid var(--orange); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
-}
-
-/* pointing at a door opens it up */
-@media (hover: hover) and (min-width: 901px) {
-  .sp:hover .sp-bg img, .sp:focus-within .sp-bg img { transform: scale(1.05); }
-  .sp-stage:has(.sp:hover) .sp:not(:hover) .sp-bg img { filter: brightness(.58) saturate(.8); }
-  .sp:hover .sp-go .btn-primary { background: var(--orange-deep); }
-  .sp:hover .sp-go .btn .ic { transform: translateX(5px); }
-}
-@media (hover: hover) and (min-width: 1100px) {
-  .sp-stage:has(.sp:hover) .sp { flex-grow: .93; }
-  .sp-stage:has(.sp:hover) .sp:hover { flex-grow: 1.07; }
-}
-
-/* arriving: the photos settle, the words rise, the seam draws. Each ends exactly where the page rests */
-@media (prefers-reduced-motion: no-preference) {
-  .sp-bg picture { animation: spZoom 1.8s var(--ease) backwards; }
-  .sp-in > * { animation: spUp .8s var(--ease) backwards; }
-  .sp-in > :nth-child(1) { animation-delay: .20s; } .sp-in > :nth-child(2) { animation-delay: .28s; }
-  .sp-in > :nth-child(3) { animation-delay: .36s; } .sp-in > :nth-child(4) { animation-delay: .44s; }
-  .sp-seam { animation: spSeam 1s var(--ease) .1s backwards; }
-  .sp-or { animation: spPop .5s var(--ease) .8s backwards; }
-}
-@keyframes spZoom { from { transform: scale(1.1); } to { transform: none; } }
-@keyframes spUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-@keyframes spSeam { from { clip-path: inset(50% 0 50% 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes spPop { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-
-/* what holds for both, under the doors */
+/* what holds for every job, under the hero */
 .sp-strip { background: #121214; border-top: 1px solid rgba(255,255,255,.1); }
 .sp-strip ul { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sp-strip li { display: flex; align-items: center; gap: 14px; padding: 22px 22px; border-left: 1px solid rgba(255,255,255,.1); }
@@ -398,22 +447,7 @@ footer :focus-visible { outline-color: #fff; }
 .sp-strip b { display: block; font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.25; letter-spacing: -0.01em; }
 .sp-strip small { display: block; margin-top: 1px; font-size: 13px; font-weight: 500; color: rgba(255,255,255,.72); }
 
-/* Google reviews */
-.hp-rev {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; background: #fff;
-  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden;
-}
-.hp-score { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 60px; background: var(--ink); color: #fff; text-align: center; }
-.hp-score .stars { gap: 5px; margin-bottom: 18px; }
-.hp-score .stars svg { width: 34px; height: 34px; }
-.hp-score b { display: block; font-size: clamp(2.6rem, 4.6vw, 3.4rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
-.hp-score small { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.76); }
-.hp-rev-copy { padding: 48px 52px; }
-.hp-rev-copy h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 14px; text-wrap: balance; }
-.hp-rev-copy .lead { margin-bottom: 26px; font-size: 1.08rem; }
-.hp-rev-copy .btn .ic { width: 16px; height: 16px; }
-
-/* ---------------- the sections under the doors */
+/* ---------------- the sections under the hero */
 .hp-head { max-width: 760px; margin: 0 auto 52px; text-align: center; }
 .kicker:has(.sl3) { align-items: center; gap: 10px; }
 .sl3 { width: 21px; height: 15px; flex: none; margin-right: 0; fill: var(--orange); }
@@ -423,39 +457,42 @@ footer :focus-visible { outline-color: #fff; }
 .hp-head .lead a { color: var(--orange-text); font-weight: 700; }
 .hp-head .lead a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* four ways to go solar: photo tiles, each one a link */
-.sol-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
-.sol {
-  position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: 450px; padding: 20px 22px 22px;
-  border-radius: 24px; overflow: hidden; background: #17171A; color: #fff; transition: transform .35s var(--ease), box-shadow .35s var(--ease);
-}
-.sol picture { position: absolute; inset: 0; z-index: -2; }
-.sol img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
-.sol .at-home { object-position: 82% 50%; }
-.sol .at-crew { object-position: 80% 50%; }
-.sol .at-roof { object-position: 42% 50%; }
-.sol picture.zoom { transform: scale(1.4); transform-origin: 42% 100%; }
-.sol::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,11,.16) 0%, rgba(10,10,11,.14) 34%, rgba(10,10,11,.84) 68%, rgba(10,10,11,.96) 100%); }
-.sol::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 4px; background: var(--orange); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.sol-who {
-  align-self: flex-start; margin-bottom: auto; padding: 6px 12px; border-radius: 999px;
-  background: rgba(17,17,19,.6); border: 1px solid rgba(255,255,255,.26); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.3;
-}
-.sol h3 { color: #fff; font-size: 1.5rem; font-weight: 800; margin-bottom: 8px; }
-.sol p { color: rgba(255,255,255,.86); font-size: 14.5px; line-height: 1.5; margin-bottom: 18px; }
-.sol-go { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 14px; font-weight: 700; }
-.sol-go i { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; border-radius: 50%; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.3); transition: background .25s, border-color .25s, color .25s, transform .25s var(--ease); }
-.sol-go .ic { width: 16px; height: 16px; }
-.sol:focus-visible { outline-offset: 4px; }
+/* homes, businesses, farms: one card each */
+.au-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.au { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 24px; overflow: hidden; box-shadow: var(--shadow); transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s; }
+.au-pic { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #17171A; }
+.au-pic img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.au-pic .at-home { object-position: 70% 30%; }
+.au-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,10,11,.34) 0%, rgba(10,10,11,0) 36%); }
+.au-tag { position: absolute; z-index: 1; left: 16px; top: 16px; padding: 6px 12px; border-radius: 999px; background: rgba(17,17,19,.62); border: 1px solid rgba(255,255,255,.28); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; line-height: 1.3; color: #fff; }
+.au-body { display: flex; flex-direction: column; flex: 1; padding: 24px 26px 26px; }
+.au h3 { font-size: 1.36rem; margin-bottom: 8px; }
+.au-body > p { font-size: 15px; margin-bottom: 16px; }
+.au-ticks { list-style: none; display: grid; gap: 9px; margin-bottom: 24px; }
+.au-ticks li { display: flex; gap: 10px; font-size: 14.5px; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.au-ticks .ic { flex: none; width: 20px; height: 20px; margin-top: 1px; padding: 4px; border-radius: 50%; background: var(--orange-soft); color: var(--orange-text); stroke-width: 3; }
+.au-go { margin-top: auto; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 20px; }
+.au-go .btn { padding: 13px 24px; font-size: 15px; }
+.au-alt { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; font-size: 14.5px; font-weight: 700; color: var(--orange-text); }
+.au-alt:hover { text-decoration: underline; text-underline-offset: 3px; }
+.au-alt .ic { width: 15px; height: 15px; }
 @media (hover: hover) {
-  .sol:hover { transform: translateY(-6px); box-shadow: 0 26px 60px rgba(15,15,16,.24); }
-  .sol:hover img { transform: scale(1.06); }
-  .sol:hover::after { transform: scaleX(1); }
-  .sol:hover .sol-go i { background: var(--orange); border-color: var(--orange); color: #0E0E0F; transform: translateX(4px); }
+  .au:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--orange-line); }
+  .au:hover .au-pic img { transform: scale(1.05); }
 }
 
-/* how it works: four steps on a dark band */
+/* why go solar: four reasons beside a photo */
+.wy { display: grid; grid-template-columns: 1.04fr .96fr; gap: 72px; align-items: center; }
+.wy h2 { margin-bottom: 16px; text-wrap: balance; }
+.wy-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 28px; margin-top: 34px; }
+.wy-list .icon-tile { width: 46px; height: 46px; border-radius: 14px; margin-bottom: 14px; }
+.wy-list .icon-tile .ic { width: 22px; height: 22px; }
+.wy-list b { display: block; font-size: 16.5px; line-height: 1.3; letter-spacing: -0.01em; margin-bottom: 5px; }
+.wy-list span { display: block; font-size: 14.5px; line-height: 1.55; color: var(--muted); }
+.wy .p-media img { aspect-ratio: 4 / 4.3; object-position: 30% 50%; }
+.wy .p-media-tag { left: auto; right: -18px; }
+
+/* your path to solar: four steps on a dark band */
 .how { position: relative; overflow: hidden; background: #0E0E0F; }
 .how::before { content: ""; position: absolute; right: -180px; top: -220px; width: 620px; height: 620px; border-radius: 50%; background: radial-gradient(circle, rgba(254,80,0,.2), rgba(254,80,0,0) 68%); pointer-events: none; }
 .how .container { position: relative; }
@@ -470,6 +507,10 @@ footer :focus-visible { outline-color: #fff; }
 .how-step h3 { color: #fff; font-size: 1.22rem; margin-bottom: 9px; padding-right: 26px; }
 .how-step p { color: rgba(255,255,255,.76); font-size: 14.5px; padding-right: 28px; }
 .how-tag { display: inline-flex; margin-top: 16px; padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); font-size: 12px; font-weight: 700; color: rgba(255,255,255,.9); }
+.how-foot { display: flex; align-items: center; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; margin-top: 52px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.14); }
+.how-foot p { display: flex; align-items: center; gap: 12px; max-width: 640px; font-size: 15.5px; font-weight: 600; color: rgba(255,255,255,.9); }
+.how-foot p .ic { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: rgba(254,80,0,.2); color: #FF9A6A; }
+.how :focus-visible { outline-color: #fff; }
 
 /* grants: one big number each */
 .gr-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
@@ -496,6 +537,21 @@ footer :focus-visible { outline-color: #fff; }
 }
 .gr-note { max-width: 780px; margin: 28px auto 0; text-align: center; font-size: 13px; color: var(--muted); text-wrap: pretty; }
 
+/* Google reviews */
+.hp-rev {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; background: #fff;
+  border: 1px solid var(--line); border-radius: 26px; box-shadow: var(--shadow); overflow: hidden;
+}
+.hp-score { align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 60px; background: var(--ink); color: #fff; text-align: center; }
+.hp-score .stars { gap: 5px; margin-bottom: 18px; }
+.hp-score .stars svg { width: 34px; height: 34px; }
+.hp-score b { display: block; font-size: clamp(2.6rem, 4.6vw, 3.4rem); font-weight: 900; letter-spacing: -0.035em; line-height: 1; }
+.hp-score small { display: block; margin-top: 10px; font-size: 15px; font-weight: 600; color: rgba(255,255,255,.76); }
+.hp-rev-copy { padding: 48px 52px; }
+.hp-rev-copy h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); margin-bottom: 14px; text-wrap: balance; }
+.hp-rev-copy .lead { margin-bottom: 26px; font-size: 1.08rem; }
+.hp-rev-copy .btn .ic { width: 16px; height: 16px; }
+
 .hp-cta { padding: 76px 0 96px; }
 
 /* about: the van, and the four rules */
@@ -512,7 +568,11 @@ footer :focus-visible { outline-color: #fff; }
 @media (prefers-reduced-motion: no-preference) {
   .rv-on .rv { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
   .rv-on .rv.in { opacity: 1; transform: none; }
+  .hx-copy > :not(.hx-photo):not(.hx-seam) { animation: hxUp .8s var(--ease) backwards; }
+  .hx-copy > .hp-stars { animation-delay: .1s; } .hx-copy > h1 { animation-delay: .18s; } .hx-copy > .lead { animation-delay: .26s; } .hx-copy > .hx-stats { animation-delay: .34s; }
+  .hc-card { animation: hxUp .8s var(--ease) .22s backwards; }
 }
+@keyframes hxUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
 /* this page has no Business / Home switch, so the menu fits sooner */
 @media (min-width: 1000px) and (max-width: 1179px) {
@@ -520,46 +580,46 @@ footer :focus-visible { outline-color: #fff; }
   .nav-small { display: none; }
   .mobile-menu.open { display: none; }
 }
+@media (max-width: 1179px) and (min-width: 1040px) {
+  .hx { --seam: calc(50% + 30px); --sl: 70px; }
+  .hx-copy { padding-right: calc(var(--sl) + 18px); }
+  .hx-side { padding-left: 22px; }
+  .hx-stats li { padding: 0 14px; }
+  .hx-stats b { font-size: 1.2rem; }
+}
 @media (max-width: 1099px) {
-  .sol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .sol { min-height: 360px; }
   .how-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; }
   .how-step:nth-child(2) .how-n::after { background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0)); }
-  .ab { gap: 48px; }
+  .ab, .wy { gap: 48px; }
 }
-@media (max-width: 1099px) and (min-width: 901px) {
-  .sp-biz .sp-in { padding-right: calc(var(--sl) + 20px); }
-  .sp-home .sp-in { padding-left: calc(var(--sl) * .5 + 52px); }
-  .sp-stats li { padding: 0 15px; }
-  .sp-stats b { font-size: 1.2rem; }
-  .sp-go { gap: 10px 18px; }
-  .sp-go .btn { padding: 16px 26px; font-size: 15.5px; }
+/* tablets and phones: the photo and headline on top, the calculator card under them */
+@media (max-width: 1039px) {
+  .hx { --sl: 5.4vw; }
+  .hx-stage { flex-direction: column; min-height: 0; }
+  .hx-copy { width: auto; min-height: 430px; padding: 26px 24px calc(var(--sl) + 76px); }
+  .hx-copy > :not(.hx-photo):not(.hx-seam) { max-width: 620px; }
+  .hx-photo { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--sl)), 0 100%); }
+  .hx-ph.is-home img { object-position: 60% 30%; }
+  .hx-photo::after { background: linear-gradient(180deg, rgba(10,10,11,.5) 0%, rgba(10,10,11,.3) 20%, rgba(10,10,11,.72) 50%, rgba(10,10,11,.96) 100%); }
+  .hx-seam::before { clip-path: polygon(0 calc(100% - 4px), 100% calc(100% - var(--sl) - 4px), 100% calc(100% - var(--sl)), 0 100%); }
+  .hx-copy h1 { margin-top: 26px; }
+  .hx-side { display: block; padding: 0 24px 44px; margin-top: -62px; }
+  .hx-side::before { display: none; }
+  .hc-card { max-width: 560px; margin: 0 auto; }
+  .au-grid { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
+  .wy { grid-template-columns: minmax(0, 1fr); }
+  .wy .p-media { max-width: 560px; order: 0; margin-bottom: 0; }
+  .wy .p-media img { aspect-ratio: 4 / 3; }
+  .wy .p-media-tag { right: 16px; }
 }
-/* phones and upright tablets: the doors stack, and the seam between them leans the same way */
+/* tablets: the words sit to the left over the house wall, so that side of the photo is darker */
+@media (max-width: 1039px) and (min-width: 600px) {
+  .hx-photo::after { background: linear-gradient(90deg, rgba(10,10,11,.86) 0%, rgba(10,10,11,.82) 60%, rgba(10,10,11,.2) 100%), linear-gradient(180deg, rgba(10,10,11,0) 52%, rgba(10,10,11,.92) 100%); }
+}
+@media (max-width: 767px) and (min-width: 600px) {      /* here the words run nearly the full width */
+  .hx-photo::after { background: linear-gradient(180deg, rgba(10,10,11,.82) 0%, rgba(10,10,11,.8) 58%, rgba(10,10,11,.96) 100%); }
+}
 @media (max-width: 900px) {
-  .sp-top { padding: 24px 20px 24px; }
-  .hp-stars { margin-bottom: 14px; }
-  .sp-stage { --sl: 5.24vw; flex-direction: column; height: auto; }
-  .sp { flex: none; }
-  .sp-home { margin: calc(var(--sl) * -1) 0 0; }
-  .sp-clip { height: auto; }
-  .sp-biz .sp-clip { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--sl)), 0 100%); }
-  .sp-home .sp-clip { clip-path: polygon(0 var(--sl), 100% 0, 100% 100%, 0 100%); }
-  .sp-bg::after { background: linear-gradient(180deg, rgba(10,10,11,.22) 0%, rgba(10,10,11,.34) 24%, rgba(10,10,11,.80) 58%, rgba(10,10,11,.95) 100%); }
-  .sp-in { height: auto; }
-  .sp-biz .sp-in { padding: 104px 24px calc(var(--sl) + 30px); }
-  .sp-home .sp-in { padding: calc(var(--sl) + 104px) 24px 34px; }
-  .sp-in h2 { font-size: clamp(1.9rem, 7.4vw, 2.7rem); margin-bottom: 10px; }
-  .sp-in > p { font-size: 15.5px; margin-bottom: 18px; }
-  .sp-stats { margin-bottom: 20px; }
-  .sp-stats li { padding: 0 14px; }
-  .sp-stats b { font-size: 1.1rem; }
-  .sp-stats small { font-size: 11.5px; }
-  .sp-go { gap: 6px 16px; }
-  .sp-go .btn { padding: 14px 22px; font-size: 15.5px; }
-  .sp-seam { left: -5%; right: -5%; top: calc(var(--sl) / 2 - 2px); bottom: auto; width: auto; height: 4px; transform: skewY(-3deg); }
-  .sp-or { left: 50%; top: calc(var(--sl) / 2); width: 44px; height: 44px; margin: -22px 0 0 -22px; font-size: 11px; }
-  @keyframes spSeam { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
   .sp-strip ul { grid-template-columns: 1fr 1fr; }
   .sp-strip li { padding: 18px 0 18px 18px; }
   .sp-strip li:nth-child(odd) { border-left: 0; padding-left: 0; }
@@ -573,39 +633,37 @@ footer :focus-visible { outline-color: #fff; }
   .hp-rev { grid-template-columns: minmax(0, 1fr); }
   .hp-score { padding: 36px 28px; }
   .hp-rev-copy { padding: 34px 28px 36px; }
+  .how-foot { margin-top: 40px; }
 }
 @media (max-width: 720px) {
   .hp-score .stars svg { width: 28px; height: 28px; }
   .hp-rev-copy .btn { width: 100%; padding-inline: 18px; white-space: normal; text-align: center; }
+  .how-foot .btn { width: 100%; }
 }
 @media (max-width: 599px) {
-  .sol-grid { gap: 12px; }
-  .sol { min-height: 216px; padding: 14px 14px 14px; border-radius: 20px; }
-  .sol p, .sol-go span { display: none; }
-  .sol h3 { font-size: 1.12rem; margin-bottom: 0; padding-right: 44px; }
-  .sol-who { font-size: 10px; padding: 5px 10px; }
-  .sol-go { position: absolute; right: 12px; bottom: 12px; }
-  .sol-go i { width: 32px; height: 32px; }
+  .hx-copy { min-height: 0; padding: 22px 20px calc(var(--sl) + 78px); }
+  .hx-copy h1 { font-size: clamp(1.86rem, 8.6vw, 2.4rem); margin: 104px 0 16px; }
+  .hx-copy .lead { display: none; }
+  .hx-ph.is-home img { object-position: 60% 0%; transform: scale(1.42); transform-origin: 58% 84%; }      /* the faces sit in the window above the headline */
+  .hx-stats li { padding: 0 12px; }
+  .hx-stats b { font-size: 1.06rem; }
+  .hx-stats small { font-size: 11.5px; }
+  .hx-side { padding: 0 16px 36px; }
+  .hc-card { padding: 20px 18px 18px; border-radius: 22px; }
+  .hc-chips { grid-template-columns: 1fr 1fr; }
+  .hc-chips span { font-size: 13.5px; }
+  .hc-big { font-size: 1.5rem; }
+  .hc-facts { flex-direction: column; align-items: flex-start; }
+  .hc-fields, .hc-two-up { grid-template-columns: minmax(0, 1fr); }
+  .au-body { padding: 20px 20px 22px; }
+  .wy-list { gap: 22px 18px; margin-top: 28px; }
   .how-grid { grid-template-columns: minmax(0, 1fr); row-gap: 34px; }
   .how-n { margin-bottom: 14px; }
   .how-n b { font-size: 2.4rem; }
   .how-step:nth-child(n) .how-n::after { background: linear-gradient(90deg, rgba(255,255,255,.32), rgba(255,255,255,0)); margin-right: 0; }
   .how-step h3, .how-step p { padding-right: 0; }
   .gr { padding: 24px 22px 22px; }
-  .ab .p-media-tag { left: 12px; }
-  .sp-home .sp-bg img { object-position: 30% 50%; }    /* keeps the couple's faces clear of the heading */
-  .sp-in > p { display: none; }
-  .sp-biz .sp-in { padding-top: 92px; }
-  .sp-home .sp-in { padding-top: calc(var(--sl) + 92px); }
-  .sp-stats li { padding: 0 11px; }
-  .sp-stats b { font-size: 1.02rem; }
-  .sp-stats small { font-size: 11px; }
-  .sp-go .btn { padding: 13px 18px; font-size: 15px; }
-  .sp-alt { font-size: 14px; }
-}
-@media (max-width: 389px) {      /* narrow phones: a shorter button label keeps the second link beside it */
-  .sp-w1 { display: none; }
-  .sp-w2 { display: inline; }
+  .ab .p-media-tag, .wy .p-media-tag { left: 12px; right: auto; }
 }
 @media (max-width: 420px) {
   .hp-stars { gap: 8px; font-size: 13px; }
@@ -617,16 +675,26 @@ footer :focus-visible { outline-color: #fff; }
   .sp-strip .icon-tile .ic { width: 18px; height: 18px; }
   .sp-strip b { font-size: 14px; }
   .sp-strip small { font-size: 12px; }
+  .wy-list { grid-template-columns: minmax(0, 1fr); }
+  .wy-list li { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 0 14px; align-items: start; }
+  .wy-list .icon-tile { margin-bottom: 0; }
 }
-@media (max-width: 340px) {
-  .sp-stats li { padding: 0 7px; }
-  .sp-stats b { font-size: .92rem; }
-  .sp-stats small { font-size: 10px; }
+@media (max-width: 389px) {
+  .hx-stats li { padding: 0 9px; }
+  .hx-stats b { font-size: 1rem; }
+  .hx-stats small { font-size: 11px; }
 }
+@media (max-width: 359px) {
+  .hx-stats li { padding: 0 7px; }
+  .hx-stats b { font-size: .92rem; }
+  .hx-stats small { font-size: 10px; }
+  .hc-tabs span { font-size: 13.5px; gap: 6px; }
+  .hc-pair { grid-template-columns: minmax(0, 1fr); }
+}
+/* short phones: a smaller window of photo, so the calculator starts on the first screen */
+@media (max-width: 599px) and (max-height: 640px) { .hx-copy h1 { margin-top: 56px; } }
 @media (prefers-reduced-motion: reduce) {
-  .sp, .sp-bg img, .hp-stars, .sp-go .btn .ic { transition: none; }
-  .sp:hover .sp-bg img, .sp:focus-within .sp-bg img, .sp:hover .sp-go .btn .ic { transform: none; }
-  .sp-stage:has(.sp:hover) .sp, .sp-stage:has(.sp:hover) .sp:hover { flex-grow: 1; }
+  .hx-ph, .hp-stars, .hc-tabs::before, .hc-sw input, .hc-sw input::after, .au, .au-pic img { transition: none; }
 }
 
 footer::before { display: none; }
@@ -690,6 +758,11 @@ footer::before { display: none; }
     <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.4l2.95 6.02 6.65.95-4.82 4.67 1.15 6.6L12 17.5l-5.93 3.14 1.15-6.6L2.4 9.37l6.65-.95z"/></symbol>
     <symbol id="i-slashes" viewBox="0 0 139 100"><path d="M0 100L44.44 0H61.11L16.67 100zM38.89 100L83.33 0H100L55.56 100zM77.78 100L122.22 0H138.89L94.45 100z"/></symbol>
     <symbol id="i-ext" viewBox="0 0 24 24"><path d="M10 5H6.5A1.5 1.5 0 005 6.5v11A1.5 1.5 0 006.5 19h11a1.5 1.5 0 001.5-1.5V14M14 4h6v6M20 4l-9 9"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M3.5 11L12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="1.5"/><path d="M9 7.5h2M13 7.5h2M9 11.5h2M13 11.5h2M9 15.5h2M13 15.5h2"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bill" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M12.6 9.5L10 13.6h3.4L10.8 17.8"/></symbol>
+    <symbol id="i-export" viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-8.5 8.5"/><path d="M18 14v4.5a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 014 18.5v-11A1.5 1.5 0 015.5 6H10"/></symbol>
   </defs>
 </svg>
 
@@ -725,62 +798,117 @@ footer::before { display: none; }
 
 <main id="main">
 
-<section class="sp-hero" id="top">
-  <div class="sp-top">
-    <a class="hp-stars" href="#reviews"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>5-star reviews on Google</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <h1>Solar power for Irish <span>businesses and homes.</span></h1>
-  </div>
-
-  <div class="sp-stage">
-    <article class="sp sp-biz">
-      <div class="sp-clip">
-        <div class="sp-bg">
-          <picture>
-            <source type="image/webp" srcset="assets/seam-roof-800.webp 800w, assets/seam-roof.webp 1400w" sizes="(max-width: 900px) 100vw, 62vw">
-            <img src="assets/seam-roof.jpg" srcset="assets/seam-roof-800.jpg 800w, assets/seam-roof.jpg 1400w" sizes="(max-width: 900px) 100vw, 62vw" width="1400" height="1050" fetchpriority="high" decoding="async" alt="Solar arrays on the standing-seam roof of an industrial unit, seen from above">
-          </picture>
-        </div>
-        <div class="sp-in">
-          <h2>For business</h2>
-          <p>We fund, install and operate solar on your roof. You buy the power at a fixed rate below your grid rate.</p>
-          <ul class="sp-stats">
-            <li><b>€0</b><small>upfront on a PPA</small></li>
-            <li><b>Up to 50%</b><small>below grid rates</small></li>
-            <li><b>4+ years</b><small>typical payback</small></li>
-          </ul>
-          <div class="sp-go">
-            <a class="btn btn-primary btn-lg" href="./"><span class="sp-w1">See business solar</span><span class="sp-w2">Business solar</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="sp-alt" href="solar-for-farms.html">Solar for farms <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          </div>
-        </div>
+<script>document.documentElement.classList.add('hc-on');</script>
+<section class="hx" id="top" data-aud="home">
+  <div class="hx-stage">
+    <div class="hx-copy">
+      <div class="hx-photo" aria-hidden="true">
+        <picture class="hx-ph is-home">
+          <source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 1039px) 100vw, 60vw">
+          <img src="assets/home/homes-owners-1800.jpg" width="1800" height="1000" fetchpriority="high" decoding="async" alt="">
+        </picture>
+        <picture class="hx-ph is-biz">
+          <source type="image/webp" srcset="assets/seam-roof-800.webp 800w, assets/seam-roof.webp 1400w" sizes="(max-width: 1039px) 100vw, 60vw">
+          <img src="assets/seam-roof.jpg" srcset="assets/seam-roof-800.jpg 800w, assets/seam-roof.jpg 1400w" sizes="(max-width: 1039px) 100vw, 60vw" width="1400" height="1050" fetchpriority="low" decoding="async" alt="">
+        </picture>
       </div>
-    </article>
+      <span class="hx-seam" aria-hidden="true"></span>
+      <a class="hp-stars" href="#reviews"><span class="stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg><svg viewBox="0 0 24 24"><use href="#i-star"/></svg></span><span>5-star reviews on Google</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <h1>Solar for Irish homes and businesses. <span>Done properly.</span></h1>
+      <p class="lead">We design, install and look after rooftop solar for homes, farms and businesses. See what your roof could save in under a minute.</p>
+      <ul class="hx-stats" data-aud="home" aria-label="Home solar at a glance">
+        <li><b>Up to €2,400</b><small>in SEAI grants</small></li>
+        <li><b>1 minute</b><small>free estimate</small></li>
+        <li><b>1 day</b><small>typical fit</small></li>
+      </ul>
+      <ul class="hx-stats" data-aud="biz" aria-label="Business solar at a glance" hidden>
+        <li><b>€0</b><small>upfront on a PPA</small></li>
+        <li><b>Up to 50%</b><small>below grid rates</small></li>
+        <li><b>4+ years</b><small>typical payback</small></li>
+      </ul>
+    </div>
 
-    <article class="sp sp-home">
-      <div class="sp-clip">
-        <div class="sp-bg">
-          <picture>
-            <source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 900px) 100vw, 62vw">
-            <img src="assets/home/homes-owners-1800.jpg" width="1800" height="1200" fetchpriority="high" decoding="async" alt="A couple chatting on the lawn in front of their home, which has solar panels on the roof">
-          </picture>
-        </div>
-        <div class="sp-in">
-          <h2>For your home</h2>
-          <p>Panels, batteries and hot water diverters, designed and fitted by Aura Energy.</p>
-          <ul class="sp-stats">
-            <li><b>Up to €2,400</b><small>in SEAI grants</small></li>
-            <li><b>1 minute</b><small>free estimate</small></li>
-            <li><b>1 day</b><small>typical fit</small></li>
-          </ul>
-          <div class="sp-go">
-            <a class="btn btn-primary btn-lg" href="residential.html"><span class="sp-w1">See home solar</span><span class="sp-w2">Home solar</span> <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            <a class="sp-alt" href="residential.html#estimate">Get your estimate <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <div class="hx-side">
+      <div class="hc-card">
+        <!-- Sent by functions/api/enquiry.js as the "contact" form, which emails the team (see DEPLOY.md, ENQUIRY_TO). -->
+        <form class="hc" id="calcForm" action="/api/enquiry" method="POST" data-aud="home" data-step="1">
+          <input type="hidden" name="form" value="contact">
+          <input type="hidden" name="source" value="Front page calculator">
+          <input type="hidden" name="spend" id="hcSpendOut" value="">
+          <input type="hidden" name="message" id="hcMessage" value="">
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+          <div class="hc-head">
+            <h2>See what solar could save you</h2>
+            <p class="hc-js-only">A quick guide in under a minute. Free, with no obligation.</p>
+            <p class="hc-nojs">Tell us a little and we&rsquo;ll come back with your options. Free, with no obligation.</p>
           </div>
-        </div>
+          <div class="hc-tabs" role="radiogroup" aria-label="Who is the quote for?">
+            <label><input type="radio" name="audience" value="Home" checked><span><svg class="ic" aria-hidden="true"><use href="#i-house"/></svg>My home</span></label>
+            <label><input type="radio" name="audience" value="Business"><span><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg>My business</span></label>
+          </div>
+
+          <div class="hc-one hc-js-only">
+            <div class="hc-stack">
+            <div data-aud="home">
+              <fieldset class="hc-q">
+                <legend class="hc-l">Your electricity bill <em>(every two months)</em></legend>
+                <div class="hc-chips"><label><input type="radio" name="hcBill" value="b1"><span>Under €150</span></label><label><input type="radio" name="hcBill" value="b2"><span>€150 to €250</span></label><label><input type="radio" name="hcBill" value="b3" checked><span>€250 to €400</span></label><label><input type="radio" name="hcBill" value="b4"><span>Over €400</span></label></div>
+              </fieldset>
+              <div class="hc-pair">
+                <div>
+                  <span class="hc-l" id="hcPanelsL">Panels</span>
+                  <div class="hc-num" role="group" aria-labelledby="hcPanelsL">
+                    <button type="button" id="hcLess" aria-label="Fewer panels"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                    <output id="hcPanels" aria-live="off">10</output>
+                    <button type="button" id="hcMore" aria-label="More panels"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+                <label class="hc-sw"><input type="checkbox" id="hcBattery" checked>Add a battery</label>
+              </div>
+              <label class="hc-sw"><input type="checkbox" id="hcBuilt" checked>My home was built and lived in before 2025</label>
+            </div>
+            <div data-aud="biz" hidden>
+              <div class="hc-two-up">
+                <label class="hc-q"><span class="hc-l">What you do</span><select id="hcSector"><option value="industrial">Manufacturing</option><option value="warehouse">Warehousing</option><option value="agri">Farming and food</option><option value="school">Schools, public sector</option><option value="hospital">Healthcare</option><option value="university">Universities</option><option value="airport">Airports, transport</option><option value="residential">Apartments</option></select></label>
+                <label class="hc-q"><span class="hc-l">Monthly electricity spend</span><select id="hcSpend"><option value="s1">Under €1,000</option><option value="s2">€1,000 to €2,500</option><option value="s3">€2,500 to €5,000</option><option value="s4">€5,000 to €10,000</option><option value="s5" selected>€10,000 to €25,000</option><option value="s6">Over €25,000</option></select></label>
+              </div>
+              <div class="hc-q">
+                <div class="hc-area"><label class="hc-l" for="hcArea">Usable roof area</label><output id="hcAreaOut" for="hcArea">2,400 m²</output></div>
+                <input class="hc-range" type="range" id="hcArea" min="200" max="20000" step="100" value="2400">
+              </div>
+              <p class="hc-hint">Worked out for a flat roof and a day rate of 32c a unit, the same as our full roof estimator.</p>
+            </div>
+            </div>
+            <div class="hc-out">
+              <small id="hcOutL">You could save</small>
+              <span class="hc-big" id="hcBig">&nbsp;</span>
+              <ul class="hc-facts" id="hcFacts"></ul>
+            </div>
+            <p class="sr-only" id="hcLive" aria-live="polite"></p>
+            <button type="button" class="btn btn-primary" id="hcNext">Get my free quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <div class="hc-stack">
+              <p class="hc-note" data-aud="home">A rough guide for a typical roof. Want more detail? <a href="residential.html#estimate">Try the full home estimate</a>.</p>
+              <p class="hc-note" data-aud="biz" hidden>A rough guide on a Solar PPA, with nothing upfront. <a href="./#calculator">Model your roof in full</a>.</p>
+            </div>
+          </div>
+
+          <div class="hc-two">
+            <button type="button" class="hc-back hc-js-only" id="hcBack"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg>Change my answers</button>
+            <p class="hc-sum hc-js-only" id="hcSum"></p>
+            <p class="form-error" role="alert" hidden></p>
+            <div class="hc-fields">
+              <label>Name <input type="text" name="name" autocomplete="name" required></label>
+              <label>Phone <input type="tel" name="phone" autocomplete="tel"></label>
+              <label class="full">Email <input type="email" name="email" autocomplete="email" required></label>
+              <label class="full" data-aud="home">Eircode <input type="text" name="eircode" autocomplete="postal-code" placeholder="e.g. D01 X2Y3"></label>
+              <label class="full" data-aud="biz">Company name <input type="text" name="company" autocomplete="organization"></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Send my quote request <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+            <p class="hc-fine"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>We only use your details to reply to you. See our <a href="privacy.html">privacy notice</a>.</p>
+          </div>
+        </form>
       </div>
-      <span class="sp-seam" aria-hidden="true"></span>
-      <span class="sp-or" aria-hidden="true">or</span>
-    </article>
+    </div>
   </div>
 
   <div class="sp-strip">
@@ -799,38 +927,69 @@ footer::before { display: none; }
   <div class="container">
     <div class="hp-head rv">
       <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>What we do</div>
-      <h2>Four ways to go solar</h2>
-      <p class="lead">Pick the one that fits your roof and how you would like to pay.</p>
+      <h2>Solar for homes, businesses and farms</h2>
+      <p class="lead">One team for all three. Pick yours to see how it works and which grants apply.</p>
     </div>
-    <div class="sol-grid">
-      <a class="sol rv" style="--d:0" href="./#models">
-        <picture class="zoom"><source type="image/webp" srcset="assets/why-roof-640.webp 640w, assets/why-roof-1000.webp 1000w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-roof" src="assets/why-roof-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt=""></picture>
-        <span class="sol-who">Business</span>
-        <h3>Solar PPA</h3>
-        <p>We fund, install and run it. You buy the power at a fixed rate below your grid rate.</p>
-        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a class="sol rv" style="--d:1" href="./#models">
-        <picture><source type="image/webp" srcset="assets/jobs-crew-640.webp 640w, assets/jobs-crew-960.webp 960w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-crew" src="assets/jobs-crew-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt=""></picture>
-        <span class="sol-who">Business</span>
-        <h3>Buy the system</h3>
-        <p>Own it outright, with grants and tax relief. 4+ years typical payback.</p>
-        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a class="sol rv" style="--d:2" href="solar-for-farms.html">
-        <picture><source type="image/webp" srcset="assets/farm-bg-900.webp 900w, assets/farm-bg-1800.webp 1800w" sizes="(max-width: 1099px) 46vw, 280px"><img src="assets/farm-bg-1800.jpg" width="1800" height="1066" loading="lazy" decoding="async" alt=""></picture>
-        <span class="sol-who">Farms</span>
-        <h3>Solar for farms</h3>
-        <p>Sized to the farm, with TAMS grants paying 60% of approved costs.</p>
-        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
-      </a>
-      <a class="sol rv" style="--d:3" href="residential.html">
-        <picture><source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 1099px) 46vw, 280px"><img class="at-home" src="assets/home/homes-owners-1800.jpg" width="1800" height="1000" loading="lazy" decoding="async" alt=""></picture>
-        <span class="sol-who">Homes</span>
-        <h3>Home solar</h3>
-        <p>Panels, batteries and hot water diverters, with SEAI grants of up to €2,400.</p>
-        <span class="sol-go"><span>Find out more</span><i><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></i></span>
-      </a>
+    <div class="au-grid">
+      <article class="au rv" style="--d:0">
+        <div class="au-pic">
+          <picture><source type="image/webp" srcset="assets/home/homes-owners-900.webp 900w, assets/home/homes-owners-1800.webp 1800w" sizes="(max-width: 1039px) 92vw, 380px"><img class="at-home" src="assets/home/homes-owners-1800.jpg" width="1800" height="1000" loading="lazy" decoding="async" alt="A couple chatting on the lawn in front of their home, which has solar panels on the roof"></picture>
+          <span class="au-tag">Homes</span>
+        </div>
+        <div class="au-body">
+          <h3>Home solar</h3>
+          <p>Panels, batteries and hot water diverters, designed and fitted by Aura Energy.</p>
+          <ul class="au-ticks"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>SEAI grants of up to €2,400</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Fitted in about a day</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A free estimate in about a minute</li></ul>
+          <div class="au-go"><a class="btn btn-primary" href="residential.html">See home solar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="au-alt" href="residential.html#estimate">Get your estimate <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="au rv" style="--d:1">
+        <div class="au-pic">
+          <picture><source type="image/webp" srcset="assets/why-roof-640.webp 640w, assets/why-roof-1000.webp 1000w" sizes="(max-width: 1039px) 92vw, 380px"><img src="assets/why-roof-1000.jpg" width="1000" height="563" loading="lazy" decoding="async" alt="Solar panels covering the roof of a commercial building"></picture>
+          <span class="au-tag">Businesses</span>
+        </div>
+        <div class="au-body">
+          <h3>Business solar</h3>
+          <p>We fund, install and operate solar on your roof, or you buy the system outright. We price both, side by side.</p>
+          <ul class="au-ticks"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>€0 upfront on a Solar PPA</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A fixed rate below your grid price</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Monitoring and maintenance included on a PPA</li></ul>
+          <div class="au-go"><a class="btn btn-primary" href="./">See business solar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="au-alt" href="./#calculator">Model your roof <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+      <article class="au rv" style="--d:2">
+        <div class="au-pic">
+          <picture><source type="image/webp" srcset="assets/farm-bg-900.webp 900w, assets/farm-bg-1800.webp 1800w" sizes="(max-width: 1039px) 92vw, 380px"><img src="assets/farm-bg-1800.jpg" width="1800" height="1066" loading="lazy" decoding="async" alt="A farm shed with solar panels on its roof, cattle grazing beside it"></picture>
+          <span class="au-tag">Farms</span>
+        </div>
+        <div class="au-body">
+          <h3>Farm solar</h3>
+          <p>Systems sized to the farm, with the TAMS or SEAI grant paperwork handled.</p>
+          <ul class="au-ticks"><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A TAMS grant of 60% on approved costs</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Fitted around milking and feeding</li><li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>A free farm survey</li></ul>
+          <div class="au-go"><a class="btn btn-primary" href="solar-for-farms.html">See farm solar <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="au-alt" href="book-a-visit.html?site=farm">Book a farm survey <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="why">
+  <div class="container wy">
+    <div class="rv">
+      <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>Why go solar</div>
+      <h2>Your roof can cut your bills for good</h2>
+      <p class="lead">Electricity is one of the few costs you can cut for good. Panels make power in daylight for 25 years and more, and every unit they make is one you don&rsquo;t buy.</p>
+      <ul class="wy-list">
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-bill"/></svg></div><div><b>Smaller bills</b><span>Every unit your roof makes is one you don&rsquo;t buy from the grid.</span></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></div><div><b>A price that doesn&rsquo;t rise</b><span>Power from your roof costs the same in year ten as it does on day one.</span></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-export"/></svg></div><div><b>Paid for what you export</b><span>Spare power goes to the grid and your supplier pays you for it.</span></div></li>
+        <li><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></div><div><b>Monitored and looked after</b><span>Every system has live monitoring, so you see what it makes and saves.</span></div></li>
+      </ul>
+    </div>
+    <div class="p-media rv" style="--d:1">
+      <picture>
+        <source type="image/webp" srcset="assets/jobs-crew-640.webp 640w, assets/jobs-crew-960.webp 960w" sizes="(max-width: 1039px) 92vw, 520px">
+        <img src="assets/jobs-crew-960.jpg" width="960" height="720" loading="lazy" decoding="async" alt="Two installers in harnesses on a roof beside rows of solar panels">
+      </picture>
+      <div class="p-media-tag"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></div><div><b>25 years</b><small>Panel performance warranty</small></div></div>
     </div>
   </div>
 </section>
@@ -839,14 +998,14 @@ footer::before { display: none; }
   <div class="container">
     <div class="hp-head rv">
       <div class="kicker"><svg class="sl3" viewBox="0 0 139 100" aria-hidden="true"><use href="#i-slashes"/></svg>How it works</div>
-      <h2>Four steps from first call to first savings</h2>
+      <h2>Your path to solar, in four steps</h2>
       <p class="lead">The same four steps, for a warehouse or a family home.</p>
     </div>
     <ol class="how-grid">
       <li class="how-step rv" style="--d:0">
         <div class="how-n"><b>01</b></div>
         <h3>Tell us about your roof</h3>
-        <p>Ask for a business quote, or get a home estimate online in about a minute.</p>
+        <p>Use the calculator above, ask for a business quote, or get a home estimate online in about a minute.</p>
         <span class="how-tag">Free</span>
       </li>
       <li class="how-step rv" style="--d:1">
@@ -868,6 +1027,10 @@ footer::before { display: none; }
         <span class="how-tag">From switch-on</span>
       </li>
     </ol>
+    <div class="how-foot rv">
+      <p><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>We handle the grant paperwork with you, and approval is in place before any work starts.</p>
+      <a class="btn btn-primary" href="#top">Start with the calculator <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
   </div>
 </section>
 
@@ -997,7 +1160,7 @@ footer::before { display: none; }
     <div class="cta-band rv">
       <div>
         <h2>Tell us about your roof</h2>
-        <p>Get a free quote for your business or your home, with no obligation. We reply within one business day.</p>
+        <p>Get a free quote for your home or your business, with no obligation. We reply within one business day.</p>
       </div>
       <div class="btns">
         <a href="contact.html" class="btn btn-primary btn-lg">Get a free quote <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -1309,6 +1472,218 @@ footer .ck-link:focus-visible { outline: 2px solid #fff; outline-offset: 3px; bo
 })();
 </script>
 <script>document.querySelectorAll('.yr').forEach(e => { e.textContent = new Date().getFullYear(); });</script>
+<script>
+// Sent to /api/enquiry (functions/api/enquiry.js), which emails the team. The same sender as
+// the main page; without JavaScript the form still posts and gets a short thank-you page back.
+const ENQUIRY_ERRORS = {
+  email: 'Please check your email address.',
+  invalid: 'Please fill in the required fields.',
+  busy: 'That is a lot of tries in a short time. Please wait a few minutes and send it again.',
+  failed: 'Sorry, that did not send. Please try again, or email <a href="mailto:info@auraenergy.ie">info@auraenergy.ie</a>.',
+  preview: 'This is a preview of the website, so nothing was sent. On the live site this goes straight to the team.',
+  file: 'This page was opened as a file on your computer, so it cannot send. Open it from its web address instead.',
+};
+// the real site (and Cloudflare preview deployments) have the sending function behind them;
+// anywhere else, a failed send means there is simply no server, not a fault
+const ENQUIRY_LIVE = location.protocol.startsWith('http');   // any real web address; only the Claude preview isn't one
+// Until launch the site is uploaded as plain files, so /api/enquiry does not exist there.
+// When it is missing, the live site sends the enquiry to FormSubmit straight from the
+// browser instead, with the same subject and labels the server would use. Once the site
+// deploys from Git with the functions (see DEPLOY.md), /api/enquiry answers first and this
+// is never reached; delete ENQUIRY_DIRECT then so the address leaves the page source.
+const ENQUIRY_DIRECT = 'https://formsubmit.co/ajax/martin@swarmsolar.co.uk';
+const ENQUIRY_FORMS = {
+  quote: ['New quote request | auraenergy.ie', { name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', role: 'Role', county: 'County', sector: 'Sector', eircode: 'Eircode', ownership: 'Premises ownership', spend: 'Monthly spend', model: 'Preferred model', timeframe: 'Timeframe', message: 'Message', source: 'Came from' }],
+  estimate: ['New roof estimate request | auraenergy.ie', { email: 'Email', estimate: 'Estimate' }],
+  visit: ['New site visit request | auraenergy.ie', { site: 'Site type', name: 'Name', email: 'Email', phone: 'Phone', company: 'Business or farm', eircode: 'Eircode', days: 'Preferred days', time: 'Time of day', bill: 'Electricity bill or usage', mprn: 'MPRN', message: 'Notes', source: 'Came from' }],
+  contact: ['New quote request (contact page) | auraenergy.ie', { audience: 'For', name: 'Name', email: 'Email', phone: 'Phone', company: 'Company', eircode: 'Eircode', spend: 'Electricity spend', message: 'Message', source: 'Came from' }],
+  investor: ['New investor enquiry | auraenergy.ie', { name: 'Name', email: 'Email', type: 'Investor type', amount: 'Indicative amount', organisation: 'Organisation', message: 'Message' }],
+};
+async function sendDirect(form) {
+  const fd = new FormData(form);
+  const def = ENQUIRY_FORMS[fd.get('form')];
+  if (!def) return null;
+  if (fd.get('_honey')) return { ok: true };
+  const email = String(fd.get('email') || '').trim();
+  const msg = { _subject: def[0], _template: 'table', _captcha: 'false', _replyto: email };
+  for (const [key, label] of Object.entries(def[1])) {
+    const v = String(fd.get(key) || '').trim();
+    if (v) msg[label] = v;
+  }
+  try {
+    const body = new FormData(); Object.entries(msg).forEach(([k, v]) => body.append(k, v));
+    fd.getAll('bills').filter(f => f && f.size).forEach((f, i) => body.append(i ? 'attachment' + (i + 1) : 'attachment', f, f.name));
+    const res = await fetch(ENQUIRY_DIRECT, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    const out = await res.json();
+    return String(out.success) === 'true' ? { ok: true } : null;
+  } catch { return null; }
+}
+function sendEnquiry(form, onSent) {
+  if (!form) return;
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn.innerHTML;
+  const note = form.querySelector('.form-error');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (btn.disabled) return;
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    note.hidden = true;
+    let data = null;
+    try {
+      const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: form.enctype === 'multipart/form-data' ? new FormData(form) : new URLSearchParams(new FormData(form)) });
+      data = await res.json();
+    } catch { /* offline, or no server behind the page (a static preview) */ }
+    // any real web address gets the direct route, so a custom domain or a new host works too
+    if (!data && ENQUIRY_DIRECT && location.protocol.startsWith('http')) data = await sendDirect(form);
+    if (data && data.ok) return onSent(form);
+    btn.disabled = false;
+    btn.innerHTML = label;
+    const fields = (data && data.fields) || [];
+    note.innerHTML = ENQUIRY_ERRORS[!data ? (location.protocol === 'file:' ? 'file' : ENQUIRY_LIVE ? 'failed' : 'preview')
+      : data.error === 'invalid' ? (fields.includes('email') ? 'email' : 'invalid')
+      : data.error === 'busy' ? 'busy' : 'failed'];
+    note.hidden = false;
+  });
+}
+
+
+// ---- the savings calculator in the hero ----
+(() => {
+  const form = document.getElementById('calcForm');
+  if (!form) return;
+  const $ = id => document.getElementById(id), hero = $('top');
+  const eur = n => '€' + Math.round(n).toLocaleString('en-IE'), num = n => Math.round(n).toLocaleString('en-IE');
+  // Home: the Homes page estimator's model (residential.html, MODEL). The roof is not asked about here, so, as on
+  // the adverts' quiz page: direction not known, some shade, and a household that is home some of the day.
+  const H = {
+    unit: 0.36, exportRate: 0.16, standing: 300, panelKw: 0.44, minPanels: 6, maxPanels: 14,
+    yield: 840, shade: 0.88, selfUse: 0.36, battery: 0.25,
+    bill: { b1: 120, b2: 200, b3: 320, b4: 480 },
+    grant: { first: 700, next: 200, max: 1800, battery: 600 },
+  };
+  // Business: the roof estimator's model on the business page (index.html): 950 kWh per kWp, 5.5 m² per kWp,
+  // a flat roof, a 32c day rate, and a 16c PPA rate. The monthly spend sets how much power the site uses.
+  const B = {
+    yield: 950, m2: 5.5, roof: 0.93, grid: 0.32, ppa: 0.16,
+    selfUse: { industrial: .78, warehouse: .54, agri: .66, school: .41, hospital: .84, university: .62, airport: .71, residential: .46 },
+    spend: { s1: 600, s2: 1750, s3: 3750, s4: 7500, s5: 17500, s6: 35000 },
+  };
+  const S = { aud: 'home', bill: 'b3', panels: null, battery: true, built: true, sector: 'industrial', spend: 's5', area: 2400 };
+  const billText = k => form.querySelector('input[name="hcBill"][value="' + k + '"]').nextElementSibling.textContent;
+  const pick = sel => sel.options[sel.selectedIndex].textContent;
+
+  const homeUse = () => Math.max(1800, (6 * H.bill[S.bill] - H.standing) / H.unit);
+  const autoPanels = () => Math.max(H.minPanels, Math.min(H.maxPanels, Math.round(homeUse() / 1000 / H.panelKw)));
+  const home = () => {
+    const use = homeUse(), panels = S.panels || autoPanels();
+    const kwp = Math.round(panels * H.panelKw * 10) / 10;
+    const gen = kwp * H.yield * H.shade;
+    const share = Math.min(0.9, H.selfUse + (S.battery ? H.battery : 0));
+    const self = Math.min(gen * share, use * 0.9), out = gen - self;
+    const save = self * H.unit + out * H.exportRate;
+    const g = H.grant;
+    const panelGrant = Math.min(g.max, Math.round((g.first * Math.min(kwp, 2) + g.next * Math.max(0, Math.min(kwp, 4) - 2)) / 10) * 10);
+    return { panels, kwp, gen: Math.round(gen / 50) * 50, lo: Math.round(save * 0.85 / 10) * 10, hi: Math.round(save * 1.1 / 10) * 10,
+      grant: S.built ? panelGrant + (S.battery ? g.battery : 0) : 0 };
+  };
+  const biz = () => {
+    const kwp = S.area / B.m2, gen = kwp * B.yield * B.roof;
+    const siteUse = B.spend[S.spend] * 12 / B.grid;
+    const self = Math.min(gen * B.selfUse[S.sector], siteUse);
+    return { kwp, gen, save: Math.max(0, self * (B.grid - B.ppa)) };
+  };
+
+  let liveTimer = 0, summary = '', line = '';
+  const render = () => {
+    const facts = [];
+    if (S.aud === 'home') {
+      const r = home();
+      $('hcPanels').textContent = r.panels;
+      $('hcLess').disabled = r.panels <= H.minPanels; $('hcMore').disabled = r.panels >= H.maxPanels;
+      $('hcBig').innerHTML = eur(r.lo) + ' to ' + eur(r.hi) + ' <i>a year</i>';
+      facts.push(['hl', r.grant ? 'SEAI grant up to ' + eur(r.grant) : 'No SEAI grant for newer homes']);
+      facts.push(['', r.panels + ' panels, ' + r.kwp.toFixed(1) + ' kWp']);
+      facts.push(['', 'About ' + num(r.gen) + ' kWh a year']);
+      line = 'About ' + eur(r.lo) + ' to ' + eur(r.hi) + ' a year saved' + (r.grant ? ', with an SEAI grant of up to ' + eur(r.grant) : '');
+      summary = 'Front page calculator (home). Bill every two months: ' + billText(S.bill) + '. ' + r.panels + ' panels (' + r.kwp.toFixed(1) + ' kWp)' +
+        (S.battery ? ' with a battery' : ', no battery') + '. Built and lived in before 2025: ' + (S.built ? 'yes' : 'no') + '. Guide: about ' + num(r.gen) +
+        ' kWh a year, saving ' + eur(r.lo) + ' to ' + eur(r.hi) + ' a year, SEAI grant ' + (r.grant ? 'up to ' + eur(r.grant) : 'not eligible (newer home)') + '.';
+      $('hcSpendOut').value = billText(S.bill) + ' every two months';
+    } else {
+      const r = biz(), save = Math.round(r.save / 100) * 100;
+      $('hcAreaOut').textContent = num(S.area) + ' m²';
+      const a = $('hcArea'); a.style.setProperty('--p', ((S.area - a.min) / (a.max - a.min) * 100) + '%');
+      a.setAttribute('aria-valuetext', num(S.area) + ' square metres');
+      $('hcBig').innerHTML = 'About ' + eur(save) + ' <i>a year</i>';
+      facts.push(['hl', '€0 upfront on a Solar PPA']);
+      facts.push(['', num(r.kwp) + ' kWp on your roof']);
+      facts.push(['', 'About ' + num(Math.round(r.gen / 100) * 100) + ' kWh a year']);
+      line = 'About ' + eur(save) + ' a year saved on a Solar PPA, with nothing to pay upfront';
+      summary = 'Front page calculator (business). ' + pick($('hcSector')) + '. Monthly electricity spend: ' + pick($('hcSpend')) + '. Usable roof area: ' + num(S.area) +
+        ' m². Guide: ' + num(r.kwp) + ' kWp, about ' + num(Math.round(r.gen / 100) * 100) + ' kWh a year, saving about ' + eur(save) + ' a year on a Solar PPA.';
+      $('hcSpendOut').value = pick($('hcSpend'));
+    }
+    $('hcFacts').innerHTML = facts.map(f => '<li' + (f[0] ? ' class="' + f[0] + '"' : '') + '>' + f[1] + '</li>').join('');
+    $('hcMessage').value = summary;
+    $('hcSum').innerHTML = '<b>Your guide:</b> ' + line + '.';
+    clearTimeout(liveTimer);                       // read out once the visitor stops changing things
+    liveTimer = setTimeout(() => { $('hcLive').textContent = line + '.'; }, 700);
+  };
+
+  const stage = hero.querySelector('.hx-stage');
+  const setStep = n => {
+    if (n === '2' && getComputedStyle(stage).flexDirection === 'row') stage.style.minHeight = stage.offsetHeight + 'px';
+    form.dataset.step = n;
+    // the contact fields only count once they are on screen
+    form.querySelectorAll('.hc-two input').forEach(f => { f.disabled = n !== '2' || !!(f.closest('[data-aud]') && f.closest('[data-aud]').hidden); });
+  };
+
+  const setAud = a => {
+    S.aud = a; form.dataset.aud = a; hero.dataset.aud = a;
+    hero.querySelectorAll('[data-aud]').forEach(el => {
+      if (el === hero || el === form) return;
+      const on = el.dataset.aud === a;
+      el.hidden = !on;
+      el.querySelectorAll('input[name], select[name]').forEach(f => { f.disabled = !on; });   // hidden fields are not sent
+    });
+    form.elements.eircode.required = a === 'home';
+    form.elements.company.required = a === 'biz';
+    setStep(form.dataset.step);
+    render();
+  };
+  form.querySelectorAll('input[name="audience"]').forEach(r => r.addEventListener('change', () => setAud(r.value === 'Business' ? 'biz' : 'home')));
+  form.querySelectorAll('input[name="hcBill"]').forEach(r => r.addEventListener('change', () => { S.bill = r.value; S.panels = null; render(); }));
+  $('hcLess').addEventListener('click', () => { S.panels = Math.max(H.minPanels, (S.panels || autoPanels()) - 1); render(); });
+  $('hcMore').addEventListener('click', () => { S.panels = Math.min(H.maxPanels, (S.panels || autoPanels()) + 1); render(); });
+  $('hcBattery').addEventListener('change', e => { S.battery = e.target.checked; render(); });
+  $('hcBuilt').addEventListener('change', e => { S.built = e.target.checked; render(); });
+  $('hcSector').addEventListener('change', e => { S.sector = e.target.value; render(); });
+  $('hcSpend').addEventListener('change', e => { S.spend = e.target.value; render(); });
+  $('hcArea').addEventListener('input', e => { S.area = +e.target.value; render(); });
+  $('hcNext').addEventListener('click', () => { setStep('2'); form.elements.name.focus(); });
+  $('hcBack').addEventListener('click', () => { setStep('1'); $('hcNext').focus(); });
+  // Enter in the calculator moves on to the contact step; it never sends a half-filled form
+  form.addEventListener('submit', e => {
+    if (form.dataset.step === '2') return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    setStep('2'); form.elements.name.focus();
+  }, true);
+  form.elements.phone.required = true;
+  setStep('1');
+  setAud(form.querySelector('input[name="audience"]:checked').value === 'Business' ? 'biz' : 'home');
+
+  sendEnquiry(form, f => {
+    const home = S.aud === 'home';
+    f.innerHTML = '<div class="hc-done"><div class="icon-tile"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>' +
+      '<h2 tabindex="-1">Thanks, your request is in</h2>' +
+      '<p>We will reply within one business day. ' + (home
+        ? 'Meanwhile, you can <a href="residential.html#estimate">get your full home estimate</a>.'
+        : 'If you would like us to look at the roof, <a href="book-a-visit.html">book a free site survey</a>.') + '</p></div>';
+    f.querySelector('h2').focus();
+  });
+})();
+</script>
 <script>
 /* sections ease in as they scroll into view. Without this script, or with reduced motion, they are simply there */
 (function () {

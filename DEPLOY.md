@@ -207,13 +207,34 @@ It is kept out of search results on purpose.
 
 ## A front page for business and home (draft)
 
-`public/welcome.html` is one front page for both audiences. The top of the page is the choice
-itself: two full-height photo doors (business, home) split by a slanted orange seam, each with
-three numbers and its own button, and the whole door opens that side of the site. Under them,
-in order: four photo tiles ("Four ways to go solar": Solar PPA, buy the system, farms, homes),
-the four steps, the grants for homes, businesses and farms, the Google reviews, an About block
-with the four rules, seven common questions (also in the page as FAQ structured data) and one
-"get a free quote" band.
+`public/welcome.html` is one front page for homes and businesses, laid out the way the large
+installers lay theirs out (the model was PV Generation's home page; the design, words and
+figures are Aura's own). In order:
+
+1. **First screen.** The headline on a photo, the Google stars and three numbers on the left; a
+   savings calculator card on the right. The card has two tabs, "My home" and "My business",
+   and the photo and the three numbers change with the tab.
+2. A dark strip: 100% Irish owned, SEAI registered partner installers, Tier 1 equipment, free quote.
+3. Three cards: home solar, business solar, farm solar.
+4. Why go solar (four reasons beside a photo).
+5. Your path to solar (the four steps), then the grants for homes, businesses and farms.
+6. The Google reviews, an About block with the four rules, seven common questions (also in the
+   page as FAQ structured data) and one "get a free quote" band.
+
+**The calculator.** It gives a rough yearly saving from a few answers, then a short contact
+step, and sends the request to the team as the "contact" form (so it arrives like a contact page
+enquiry, marked "Came from: Front page calculator", with the answers and the guide figures in
+the message). It has no sums of its own to keep up to date by hand, but its assumptions are
+copies of the ones in the estimators:
+
+- Home: the Homes page estimator's model (`MODEL` in `public/residential.html`), with the roof
+  taken as "direction not known, some shade", the same as the adverts' quiz page.
+- Business: the roof estimator on the business page (`public/index.html`): flat roof, 32c day
+  rate, 16c PPA rate, and the sector's own share of power used on site.
+
+**If a rate, a grant or an assumption changes in either estimator, change it in the calculator
+too** (search `public/welcome.html` for `the savings calculator in the hero`). The check that
+compares all three in a browser is the scratch script `hp/check.mjs`.
 
 Every figure and answer on it is taken from the business page, the Homes page or the farm page,
 so **when a grant figure or an answer changes there, change it here too** (search
